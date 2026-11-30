@@ -124,21 +124,28 @@ shipments:{
   ['closureDate','Container Closure Date','date'],
   ['closureStatus','Closure Status','select',['Open','Pending Approval','Closed']],
   ['remarks','Additional Remarks / Audit Notes','textarea']
- ]
-},
+function go(page){
+    document.querySelectorAll('.navitem').forEach(b =>
+        b.classList.toggle('active', b.dataset.page === page)
+    );
 
-missions:{title:'Evangelism & Missions',desc:'Record outreach programmes, mission teams and activities.',fields:[['activity','Programme / activity','text',true],['location','Location','text'],['date','Activity date','date'],['team','Mission team','text'],['participants','Participants','number'],['outcome','Report / outcome','textarea']]},
-organisation:{title:'Organisation & Leadership',desc:'Maintain organisational units, leadership appointments and assignments.',fields:[['unit','Department / district / branch','text',true],['leader','Leader / responsible person','text'],['role','Position / role','text'],['contact','Contact','text'],['status','Status','select',['Active','Vacant','Under review']]]}
-};
-let db=loadDB(),activeModule=null,editingId=null,lang='en';
-function loadDB(){try{return JSON.parse(localStorage.getItem(STORE))||{}}catch(e){return{}}}
-function saveDB(){localStorage.setItem(STORE,JSON.stringify(db))}
-function rows(k){return db[k]||[]}
-function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
-function toast(s){let t=document.getElementById('toast');t.textContent=s;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),2600)}
-function toggleMenu(){document.getElementById('sidebar').classList.toggle('open')}
-function setLanguage(){lang=lang==='en'?'sw':'en';toast(lang==='sw'?'Lugha ya Kiswahili imechaguliwa.':'English selected. Navigation labels remain in English in this build.')}
-function go(page){document.querySelectorAll('.navitem').forEach(b=>b.classList.toggle('active',b.dataset.page===page));document.getElementById('sidebar').classList.remove('open');if(page==='home')home();else if(page==='dashboard')dashboard();else if(page==='reports')reports();else if(page==='settings')settings();else renderModule(page);window.scrollTo({top:0,behavior:'smooth'})}
+    document.getElementById('sidebar').classList.remove('open');
+
+    if(page === 'home') home();
+    else if(page === 'dashboard') dashboard();
+    else if(page === 'reports') reports();
+    else if(page === 'settings') settings();
+    else if(page === 'shipments') {
+        if(typeof window.openPMCShipment === 'function') {
+            window.openPMCShipment();
+        } else {
+            toast('Shipment workspace is not available.');
+        }
+    }
+    else renderModule(page);
+
+    window.scrollTo({top:0,behavior:'smooth'});
+} 
 function home(){document.getElementById('main').innerHTML=`
 <section class="hero"><div class="hero-content"><div class="eyebrow">Kibaha · Pwani · Tanzania</div><h1>Together in Faith,<br>Service and Mission.</h1><p>Welcome to the Pentecostal Missionary Church Central Command Centre — an institutional platform for church administration, congregational coordination, stewardship, mission and service.</p><div class="hero-actions"><button class="btn btn-gold" onclick="go('dashboard')">Open Command Centre →</button><button class="btn btn-outline" onclick="shareWhatsApp()">Share PMC on WhatsApp</button></div><p style="font-size:12px;margin-top:18px;color:#e8d8b4">Under the leadership of Reverend Dr. Gervas Martin Masanja</p></div></section>
 <div class="section-head"><div><h2>Institutional Overview</h2><p>Quick access to key areas of church administration.</p></div></div>
