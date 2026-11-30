@@ -124,8 +124,11 @@ function settings(){document.getElementById('main').innerHTML=`<div class="page-
 function backup(){download(JSON.stringify(db,null,2),'pmc-local-backup.json','application/json')}
 function restore(e){let f=e.target.files[0];if(!f)return;let rd=new FileReader();rd.onload=()=>{try{let x=JSON.parse(rd.result);if(!x||typeof x!=='object'||Array.isArray(x))throw Error();db=x;saveDB();toast('Backup restored.');go('dashboard')}catch(err){toast('Invalid backup file.')}};rd.readAsText(f)}
 function clearData(){if(confirm('This permanently clears all PMC records stored in this browser. Continue?')){db={};saveDB();toast('Local records cleared.');go('dashboard')}}
-function shareWhatsApp(){let url='https://educationaccessconsultancy-cpu.github.io/PMC-Central-Command-Centre/';let msg='Visit the PMC Central Command Centre — Pentecostal Missionary Church, Kibaha, Pwani, Tanzania: '+url;window.open('https://wa.me/?text='+encodeURIComponent(msg),'_blank','noopener')}
-home();
+function shareWhatsApp(){
+  let url='https://educationaccessconsultancy-cpu.github.io/PMC-Central-Command-Centre-V2/';
+  let msg='Visit the PMC Central Command Centre — Pentecostal Missionary Church, Kibaha, Pwani, Tanzania: '+url;
+  window.open('https://wa.me/?text='+encodeURIComponent(msg),'_blank','noopener');
+}
 </script>
 </body>
 </html>
