@@ -87,21 +87,27 @@ pledges:{title:'Pledges & Contributions',desc:'Track commitments and contributio
 projects:{title:'Projects & Book Centre',desc:'Track church projects, programmes and book-centre activity.',fields:[['name','Project / programme','text',true],['lead','Responsible person','text'],['start','Start date','date'],['status','Status','select',['Planned','Active','On hold','Completed']],['notes','Description / notes','textarea']]},
 inventory:{title:'Inventory & Distribution',desc:'Maintain book, equipment and resource stock records.',fields:[['item','Item / book title','text',true],['sku','Item code','text'],['quantity','Quantity in stock','number'],['location','Storage location','text'],['distributed','Quantity distributed','number']]},
 
+
 shipments:{
  title:'Container Receiving & Inventory Control',
- desc:'Register incoming containers and control physical receipt, verification, inspection and closure.',
+ desc:'Register containers, destinations, physical receipt and inspection.',
  fields:[
   ['containerId','Container Identification Number','text',true],
   ['reference','Shipment Reference','text',true],
-  ['origin','Country of Origin','text',true],
+  ['originCountry','Country of Origin','select',['United States','Canada','United Kingdom','Germany','France','Netherlands','Sweden','Norway','Denmark','Australia','Other']],
   ['arrivalDate','Arrival Date','date',true],
+  ['destinationCountry','Destination Country','select',['Tanzania']],
+  ['destinationRegion','Destination Region','select',['Arusha','Dar es Salaam','Dodoma','Geita','Iringa','Kagera','Katavi','Kigoma','Kilimanjaro','Lindi','Manyara','Mara','Mbeya','Morogoro','Mtwara','Mwanza','Njombe','Pwani','Rukwa','Ruvuma','Shinyanga','Simiyu','Singida','Songwe','Tabora','Tanga','Kaskazini Unguja','Kusini Unguja','Mjini Magharibi','Kaskazini Pemba','Kusini Pemba']],
+  ['destinationCouncil','District / Council','text',true],
+  ['destinationCentre','Delivery Centre','select',['PMC Mlimani','PMC Centre','Other']],
   ['boxesDeclared','Total Boxes Declared','number',true],
-  ['boxesVerified','Total Boxes Physically Verified','number',true],
+  ['boxesReceived','Total Boxes Physically Received','number',true],
   ['receivingOfficer','Receiving Officer','text',true],
   ['inspectionStatus','Inspection Status','select',['Pending','In Progress','Completed']],
   ['closureStatus','Closure Status','select',['Open','Closed']]
  ]
 },
+
 
 missions:{title:'Evangelism & Missions',desc:'Record outreach programmes, mission teams and activities.',fields:[['activity','Programme / activity','text',true],['location','Location','text'],['date','Activity date','date'],['team','Mission team','text'],['participants','Participants','number'],['outcome','Report / outcome','textarea']]},
 organisation:{title:'Organisation & Leadership',desc:'Maintain organisational units, leadership appointments and assignments.',fields:[['unit','Department / district / branch','text',true],['leader','Leader / responsible person','text'],['role','Position / role','text'],['contact','Contact','text'],['status','Status','select',['Active','Vacant','Under review']]]}
