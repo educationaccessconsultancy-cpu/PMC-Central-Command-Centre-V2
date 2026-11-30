@@ -173,5 +173,692 @@ function shareWhatsApp(){
   window.open('https://wa.me/?text='+encodeURIComponent(msg),'_blank','noopener');
 }
 </script>
+
+<script>
+/* =========================================================
+   PMC CENTRAL COMMAND CENTRE
+   CONSOLIDATED PMC SHIPMENT & CONTAINER INVENTORY EXTENSION
+   Storage: pmc_central_command_v2_records
+   ========================================================= */
+
+(function () {
+    'use strict';
+
+    const PMC_STORE = 'pmc_central_command_v2_records';
+
+    const RELEASE_CATEGORIES = [
+        'Subsidised bulk sale',
+        'Free school distribution',
+        'Other authorised donation'
+    ];
+
+    const TABLES = {
+        containers: 'shipments',
+        boxes: 'shipmentBoxes',
+        items: 'shipmentItems',
+        releases: 'shipmentDistributions',
+        audit: 'shipmentAudit'
+    };
+
+    let activeTab = 'containers';
+    let currentForm = '';
+
+    function loadPMC() {
+        try {
+            return JSON.parse(localStorage.getItem(PMC_STORE)) || {};
+        } catch (e) {
+            return {};
+        }
+    }
+
+    let pmcDB = loadPMC();
+
+    Object.values(TABLES).forEach(key => {
+        if (!Array.isArray(pmcDB[key])) pmcDB[key] = [];
+    });
+
+    function savePMC() {
+        localStorage.setItem(PMC_STORE, JSON.stringify(pmcDB));
+    }
+
+    function uid() {
+        return 'PMC-' + Date.now().toString(36).toUpperCase()
+            + '-' + Math.random().toString(36).slice(2, 7).toUpperCase();
+    }
+
+    function safe(value) {
+        return String(value ?? '').replace(/[&<>"']/g, c => ({
+            '&': '&amp;',
+            '<': '&lt;',
+            '>': '&gt;',
+            '"': '&quot;',
+            "'": '&#39;'
+        })[c]);
+    }
+
+    function audit(action, reference, details) {
+        pmcDB.shipmentAudit.push({
+            id: uid(),
+            date: new Date().toISOString(),
+            action,
+            reference,
+            details
+        });
+        savePMC();
+    }
+
+    function number(value) {
+        const n = Number(value);
+        return Number.isFinite(n) && n >= 0 ? n : 0;
+    }
+
+    function findContainer(id) {
+        return pmcDB.shipments.find(x => x.id === id);
+    }
+
+    function findBox(id) {
+        return pmcDB.shipmentBoxes.find(x => x.id === id);
+    }
+
+    function containerName(id) {
+        const c = findContainer(id);
+        return c ? c.reference : 'Unassigned';
+    }
+
+    function boxName(id) {
+        const b = findBox(id);
+        return b ? b.boxCode : 'Unassigned';
+    }
+
+    const tabs = [
+        ['containers', 'Container Register'],
+        ['boxes', 'Box Register'],
+        ['items', 'Item Classification'],
+        ['releases', 'Book Release & Distribution'],
+        ['audit', 'Shipment Audit Trail']
+    ];
+
+    const fields = {
+        containers: [
+            ['reference', 'Container / Shipment Reference', 'text', true],
+            ['origin', 'Country / Port of Origin', 'text', true],
+            ['destination', 'Destination', 'text', true],
+            ['containerType', 'Container Type', 'select', true,
+                ['20-foot', '40-foot']],
+            ['date', 'Receiving Date', 'date', true],
+            ['manifestBoxes', 'Manifest Box Count', 'number', false],
+            ['status', 'Shipment Status', 'select', true,
+                ['Expected', 'In Transit', 'Arrived', 'Receiving', 'Closed']],
+            ['notes', 'Additional Notes', 'textarea', false]
+        ],
+        boxes: [
+            ['containerId', 'Parent Container', 'container', true],
+            ['boxCode', 'Unique Box Number / Code', 'text', true],
+            ['description', 'Box Description', 'text', true],
+            ['expectedItems', 'Expected Item Quantity', 'number', false],
+            ['physicalItems', 'Physically Counted Quantity', 'number', false],
+            ['condition', 'Box Condition', 'select', true,
+                ['Good', 'Damaged', 'Wet', 'Partially Damaged', 'Missing']],
+            ['notes', 'Notes', 'textarea', false]
+        ],
+        items: [
+            ['containerId', 'Container', 'container', true],
+            ['boxId', 'Box Number', 'box', true],
+            ['category', 'Item Classification', 'select', true,
+                ['Bible', 'Books', 'School Books', 'Hymn Books',
+                 'Teaching Materials', 'Musical Equipment',
+                 'Audio Equipment', 'Podium', 'Church Equipment',
+                 'Furniture', 'Other']],
+            ['title', 'Item Title / Description', 'text', true],
+            ['language', 'Language / Translation', 'text', false],
+            ['condition', 'Item Condition', 'select', true,
+                ['New', 'Used - Good', 'Used - Fair', 'Damaged']],
+            ['expectedQty', 'Expected Quantity', 'number', false],
+            ['receivedQty', 'Received Quantity', 'number', true],
+            ['serial', 'Serial Number (Equipment)', 'text', false],
+            ['notes', 'Additional Notes', 'textarea', false]
+        ],
+        releases: [
+            ['itemId', 'Registered Inventory Item', 'item', true],
+            ['releaseCategory', 'Book Release Category', 'select', true,
+                RELEASE_CATEGORIES],
+            ['quantity', 'Quantity Released', 'number', true],
+            ['recipient', 'Buyer / School / Institution / Recipient',
+                'text', true],
+            ['date', 'Release Date', 'date', true],
+            ['authorisation', 'Authorising Officer / Reference',
+                'text', true],
+            ['fundingSource', 'Funding / Income Source', 'select', true,
+                ['Book Centre Sales', 'Other Church Income',
+                 'Authorised Donation', 'Not Applicable']],
+            ['amount', 'Sale Amount (TZS)', 'number', false],
+            ['transactionRef', 'Financial Transaction Reference',
+                'text', false],
+            ['restrictions', 'Funding Restrictions / Conditions',
+                'textarea', false],
+            ['notes', 'Additional Notes', 'textarea', false]
+        ]
+    };
+
+    function optionsFor(field) {
+        const [key, label, type, required, options] = field;
+        let values = options || [];
+
+        if (type === 'container') {
+            values = pmcDB.shipments;
+            return values.map(x =>
+                `<option value="${safe(x.id)}">${safe(x.reference)}</option>`
+            ).join('');
+        }
+
+        if (type === 'box') {
+            values = pmcDB.shipmentBoxes;
+            return values.map(x =>
+                `<option value="${safe(x.id)}">${safe(x.boxCode)}</option>`
+            ).join('');
+        }
+
+        if (type === 'item') {
+            values = pmcDB.shipmentItems;
+            return values.map(x =>
+                `<option value="${safe(x.id)}">${safe(x.title)} (${safe(x.category)})</option>`
+            ).join('');
+        }
+
+        return values.map(x =>
+            `<option value="${safe(x)}">${safe(x)}</option>`
+        ).join('');
+    }
+
+    function formHTML(tab) {
+        const definition = fields[tab];
+        if (!definition) return '';
+
+        return `
+        <form id="pmcShipmentForm" class="pmc-shipment-form">
+            <h3>Register New ${safe(tab.slice(0, -1))}</h3>
+            <div class="pmc-form-grid">
+            ${definition.map(f => {
+                const [key, label, type, required] = f;
+                const req = required ? 'required' : '';
+
+                if (type === 'textarea') {
+                    return `<label>${safe(label)}
+                        <textarea name="${key}" ${req}></textarea>
+                    </label>`;
+                }
+
+                if (type === 'select' || ['container', 'box', 'item'].includes(type)) {
+                    return `<label>${safe(label)}
+                        <select name="${key}" ${req}>
+                            <option value="">Select</option>
+                            ${optionsFor(f)}
+                        </select>
+                    </label>`;
+                }
+
+                return `<label>${safe(label)}
+                    <input name="${key}" type="${type}"
+                        min="${type === 'number' ? '0' : ''}" ${req}>
+                </label>`;
+            }).join('')}
+            </div>
+            <button type="submit" class="pmc-primary">Save Record</button>
+            <button type="button" class="pmc-secondary"
+                data-action="cancel">Cancel</button>
+        </form>`;
+    }
+
+    function tableHTML(tab) {
+        const records = pmcDB[TABLES[tab]] || [];
+
+        if (!records.length) {
+            return '<p class="pmc-empty">No records registered in this section.</p>';
+        }
+
+        let columns = {
+            containers: ['reference', 'origin', 'destination',
+                'containerType', 'date', 'status'],
+            boxes: ['boxCode', 'containerId', 'description',
+                'expectedItems', 'physicalItems', 'condition'],
+            items: ['title', 'category', 'boxId', 'language',
+                'condition', 'expectedQty', 'receivedQty', 'serial'],
+            releases: ['releaseCategory', 'recipient', 'quantity',
+                'date', 'authorisation', 'fundingSource', 'amount'],
+            audit: ['date', 'action', 'reference', 'details']
+        }[tab];
+
+        const labels = {
+            reference: 'Shipment Reference',
+            origin: 'Origin',
+            destination: 'Destination',
+            containerType: 'Container Type',
+            date: 'Date',
+            status: 'Status',
+            boxCode: 'Box Number',
+            containerId: 'Container',
+            description: 'Description',
+            expectedItems: 'Expected',
+            physicalItems: 'Counted',
+            condition: 'Condition',
+            title: 'Item',
+            category: 'Classification',
+            boxId: 'Box',
+            language: 'Language',
+            expectedQty: 'Expected Qty',
+            receivedQty: 'Received Qty',
+            serial: 'Serial Number',
+            releaseCategory: 'Release Category',
+            recipient: 'Recipient',
+            quantity: 'Quantity',
+            authorisation: 'Authorisation',
+            fundingSource: 'Funding Source',
+            amount: 'Amount (TZS)',
+            action: 'Action',
+            reference: 'Reference',
+            details: 'Details'
+        };
+
+        return `
+        <div class="pmc-table-wrap">
+        <table class="pmc-table">
+            <thead><tr>
+                ${columns.map(c => `<th>${safe(labels[c] || c)}</th>`).join('')}
+            </tr></thead>
+            <tbody>
+            ${records.map(record => `
+                <tr>
+                ${columns.map(c => {
+                    let value = record[c] ?? '';
+
+                    if (c === 'containerId') value = containerName(value);
+                    if (c === 'boxId') value = boxName(value);
+
+                    return `<td>${safe(value)}</td>`;
+                }).join('')}
+                </tr>
+            `).join('')}
+            </tbody>
+        </table>
+        </div>`;
+    }
+
+    function render() {
+        const main = document.querySelector('#main') ||
+                     document.querySelector('main');
+
+        if (!main) {
+            console.error('PMC Shipment: Main content area not found.');
+            return;
+        }
+
+        const counts = {
+            containers: pmcDB.shipments.length,
+            boxes: pmcDB.shipmentBoxes.length,
+            items: pmcDB.shipmentItems.length,
+            releases: pmcDB.shipmentDistributions.length
+        };
+
+        main.innerHTML = `
+        <section id="pmcShipmentExtension">
+            <style>
+                #pmcShipmentExtension {
+                    color:var(--text,#172b3a);
+                    padding:16px;
+                    font-family:inherit;
+                }
+                #pmcShipmentExtension h2 {color:#102b46}
+                .pmc-summary {
+                    display:grid;
+                    grid-template-columns:repeat(auto-fit,minmax(130px,1fr));
+                    gap:10px;margin:16px 0;
+                }
+                .pmc-stat {
+                    background:#edf3f7;padding:15px;border-radius:9px;
+                }
+                .pmc-stat strong {display:block;font-size:23px;color:#087f83}
+                .pmc-tabs {
+                    display:flex;flex-wrap:wrap;gap:7px;margin:18px 0;
+                }
+                .pmc-tabs button,.pmc-primary,.pmc-secondary {
+                    padding:10px 13px;border:0;border-radius:6px;
+                    cursor:pointer;font-weight:600;
+                }
+                .pmc-tabs button {background:#e8eef3;color:#102b46}
+                .pmc-tabs button.active,.pmc-primary {
+                    background:#087f83;color:white;
+                }
+                .pmc-secondary {background:#dfe6eb;color:#102b46}
+                .pmc-form-grid {
+                    display:grid;
+                    grid-template-columns:repeat(auto-fit,minmax(210px,1fr));
+                    gap:12px;margin:14px 0;
+                }
+                .pmc-form-grid label {
+                    display:flex;flex-direction:column;gap:6px;
+                    font-size:13px;font-weight:600;
+                }
+                .pmc-form-grid input,.pmc-form-grid select,
+                .pmc-form-grid textarea {
+                    padding:10px;border:1px solid #ccd5dd;
+                    border-radius:5px;width:100%;box-sizing:border-box;
+                }
+                .pmc-form-grid textarea {min-height:75px}
+                .pmc-shipment-form {
+                    background:#f5f8fa;padding:15px;
+                    border-radius:9px;margin:15px 0;
+                }
+                .pmc-table-wrap {overflow-x:auto;margin-top:14px}
+                .pmc-table {border-collapse:collapse;width:100%;font-size:13px}
+                .pmc-table th,.pmc-table td {
+                    border:1px solid #dce3e8;padding:9px;text-align:left;
+                }
+                .pmc-table th {background:#102b46;color:white}
+                .pmc-empty {padding:20px;background:#f5f8fa}
+                .pmc-actions {display:flex;flex-wrap:wrap;gap:8px}
+                .pmc-note {font-size:13px;color:#526575;margin:12px 0}
+                @media(max-width:600px) {
+                    #pmcShipmentExtension {padding:8px}
+                    .pmc-table {font-size:11px}
+                }
+            </style>
+
+            <h2>PMC Shipment & Container Inventory Control</h2>
+            <p>Container receiving, box-by-box verification,
+            inventory classification, distribution and accountability.</p>
+
+            <div class="pmc-summary">
+                <div class="pmc-stat"><strong>${counts.containers}</strong>Containers</div>
+                <div class="pmc-stat"><strong>${counts.boxes}</strong>Boxes</div>
+                <div class="pmc-stat"><strong>${counts.items}</strong>Item Records</div>
+                <div class="pmc-stat"><strong>${counts.releases}</strong>Releases</div>
+            </div>
+
+            <div class="pmc-tabs">
+                ${tabs.map(([key, label]) => `
+                    <button data-tab="${key}"
+                    class="${activeTab === key ? 'active' : ''}">
+                    ${label}</button>
+                `).join('')}
+            </div>
+
+            <div class="pmc-actions">
+                ${activeTab !== 'audit' ? `
+                    <button class="pmc-primary" data-action="add">
+                        + Register New Record
+                    </button>` : ''}
+                <button class="pmc-secondary" data-action="export">
+                    Export CSV
+                </button>
+                <button class="pmc-secondary" data-action="reconcile">
+                    Reconciliation Report
+                </button>
+            </div>
+
+            <div id="pmcShipmentFormArea"></div>
+            <div id="pmcShipmentTable">${tableHTML(activeTab)}</div>
+            <p class="pmc-note">
+                Records are stored in this browser using the existing PMC
+                local database. Export and retain backups regularly.
+            </p>
+        </section>`;
+
+        if (currentForm) {
+            document.getElementById('pmcShipmentFormArea').innerHTML =
+                formHTML(currentForm);
+        }
+    }
+
+    function addRecord(tab, data) {
+        const record = {
+            id: uid(),
+            createdAt: new Date().toISOString(),
+            ...data
+        };
+
+        if (tab === 'containers') {
+            pmcDB.shipments.push(record);
+        } else if (tab === 'boxes') {
+            if (!findContainer(data.containerId))
+                throw new Error('Select a valid parent container.');
+            pmcDB.shipmentBoxes.push(record);
+        } else if (tab === 'items') {
+            if (!findContainer(data.containerId))
+                throw new Error('Select a valid container.');
+            if (!findBox(data.boxId))
+                throw new Error('Select a valid box.');
+            if (findBox(data.boxId).containerId !== data.containerId)
+                throw new Error('The selected box does not belong to this container.');
+            pmcDB.shipmentItems.push(record);
+        } else if (tab === 'releases') {
+            const item = pmcDB.shipmentItems.find(x => x.id === data.itemId);
+            if (!item) throw new Error('Select a valid inventory item.');
+
+            const alreadyReleased = pmcDB.shipmentDistributions
+                .filter(x => x.itemId === data.itemId)
+                .reduce((sum, x) => sum + number(x.quantity), 0);
+
+            if (number(data.quantity) > number(item.receivedQty) - alreadyReleased)
+                throw new Error('Release quantity exceeds available received stock.');
+
+            if (data.releaseCategory !== 'Subsidised bulk sale') {
+                data.amount = 0;
+            }
+
+            if (data.releaseCategory === 'Subsidised bulk sale' &&
+                number(data.amount) > 0 && !data.transactionRef) {
+                throw new Error('Enter a financial transaction reference.');
+            }
+
+            pmcDB.shipmentDistributions.push(record);
+        }
+
+        savePMC();
+        audit('RECORD CREATED', record.id, tab);
+    }
+
+    function csvExport() {
+        const rows = [];
+        Object.entries(TABLES).forEach(([tab, key]) => {
+            (pmcDB[key] || []).forEach(record => {
+                rows.push({
+                    register: tab,
+                    ...record
+                });
+            });
+        });
+
+        if (!rows.length) {
+            alert('No records available for export.');
+            return;
+        }
+
+        const headers = [...new Set(rows.flatMap(x => Object.keys(x)))];
+        const csv = [
+            headers.join(','),
+            ...rows.map(row => headers.map(h =>
+                '"' + String(row[h] ?? '').replace(/"/g, '""') + '"'
+            ).join(','))
+        ].join('\n');
+
+        const blob = new Blob(['\ufeff' + csv], {
+            type: 'text/csv;charset=utf-8;'
+        });
+
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = 'PMC_Shipment_Inventory_Register.csv';
+        a.click();
+        URL.revokeObjectURL(url);
+
+        audit('CSV EXPORT', 'ALL REGISTERS', 'Shipment inventory export');
+    }
+
+    function reconciliation() {
+        const report = [];
+
+        pmcDB.shipments.forEach(container => {
+            const boxes = pmcDB.shipmentBoxes.filter(
+                b => b.containerId === container.id
+            );
+
+            const items = pmcDB.shipmentItems.filter(
+                i => i.containerId === container.id
+            );
+
+            const expected = boxes.reduce(
+                (s, b) => s + number(b.expectedItems), 0
+            );
+            const counted = boxes.reduce(
+                (s, b) => s + number(b.physicalItems), 0
+            );
+            const received = items.reduce(
+                (s, i) => s + number(i.receivedQty), 0
+            );
+
+            report.push({
+                container: container.reference,
+                boxes: boxes.length,
+                expected,
+                counted,
+                registered: received,
+                difference: counted - expected
+            });
+        });
+
+        let message = 'PMC SHIPMENT RECONCILIATION\n\n';
+
+        if (!report.length) message += 'No containers registered.';
+
+        report.forEach(r => {
+            message +=
+                'Container: ' + r.container +
+                '\nBoxes: ' + r.boxes +
+                '\nExpected quantity: ' + r.expected +
+                '\nPhysical box count: ' + r.counted +
+                '\nRegistered item quantity: ' + r.registered +
+                '\nDifference: ' + r.difference + '\n\n';
+        });
+
+        alert(message);
+        audit('RECONCILIATION', 'ALL CONTAINERS', 'Reconciliation generated');
+    }
+
+    function closeContainer(id) {
+        const container = findContainer(id);
+        if (!container) return;
+
+        const boxes = pmcDB.shipmentBoxes.filter(
+            b => b.containerId === id
+        );
+
+        const items = pmcDB.shipmentItems.filter(
+            i => i.containerId === id
+        );
+
+        if (!boxes.length || !items.length) {
+            alert('Cannot close: register the boxes and items first.');
+            return;
+        }
+
+        const unresolved = boxes.some(
+            b => b.condition !== 'Good' ||
+            number(b.expectedItems) !== number(b.physicalItems)
+        );
+
+        if (unresolved) {
+            alert('Resolve box discrepancies and damage before closure.');
+            return;
+        }
+
+        container.status = 'Closed';
+        container.closedAt = new Date().toISOString();
+        savePMC();
+        audit('CONTAINER CLOSED', id, 'Receiving verification completed');
+        render();
+    }
+
+    document.addEventListener('click', function (event) {
+        const target = event.target.closest(
+            '#pmcShipmentExtension [data-tab], ' +
+            '#pmcShipmentExtension [data-action]'
+        );
+
+        if (!target) return;
+
+        if (target.dataset.tab) {
+            activeTab = target.dataset.tab;
+            currentForm = '';
+            render();
+            return;
+        }
+
+        const action = target.dataset.action;
+
+        if (action === 'add') {
+            currentForm = activeTab;
+            render();
+        }
+
+        if (action === 'cancel') {
+            currentForm = '';
+            render();
+        }
+
+        if (action === 'export') csvExport();
+        if (action === 'reconcile') reconciliation();
+    });
+
+    document.addEventListener('submit', function (event) {
+        if (event.target.id !== 'pmcShipmentForm') return;
+
+        event.preventDefault();
+
+        const formData = new FormData(event.target);
+        const data = Object.fromEntries(formData.entries());
+
+        ['manifestBoxes', 'expectedItems', 'physicalItems',
+         'expectedQty', 'receivedQty', 'quantity', 'amount']
+            .forEach(key => {
+                if (key in data) data[key] = number(data[key]);
+            });
+
+        try {
+            addRecord(currentForm, data);
+            currentForm = '';
+            alert('PMC record saved successfully.');
+            render();
+        } catch (error) {
+            alert(error.message);
+        }
+    });
+
+    /* Capture the existing sidebar navigation without creating
+       another navigation button or requiring a third patch. */
+    document.addEventListener('click', function (event) {
+        const button = event.target.closest('button, a');
+        if (!button) return;
+
+        const label = (button.textContent || '').trim().toLowerCase();
+
+        if (label.includes('container receiving') &&
+            label.includes('inventory control')) {
+            event.preventDefault();
+            event.stopImmediatePropagation();
+            currentForm = '';
+            activeTab = 'containers';
+            render();
+        }
+    }, true);
+
+    /* Persist the initial database structure without overwriting
+       any existing PMC records. */
+    savePMC();
+
+    console.info('PMC Shipment Extension initialised.');
+
+})();
+</script>
 </body>
 </html>
