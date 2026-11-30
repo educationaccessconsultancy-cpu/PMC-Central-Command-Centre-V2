@@ -86,7 +86,23 @@ expenses:{title:'Expenditure Management',desc:'Record and monitor church expendi
 pledges:{title:'Pledges & Contributions',desc:'Track commitments and contributions.',fields:[['person','Contributor','text',true],['purpose','Purpose','text'],['amount','Pledged amount (TZS)','number'],['paid','Amount contributed (TZS)','number'],['dueDate','Due date','date']]},
 projects:{title:'Projects & Book Centre',desc:'Track church projects, programmes and book-centre activity.',fields:[['name','Project / programme','text',true],['lead','Responsible person','text'],['start','Start date','date'],['status','Status','select',['Planned','Active','On hold','Completed']],['notes','Description / notes','textarea']]},
 inventory:{title:'Inventory & Distribution',desc:'Maintain book, equipment and resource stock records.',fields:[['item','Item / book title','text',true],['sku','Item code','text'],['quantity','Quantity in stock','number'],['location','Storage location','text'],['distributed','Quantity distributed','number']]},
-shipments:{title:'Container Shipments',desc:'Track incoming and outgoing project shipments.',fields:[['reference','Shipment reference','text',true],['origin','Origin','text'],['destination','Destination','text'],['date','Shipment date','date'],['status','Status','select',['Preparing','In transit','Arrived','Distributed']]]},
+
+shipments:{
+ title:'Container Receiving & Inventory Control',
+ desc:'Register incoming containers and control physical receipt, verification, inspection and closure.',
+ fields:[
+  ['containerId','Container Identification Number','text',true],
+  ['reference','Shipment Reference','text',true],
+  ['origin','Country of Origin','text',true],
+  ['arrivalDate','Arrival Date','date',true],
+  ['boxesDeclared','Total Boxes Declared','number',true],
+  ['boxesVerified','Total Boxes Physically Verified','number',true],
+  ['receivingOfficer','Receiving Officer','text',true],
+  ['inspectionStatus','Inspection Status','select',['Pending','In Progress','Completed']],
+  ['closureStatus','Closure Status','select',['Open','Closed']]
+ ]
+},
+
 missions:{title:'Evangelism & Missions',desc:'Record outreach programmes, mission teams and activities.',fields:[['activity','Programme / activity','text',true],['location','Location','text'],['date','Activity date','date'],['team','Mission team','text'],['participants','Participants','number'],['outcome','Report / outcome','textarea']]},
 organisation:{title:'Organisation & Leadership',desc:'Maintain organisational units, leadership appointments and assignments.',fields:[['unit','Department / district / branch','text',true],['leader','Leader / responsible person','text'],['role','Position / role','text'],['contact','Contact','text'],['status','Status','select',['Active','Vacant','Under review']]]}
 };
