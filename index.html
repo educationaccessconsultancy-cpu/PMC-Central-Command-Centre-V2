@@ -487,6 +487,12 @@ function contactCards(){
   </div>`;
  }).join("");
 }
+  function renderHomeContacts(){
+ const host = document.getElementById("home-contacts");
+ if(host){
+  host.innerHTML = contactCards();
+ }
+}
 function renderBookCentreStats(){
  const valid=db.bookSales.filter(s=>!s.voided);
  document.getElementById("bc-books").textContent=valid.reduce((a,s)=>a+s.quantity,0).toLocaleString();
