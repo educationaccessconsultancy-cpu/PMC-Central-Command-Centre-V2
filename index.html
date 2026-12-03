@@ -477,17 +477,17 @@ function renderReports(){
 }
 
 function contactCards(){
- return PMC_CONTACTS.map(c=>`<div class="contact-card"><div><strong>${esc(c.name)}</strong><small>${esc(c.phone)}</small></div><a class="btn teal" href="https://wa.me/${c.number}" target="_blank" rel="noopener">WhatsApp</a></div>`).join("");
+ return PMC_CONTACTS.map(c=>{
+  const whatsappUrl=`https://wa.me/${c.number}?text=${encodeURIComponent(c.message)}`;
+  return `<div class="contact-card">
+    <div>
+      <strong>${esc(c.name)}</strong>
+      <small>${esc(c.role)} · ${esc(c.phone)}</small>
+    </div>
+    <a class="btn teal" href="${whatsappUrl}" target="_blank" rel="noopener">WhatsApp</a>
+  </div>`;
+ }).join("");
 }
-document.getElementById("home-contacts").innerHTML=contactCards();
-
-let bookCentreTab="sales";
-document.getElementById("bookcentre-tabs").addEventListener("click",e=>{
- const b=e.target.closest("[data-bctab]");if(!b)return;
- bookCentreTab=b.dataset.bctab;
- document.querySelectorAll("#bookcentre-tabs .tab").forEach(t=>t.classList.toggle("active",t===b));
- renderBookCentreTab();
-});
 function renderBookCentreStats(){
  const valid=db.bookSales.filter(s=>!s.voided);
  document.getElementById("bc-books").textContent=valid.reduce((a,s)=>a+s.quantity,0).toLocaleString();
