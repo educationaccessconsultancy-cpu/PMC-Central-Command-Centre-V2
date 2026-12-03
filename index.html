@@ -1,777 +1,832 @@
-<!DOCTYPE html>  <html lang="en">    <head>    
-<meta charset="UTF-8">    
-<meta name="viewport" content="width=device-width, initial-scale=1.0">    
-<title>PMC Central Command Centre | Kibaha</title>    
-<style>    
-:root{    
-  --navy:#102b46;--navy2:#173e60;--teal:#087f83;--gold:#d5ad59;    
-  --bg:#f3f6fa;--white:#fff;--text:#263445;--muted:#718096;    
-  --border:#e0e7ef;--red:#b42318;--green:#16804a;    
-}    
-*{box-sizing:border-box}    
-body{margin:0;background:var(--bg);color:var(--text);font-family:Arial,Helvetica,sans-serif}    
-button,input,select,textarea{font:inherit}    
-button{cursor:pointer}    
-.app{display:flex;min-height:100vh}    
-.sidebar{width:270px;background:var(--navy);color:white;position:fixed;inset:0 auto 0 0;overflow-y:auto;z-index:20;transition:.25s}    
-.brand{padding:22px 18px;border-bottom:1px solid #ffffff22}    
-.brand strong{display:block;font-size:17px;letter-spacing:1px}    
-.brand small{display:block;color:#c6d6e6;margin-top:7px;line-height:1.5}    
-.nav-group{padding:13px 12px 3px;color:#d6b86f;font-size:10px;font-weight:bold;letter-spacing:1.3px}    
-.navitem{display:flex;align-items:center;gap:12px;width:100%;padding:11px 15px;border:0;background:none;color:#e4edf5;text-align:left;font-size:13px;border-radius:7px}    
-.navitem:hover,.navitem.active{background:#ffffff1b;color:#fff}    
-.navitem.active{border-left:3px solid var(--gold)}    
-.navicon{width:20px;text-align:center;font-size:17px}    
-.sidebar-footer{padding:20px 16px;color:#c6d6e6;font-size:11px;line-height:1.6;border-top:1px solid #ffffff22;margin-top:15px}    
-.main{margin-left:270px;width:calc(100% - 270px);min-width:0}    
-.topbar{height:65px;background:white;border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;padding:0 22px;position:sticky;top:0;z-index:10}    
-.topbar-title{font-weight:bold;color:var(--navy);font-size:14px}    
-.top-actions{display:flex;gap:8px;align-items:center}    
-.btn{border:0;border-radius:6px;padding:9px 13px;font-size:12px;font-weight:bold;background:var(--navy);color:white}    
-.btn:hover{opacity:.9}    
-.btn.teal{background:var(--teal)}    
-.btn.gold{background:var(--gold);color:#182a3b}    
-.btn.red{background:var(--red)}    
-.btn.light{background:#eaf0f6;color:var(--navy)}    
-.menu-toggle{display:none}    
-.content{padding:24px;max-width:1500px;margin:auto}    
-.page{display:none}    
-.page.active{display:block}    
-.page-heading{display:flex;justify-content:space-between;align-items:flex-start;gap:15px;margin-bottom:20px}    
-h1{font-size:23px;color:var(--navy);margin:0 0 7px}    
-h2{font-size:16px;color:var(--navy);margin:0 0 14px}    
-h3{font-size:14px;color:var(--navy);margin:0 0 12px}    
-.subtitle{font-size:12px;color:var(--muted)}    
-.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-bottom:20px}    
-.stat,.panel,.form-card{background:white;border:1px solid var(--border);border-radius:10px;padding:17px}    
-.stat-label{font-size:11px;color:var(--muted);margin-bottom:9px}    
-.stat-value{font-size:25px;color:var(--navy);font-weight:bold}    
-.stat-note{font-size:10px;color:var(--muted);margin-top:6px}    
-.panel{margin-bottom:18px}    
-.panel-head{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:13px}    
-.form-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}    
-.field{display:flex;flex-direction:column;gap:6px}    
-.field.full{grid-column:1/-1}    
-label{font-size:11px;font-weight:bold;color:#4b5b6d}    
-input,select,textarea{width:100%;padding:10px;border:1px solid #d7e0e9;border-radius:6px;background:white;color:var(--text);font-size:12px;min-width:0}    
-textarea{min-height:75px;resize:vertical}    
-.form-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:15px}    
-.table-wrap{overflow:auto}    
-table{border-collapse:collapse;width:100%;font-size:11px;min-width:650px}    
-th,td{padding:11px 9px;text-align:left;border-bottom:1px solid var(--border);vertical-align:top}    
-th{background:#f3f6fa;color:#506174;font-size:10px;text-transform:uppercase;letter-spacing:.4px}    
-td button{margin:2px}    
-.search{max-width:260px}    
-.empty{text-align:center;color:var(--muted);padding:24px}    
-.badge{display:inline-block;padding:4px 7px;border-radius:20px;background:#e8f4f2;color:#08756e;font-size:10px}    
-.hero{background:linear-gradient(120deg,#102b46,#087f83);color:white;padding:28px;border-radius:12px;margin-bottom:20px}    
-.hero h1{color:white;font-size:26px}    
-.hero p{color:#e1edf0;font-size:13px;line-height:1.7;max-width:720px}    
-.quick-links{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}    
-.quick-link{padding:17px;border:1px solid var(--border);border-radius:9px;background:white;text-align:left;color:var(--navy);font-weight:bold}    
-.quick-link span{display:block;font-size:11px;color:var(--muted);font-weight:normal;margin-top:6px}    
-.notice{padding:12px;background:#fff8e8;border-left:4px solid var(--gold);font-size:11px;line-height:1.6;margin-bottom:16px}    
-.footer{text-align:center;color:var(--muted);font-size:10px;padding:25px;line-height:1.8}    
-.footer-brand{color:var(--navy);font-weight:bold;letter-spacing:1px}    
-.signature{font-family:Georgia,serif;font-style:italic;font-size:15px;color:var(--navy)}    
-.tabs{display:flex;flex-wrap:wrap;gap:7px;margin-bottom:15px}    
-.tab{border:1px solid var(--border);background:white;color:var(--navy);padding:9px 12px;border-radius:6px;font-size:11px}    
-.tab.active{background:var(--navy);color:white}    
-.item-row{display:grid;grid-template-columns:2fr 1fr 1fr auto;gap:8px;margin:8px 0}    
-.contact-card{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:14px;border:1px solid var(--border);border-radius:8px;margin:8px 0}    
-.contact-card strong{display:block;color:var(--navy);font-size:13px}    
-.contact-card small{color:var(--muted)}    
-@media(max-width:1000px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}    
-@media(max-width:700px){    
- .sidebar{transform:translateX(-100%)}    
- .sidebar.open{transform:translateX(0)}    
- .main{margin-left:0;width:100%}    
- .menu-toggle{display:inline-block}    
- .content{padding:15px}    
- .grid{grid-template-columns:repeat(2,minmax(0,1fr))}    
- .quick-links{grid-template-columns:1fr}    
- .page-heading{flex-direction:column}    
- .topbar{padding:0 12px}    
- .topbar-title{font-size:11px}    
- .form-grid{grid-template-columns:1fr}    
- .item-row{grid-template-columns:1fr 1fr}    
- .contact-card{align-items:flex-start;flex-direction:column}    
-}    
-</style>    
-</head>    
-<body>    
-<div class="app">    
-<aside class="sidebar" id="sidebar">    
-  <div class="brand">    
-    <strong>PENTECOSTAL MISSIONARY CHURCH</strong>    
-    <small>PMC CENTRAL COMMAND CENTRE · KIBAHA</small>    
-  </div>    <div class="nav-group">EXECUTIVE COMMAND</div>    
-  <button class="navitem active" data-page="home"><span class="navicon">⌂</span>Home</button>    
-  <button class="navitem" data-page="dashboard"><span class="navicon">▦</span>Executive Dashboard</button>    
-  <button class="navitem" data-page="leadership"><span class="navicon">◇</span>Organisation &amp; Leadership</button>    <div class="nav-group">PEOPLE &amp; CONGREGATIONS</div>    
-  <button class="navitem" data-page="members"><span class="navicon">♙</span>Member Enrolment</button>    
-  <button class="navitem" data-page="families"><span class="navicon">⌂</span>Families &amp; Households</button>    
-  <button class="navitem" data-page="transfers"><span class="navicon">⇄</span>Member Transfers</button>    
-  <button class="navitem" data-page="attendance"><span class="navicon">✓</span>Attendance Centre</button>    <div class="nav-group">SPIRITUAL RECORDS</div>    
-  <button class="navitem" data-page="baptisms"><span class="navicon">♧</span>Baptism Records</button>    
-  <button class="navitem" data-page="marriages"><span class="navicon">♡</span>Marriage Records</button>    
-  <button class="navitem" data-page="presentations"><span class="navicon">✧</span>Child Presentation</button>    <div class="nav-group">FINANCE &amp; STEWARDSHIP</div>    
-  <button class="navitem" data-page="income"><span class="navicon">＋</span>Income &amp; Donations</button>    
-  <button class="navitem" data-page="expenditure"><span class="navicon">−</span>Expenditure</button>    
-  <button class="navitem" data-page="pledges"><span class="navicon">◷</span>Pledges &amp; Contributions</button>    <div class="nav-group">PROJECTS &amp; MISSION</div>    
-  <button class="navitem" data-page="projects"><span class="navicon">▣</span>Projects &amp; Book Centre</button>    
-  <button class="navitem" data-page="bookcentre"><span class="navicon">▤</span>Book Centre Sales &amp; Buyers</button>    
-  <button class="navitem" data-page="inventory"><span class="navicon">▤</span>Inventory &amp; Distribution</button>    
-  <button class="navitem" data-page="containers"><span class="navicon">📦</span>Container Receiving &amp; Inventory Control</button>    
-  <button class="navitem" data-page="missions"><span class="navicon">◎</span>Evangelism &amp; Missions</button>    <div class="nav-group">GOVERNANCE</div>    
-  <button class="navitem" data-page="reports"><span class="navicon">▥</span>Reports &amp; Analytics</button>    
-  <button class="navitem" data-page="settings"><span class="navicon">⚙</span>System Settings</button>    <div class="sidebar-footer">    
-    PENTECOSTAL MISSIONARY CHURCH<br>    
-    Kibaha, Pwani · Tanzania<br>    
-    Faith · Service · Mission    
-  </div>    
-</aside>  <main class="main">    
-<header class="topbar">    
-  <div style="display:flex;align-items:center;gap:12px">    
-    <button class="btn light menu-toggle" onclick="toggleSidebar()">☰</button>    
-    <div class="topbar-title">PMC CENTRAL COMMAND CENTRE · KIBAHA</div>    
-  </div>    
-  <div class="top-actions">    
-    <button class="btn teal" onclick="showPage('bookcentre')">Book Centre</button>    
-  </div>    
-</header>  <div class="content">  <section class="page active" id="page-home">    
-  <div class="hero">    
-    <div style="font-size:11px;letter-spacing:2px;color:#e6cf9c">PENTECOSTAL MISSIONARY CHURCH · KIBAHA</div>    
-    <h1>Faith · Service · Mission</h1>    
-    <p>Central administrative workspace for church leadership, congregational records, spiritual services, financial stewardship, projects, inventory, missions and governance.</p>    
-    <button class="btn gold" onclick="showPage('dashboard')">Open Executive Dashboard →</button>    
-  </div>    
-  <div class="grid">    
-    <div class="stat"><div class="stat-label">REGISTERED MEMBERS</div><div class="stat-value" id="home-members">0</div><div class="stat-note">Member enrolment records</div></div>    
-    <div class="stat"><div class="stat-label">HOUSEHOLDS</div><div class="stat-value" id="home-families">0</div><div class="stat-note">Family register</div></div>    
-    <div class="stat"><div class="stat-label">RECORDED INCOME</div><div class="stat-value" id="home-income">TZS 0</div><div class="stat-note">Income entries</div></div>    
-    <div class="stat"><div class="stat-label">ACTIVE PROJECTS</div><div class="stat-value" id="home-projects">0</div><div class="stat-note">Project register</div></div>    
-  </div>    
-  <h2>Command Centre Navigation</h2>    
-  <div class="quick-links">    
-    <button class="quick-link" onclick="showPage('members')">Member Enrolment<span>Register and maintain member records</span></button>    
-    <button class="quick-link" onclick="showPage('attendance')">Attendance Centre<span>Record attendance and service dates</span></button>    
-    <button class="quick-link" onclick="showPage('income')">Income &amp; Donations<span>Record church income and donations</span></button>    
-    <button class="quick-link" onclick="showPage('containers')">Container Receiving<span>Track containers, boxes, items and distributions</span></button>    
-    <button class="quick-link" onclick="showPage('bookcentre')">Book Centre Sales<span>Register buyers, sales and bulk enquiries</span></button>    
-    <button class="quick-link" onclick="showPage('reports')">Reports &amp; Analytics<span>Review and export administrative records</span></button>    
-  </div>    
-  <div class="panel" style="margin-top:20px">    
-    <h2>PMC Contact Directory</h2>    
-    <div id="home-contacts"></div>    
-  </div>    
-</section>  <section class="page" id="page-dashboard">    
-  <div class="page-heading"><div><h1>Executive Dashboard</h1><div class="subtitle">Institutional overview of records entered into this system</div></div><button class="btn light" onclick="refreshDashboard()">Refresh dashboard</button></div>    
-  <div class="grid" id="dashboard-stats"></div>    
-  <div class="panel"><h2>Financial Summary</h2><div class="grid">    
-    <div class="stat"><div class="stat-label">TOTAL INCOME</div><div class="stat-value" id="dash-income">TZS 0</div></div>    
-    <div class="stat"><div class="stat-label">TOTAL EXPENDITURE</div><div class="stat-value" id="dash-expense">TZS 0</div></div>    
-    <div class="stat"><div class="stat-label">NET BALANCE</div><div class="stat-value" id="dash-balance">TZS 0</div></div>    
-    <div class="stat"><div class="stat-label">PLEDGES RECORDED</div><div class="stat-value" id="dash-pledges">TZS 0</div></div>    
-  </div></div>    
-  <div class="panel"><h2>Book Centre Overview</h2><div id="dashboard-bookcentre"></div></div>    
-  <div class="panel"><h2>System Record Counts</h2><div id="record-counts" class="subtitle"></div></div>    
-</section>  <div id="generated-pages"></div>  <section class="page" id="page-bookcentre">    
-  <div class="page-heading">    
-    <div><h1>Book Centre Sales &amp; Buyer Management</h1><div class="subtitle">Buyer registration, walk-in purchases, cumulative purchase monitoring and bulk enquiries</div></div>    
-  </div>    
-  <div class="notice">    
-    <strong>Buyer registration policy:</strong> Registration is compulsory for a single purchase of 500 books or more. It is also compulsory when an identified buyer's cumulative recorded purchases reach 500 books. Walk-in cash purchases below this threshold may be recorded without opening a buyer account. Historical anonymous transactions are not retrospectively changed.    
-  </div>    
-  <div class="grid">    
-    <div class="stat"><div class="stat-label">BOOKS SOLD</div><div class="stat-value" id="bc-books">0</div><div class="stat-note">Recorded Book Centre sales</div></div>    
-    <div class="stat"><div class="stat-label">SALES VALUE</div><div class="stat-value" id="bc-value">TZS 0</div><div class="stat-note">Book Centre sales ledger</div></div>    
-    <div class="stat"><div class="stat-label">REGISTERED BUYERS</div><div class="stat-value" id="bc-buyers">0</div><div class="stat-note">Buyer accounts</div></div>    
-    <div class="stat"><div class="stat-label">BULK ENQUIRIES</div><div class="stat-value" id="bc-enquiries">0</div><div class="stat-note">Enquiries recorded</div></div>    
-  </div>    <div class="tabs" id="bookcentre-tabs">    
-    <button class="tab active" data-bctab="sales">Record a Sale</button>    
-    <button class="tab" data-bctab="buyers">Buyer Registration</button>    
-    <button class="tab" data-bctab="transactions">Sales Register</button>    
-    <button class="tab" data-bctab="enquiries">Bulk Enquiries</button>    
-    <button class="tab" data-bctab="contacts">Contact Directory</button>    
-  </div>    
-  <div id="bookcentre-content"></div>    
-</section>  <section class="page" id="page-containers">    
- <div class="page-heading"><div><h1>Container Receiving &amp; Inventory Control</h1><div class="subtitle">Container register, box receiving, item classification, distribution and audit trail</div></div></div>    
- <div class="notice">Record physical receiving information accurately. The system does not independently verify shipping documents, customs clearance or physical stock.</div>    
- <div class="tabs" id="container-tabs">    
-  <button class="tab active" data-tab="container-register">Container Register</button>    
-  <button class="tab" data-tab="box-register">Box Register</button>    
-  <button class="tab" data-tab="item-register">Item Classification</button>    
-  <button class="tab" data-tab="distribution-register">Book Release &amp; Distribution</button>    
-  <button class="tab" data-tab="audit-register">Audit Trail</button>    
- </div>    
- <div id="container-content"></div>    
-</section>  <section class="page" id="page-reports">    
- <div class="page-heading"><div><h1>Reports &amp; Analytics</h1><div class="subtitle">Record summaries and downloadable data exports</div></div></div>    
- <div class="panel">    
-  <h2>Available Reports</h2>    
-  <p class="subtitle">Export the records held in this browser as CSV files.</p>    
-  <div id="report-buttons" class="quick-links"></div>    
- </div>    
- <div class="panel"><h2>Financial Position</h2><div id="report-finance"></div></div>    
- <div class="panel"><h2>Book Centre Sales Summary</h2><div id="report-bookcentre"></div></div>    
- <div class="panel"><h2>Operational Record Summary</h2><div id="report-summary"></div></div>    
-</section>  <section class="page" id="page-settings">    
- <div class="page-heading"><div><h1>System Settings</h1><div class="subtitle">Local data management and system information</div></div></div>    
- <div class="panel">    
-  <h2>Backup &amp; Restore</h2>    
-  <p class="subtitle">Download a complete JSON backup of records stored in this browser, or restore a previously downloaded backup.</p>    
-  <div class="form-actions">    
-   <button class="btn teal" onclick="downloadBackup()">Download Full Backup</button>    
-   <button class="btn light" onclick="document.getElementById('restore-file').click()">Restore Backup</button>    
-   <input type="file" id="restore-file" accept=".json,application/json" style="display:none" onchange="restoreBackup(event)">    
-  </div>    
- </div>    
- <div class="panel">    
-  <h2>System Information &amp; Software Credits</h2>    
-  <p class="subtitle">PMC Central Command Centre · Kibaha, Pwani · Tanzania</p>    
-  <p class="subtitle">Current edition: Browser-based application with local browser storage.</p>    
-  <p class="subtitle">Software conceived, architected and developed under AAMUSH TECHNOLOGIES.</p>    
-  <p class="subtitle"><strong>Developing Organisation:</strong> AAMUSH TECHNOLOGIES</p>    
-  <p class="subtitle"><strong>Developer:</strong> Dr. James K. Mushi, PhD</p>    
-  <div class="footer-brand">AAMUSH TECHNOLOGIES</div>    
-  <div class="signature">Dr. James K. Mushi, PhD</div>    
- </div>    
- <div class="panel">    
-  <h2>Data Management</h2>    
-  <p class="subtitle">Deleting all local records is irreversible unless you have downloaded a backup.</p>    
-  <button class="btn red" onclick="clearAllData()">Clear All Local Records</button>    
- </div>    
-</section>  <div class="footer">    
-  <div class="footer-brand">AAMUSH TECHNOLOGIES</div>    
-  Software conceived, architected and developed under AAMUSH TECHNOLOGIES.<br>    
-  <span class="signature">Dr. James K. Mushi, PhD</span><br>    
-  Developing Organisation: AAMUSH TECHNOLOGIES · Developer: Dr. James K. Mushi, PhD<br>    
-  PENTECOSTAL MISSIONARY CHURCH · KIBAHA, PWANI · TANZANIA<br>    
-  Faith · Service · Mission    
-</div>    
-</div>    
-</main>    
-</div>  <script>    
-"use strict";    const STORAGE_KEY = "pmc_central_command_v3";
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PMC Central Command Centre | Kibaha</title>
+<style>
+:root{
+  --navy:#102b46;--navy2:#173e60;--teal:#087f83;--gold:#d5ad59;
+  --bg:#f3f6fa;--white:#fff;--text:#263445;--muted:#718096;
+  --border:#e0e7ef;--red:#b42318;--green:#16804a;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:Arial,Helvetica,sans-serif}
+button,input,select,textarea{font:inherit}
+button{cursor:pointer}
+.app{display:flex;min-height:100vh}
+.sidebar{width:270px;background:var(--navy);color:white;position:fixed;inset:0 auto 0 0;overflow-y:auto;z-index:20;transition:.25s}
+.brand{padding:22px 18px;border-bottom:1px solid #ffffff22}
+.brand strong{display:block;font-size:17px;letter-spacing:1px}
+.brand small{display:block;color:#c6d6e6;margin-top:7px;line-height:1.5}
+.nav-group{padding:13px 12px 3px;color:#d6b86f;font-size:10px;font-weight:bold;letter-spacing:1.3px}
+.navitem{display:flex;align-items:center;gap:12px;width:100%;padding:11px 15px;border:0;background:none;color:#e4edf5;text-align:left;font-size:13px;border-radius:7px}
+.navitem:hover,.navitem.active{background:#ffffff1b;color:#fff}
+.navitem.active{border-left:3px solid var(--gold)}
+.navicon{width:20px;text-align:center;font-size:17px}
+.sidebar-footer{padding:20px 16px;color:#c6d6e6;font-size:11px;line-height:1.6;border-top:1px solid #ffffff22;margin-top:15px}
+.main{margin-left:270px;width:calc(100% - 270px);min-width:0}
+.topbar{height:65px;background:white;border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;padding:0 22px;position:sticky;top:0;z-index:10}
+.topbar-title{font-weight:bold;color:var(--navy);font-size:14px}
+.top-actions{display:flex;gap:8px;align-items:center}
+.btn{border:0;border-radius:6px;padding:9px 13px;font-size:12px;font-weight:bold;background:var(--navy);color:white}
+.btn:hover{opacity:.9}
+.btn.teal{background:var(--teal)}
+.btn.gold{background:var(--gold);color:#182a3b}
+.btn.red{background:var(--red)}
+.btn.light{background:#eaf0f6;color:var(--navy)}
+.menu-toggle{display:none}
+.content{padding:24px;max-width:1500px;margin:auto}
+.page{display:none}
+.page.active{display:block}
+.page-heading{display:flex;justify-content:space-between;align-items:flex-start;gap:15px;margin-bottom:20px}
+h1{font-size:23px;color:var(--navy);margin:0 0 7px}
+h2{font-size:16px;color:var(--navy);margin:0 0 14px}
+h3{font-size:14px;color:var(--navy);margin:0 0 12px}
+.subtitle{font-size:12px;color:var(--muted)}
+.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-bottom:20px}
+.stat,.panel,.form-card{background:white;border:1px solid var(--border);border-radius:10px;padding:17px}
+.stat-label{font-size:11px;color:var(--muted);margin-bottom:9px}
+.stat-value{font-size:25px;color:var(--navy);font-weight:bold}
+.stat-note{font-size:10px;color:var(--muted);margin-top:6px}
+.panel{margin-bottom:18px}
+.panel-head{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:13px}
+.form-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}
+.field{display:flex;flex-direction:column;gap:6px}
+.field.full{grid-column:1/-1}
+label{font-size:11px;font-weight:bold;color:#4b5b6d}
+input,select,textarea{width:100%;padding:10px;border:1px solid #d7e0e9;border-radius:6px;background:white;color:var(--text);font-size:12px;min-width:0}
+textarea{min-height:75px;resize:vertical}
+.form-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:15px}
+.table-wrap{overflow:auto}
+table{border-collapse:collapse;width:100%;font-size:11px;min-width:650px}
+th,td{padding:11px 9px;text-align:left;border-bottom:1px solid var(--border);vertical-align:top}
+th{background:#f3f6fa;color:#506174;font-size:10px;text-transform:uppercase;letter-spacing:.4px}
+td button{margin:2px}
+.search{max-width:260px}
+.empty{text-align:center;color:var(--muted);padding:24px}
+.badge{display:inline-block;padding:4px 7px;border-radius:20px;background:#e8f4f2;color:#08756e;font-size:10px}
+.hero{background:linear-gradient(120deg,#102b46,#087f83);color:white;padding:28px;border-radius:12px;margin-bottom:20px}
+.hero h1{color:white;font-size:26px}
+.hero p{color:#e1edf0;font-size:13px;line-height:1.7;max-width:720px}
+.quick-links{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.quick-link{padding:17px;border:1px solid var(--border);border-radius:9px;background:white;text-align:left;color:var(--navy);font-weight:bold}
+.quick-link span{display:block;font-size:11px;color:var(--muted);font-weight:normal;margin-top:6px}
+.notice{padding:12px;background:#fff8e8;border-left:4px solid var(--gold);font-size:11px;line-height:1.6;margin-bottom:16px}
+.footer{text-align:center;color:var(--muted);font-size:10px;padding:25px;line-height:1.8}
+.footer-brand{color:var(--navy);font-weight:bold;letter-spacing:1px}
+.signature{font-family:Georgia,serif;font-style:italic;font-size:15px;color:var(--navy)}
+.tabs{display:flex;flex-wrap:wrap;gap:7px;margin-bottom:15px}
+.tab{border:1px solid var(--border);background:white;color:var(--navy);padding:9px 12px;border-radius:6px;font-size:11px}
+.tab.active{background:var(--navy);color:white}
+.item-row{display:grid;grid-template-columns:2fr 1fr 1fr auto;gap:8px;margin:8px 0}
+.contact-card{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:14px;border:1px solid var(--border);border-radius:8px;margin:8px 0}
+.contact-card strong{display:block;color:var(--navy);font-size:13px}
+.contact-card small{color:var(--muted)}
+@media(max-width:1000px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:700px){
+ .sidebar{transform:translateX(-100%)}
+ .sidebar.open{transform:translateX(0)}
+ .main{margin-left:0;width:100%}
+ .menu-toggle{display:inline-block}
+ .content{padding:15px}
+ .grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .quick-links{grid-template-columns:1fr}
+ .page-heading{flex-direction:column}
+ .topbar{padding:0 12px}
+ .topbar-title{font-size:11px}
+ .form-grid{grid-template-columns:1fr}
+ .item-row{grid-template-columns:1fr 1fr}
+ .contact-card{align-items:flex-start;flex-direction:column}
+}
+</style>
+</head>
+<body>
+<div class="app">
+<aside class="sidebar" id="sidebar">
+  <div class="brand">
+    <strong>PENTECOSTAL MISSIONARY CHURCH</strong>
+    <small>PMC CENTRAL COMMAND CENTRE · KIBAHA</small>
+  </div>
+
+  <div class="nav-group">EXECUTIVE COMMAND</div>
+  <button class="navitem active" data-page="home"><span class="navicon">⌂</span>Home</button>
+  <button class="navitem" data-page="dashboard"><span class="navicon">▦</span>Executive Dashboard</button>
+  <button class="navitem" data-page="leadership"><span class="navicon">◇</span>Organisation &amp; Leadership</button>
+
+  <div class="nav-group">PEOPLE &amp; CONGREGATIONS</div>
+  <button class="navitem" data-page="members"><span class="navicon">♙</span>Member Enrolment</button>
+  <button class="navitem" data-page="families"><span class="navicon">⌂</span>Families &amp; Households</button>
+  <button class="navitem" data-page="transfers"><span class="navicon">⇄</span>Member Transfers</button>
+  <button class="navitem" data-page="attendance"><span class="navicon">✓</span>Attendance Centre</button>
+
+  <div class="nav-group">SPIRITUAL RECORDS</div>
+  <button class="navitem" data-page="baptisms"><span class="navicon">♧</span>Baptism Records</button>
+  <button class="navitem" data-page="marriages"><span class="navicon">♡</span>Marriage Records</button>
+  <button class="navitem" data-page="presentations"><span class="navicon">✧</span>Child Presentation</button>
+
+  <div class="nav-group">FINANCE &amp; STEWARDSHIP</div>
+  <button class="navitem" data-page="income"><span class="navicon">＋</span>Income &amp; Donations</button>
+  <button class="navitem" data-page="expenditure"><span class="navicon">−</span>Expenditure</button>
+  <button class="navitem" data-page="pledges"><span class="navicon">◷</span>Pledges &amp; Contributions</button>
+
+  <div class="nav-group">PROJECTS &amp; MISSION</div>
+  <button class="navitem" data-page="projects"><span class="navicon">▣</span>Projects &amp; Book Centre</button>
+  <button class="navitem" data-page="bookcentre"><span class="navicon">▤</span>Book Centre Sales &amp; Buyers</button>
+  <button class="navitem" data-page="inventory"><span class="navicon">▤</span>Inventory &amp; Distribution</button>
+  <button class="navitem" data-page="containers"><span class="navicon">📦</span>Container Receiving &amp; Inventory Control</button>
+  <button class="navitem" data-page="missions"><span class="navicon">◎</span>Evangelism &amp; Missions</button>
+
+  <div class="nav-group">GOVERNANCE</div>
+  <button class="navitem" data-page="reports"><span class="navicon">▥</span>Reports &amp; Analytics</button>
+  <button class="navitem" data-page="settings"><span class="navicon">⚙</span>System Settings</button>
+
+  <div class="sidebar-footer">
+    PENTECOSTAL MISSIONARY CHURCH<br>
+    Kibaha, Pwani · Tanzania<br>
+    Faith · Service · Mission
+  </div>
+</aside>
+
+<main class="main">
+<header class="topbar">
+  <div style="display:flex;align-items:center;gap:12px">
+    <button class="btn light menu-toggle" onclick="toggleSidebar()">☰</button>
+    <div class="topbar-title">PMC CENTRAL COMMAND CENTRE · KIBAHA</div>
+  </div>
+  <div class="top-actions">
+    <button class="btn teal" onclick="showPage('bookcentre')">Book Centre</button>
+  </div>
+</header>
+
+<div class="content">
+
+<section class="page active" id="page-home">
+  <div class="hero">
+    <div style="font-size:11px;letter-spacing:2px;color:#e6cf9c">PENTECOSTAL MISSIONARY CHURCH · KIBAHA</div>
+    <h1>Faith · Service · Mission</h1>
+    <p>Central administrative workspace for church leadership, congregational records, spiritual services, financial stewardship, projects, inventory, missions and governance.</p>
+    <button class="btn gold" onclick="showPage('dashboard')">Open Executive Dashboard →</button>
+  </div>
+  <div class="grid">
+    <div class="stat"><div class="stat-label">REGISTERED MEMBERS</div><div class="stat-value" id="home-members">0</div><div class="stat-note">Member enrolment records</div></div>
+    <div class="stat"><div class="stat-label">HOUSEHOLDS</div><div class="stat-value" id="home-families">0</div><div class="stat-note">Family register</div></div>
+    <div class="stat"><div class="stat-label">RECORDED INCOME</div><div class="stat-value" id="home-income">TZS 0</div><div class="stat-note">Income entries</div></div>
+    <div class="stat"><div class="stat-label">ACTIVE PROJECTS</div><div class="stat-value" id="home-projects">0</div><div class="stat-note">Project register</div></div>
+  </div>
+  <h2>Command Centre Navigation</h2>
+  <div class="quick-links">
+    <button class="quick-link" onclick="showPage('members')">Member Enrolment<span>Register and maintain member records</span></button>
+    <button class="quick-link" onclick="showPage('attendance')">Attendance Centre<span>Record attendance and service dates</span></button>
+    <button class="quick-link" onclick="showPage('income')">Income &amp; Donations<span>Record church income and donations</span></button>
+    <button class="quick-link" onclick="showPage('containers')">Container Receiving<span>Track containers, boxes, items and distributions</span></button>
+    <button class="quick-link" onclick="showPage('bookcentre')">Book Centre Sales<span>Register buyers, sales and bulk enquiries</span></button>
+    <button class="quick-link" onclick="showPage('reports')">Reports &amp; Analytics<span>Review and export administrative records</span></button>
+  </div>
+  <div class="panel" style="margin-top:20px">
+    <h2>PMC Contact Directory</h2>
+    <div id="home-contacts"></div>
+  </div>
+</section>
+
+<section class="page" id="page-dashboard">
+  <div class="page-heading"><div><h1>Executive Dashboard</h1><div class="subtitle">Institutional overview of records entered into this system</div></div><button class="btn light" onclick="refreshDashboard()">Refresh dashboard</button></div>
+  <div class="grid" id="dashboard-stats"></div>
+  <div class="panel"><h2>Financial Summary</h2><div class="grid">
+    <div class="stat"><div class="stat-label">TOTAL INCOME</div><div class="stat-value" id="dash-income">TZS 0</div></div>
+    <div class="stat"><div class="stat-label">TOTAL EXPENDITURE</div><div class="stat-value" id="dash-expense">TZS 0</div></div>
+    <div class="stat"><div class="stat-label">NET BALANCE</div><div class="stat-value" id="dash-balance">TZS 0</div></div>
+    <div class="stat"><div class="stat-label">PLEDGES RECORDED</div><div class="stat-value" id="dash-pledges">TZS 0</div></div>
+  </div></div>
+  <div class="panel"><h2>Book Centre Overview</h2><div id="dashboard-bookcentre"></div></div>
+  <div class="panel"><h2>System Record Counts</h2><div id="record-counts" class="subtitle"></div></div>
+</section>
+
+<div id="generated-pages"></div>
+
+<section class="page" id="page-bookcentre">
+  <div class="page-heading">
+    <div><h1>Book Centre Sales &amp; Buyer Management</h1><div class="subtitle">Buyer registration, walk-in purchases, cumulative purchase monitoring and bulk enquiries</div></div>
+  </div>
+  <div class="notice">
+    <strong>Buyer registration policy:</strong> Registration is compulsory for a single purchase of 500 books or more. It is also compulsory when an identified buyer's cumulative recorded purchases reach 500 books. Walk-in cash purchases below this threshold may be recorded without opening a buyer account. Historical anonymous transactions are not retrospectively changed.
+  </div>
+  <div class="grid">
+    <div class="stat"><div class="stat-label">BOOKS SOLD</div><div class="stat-value" id="bc-books">0</div><div class="stat-note">Recorded Book Centre sales</div></div>
+    <div class="stat"><div class="stat-label">SALES VALUE</div><div class="stat-value" id="bc-value">TZS 0</div><div class="stat-note">Book Centre sales ledger</div></div>
+    <div class="stat"><div class="stat-label">REGISTERED BUYERS</div><div class="stat-value" id="bc-buyers">0</div><div class="stat-note">Buyer accounts</div></div>
+    <div class="stat"><div class="stat-label">BULK ENQUIRIES</div><div class="stat-value" id="bc-enquiries">0</div><div class="stat-note">Enquiries recorded</div></div>
+  </div>
+
+  <div class="tabs" id="bookcentre-tabs">
+    <button class="tab active" data-bctab="sales">Record a Sale</button>
+    <button class="tab" data-bctab="buyers">Buyer Registration</button>
+    <button class="tab" data-bctab="transactions">Sales Register</button>
+    <button class="tab" data-bctab="enquiries">Bulk Enquiries</button>
+    <button class="tab" data-bctab="contacts">Contact Directory</button>
+  </div>
+  <div id="bookcentre-content"></div>
+</section>
+
+<section class="page" id="page-containers">
+ <div class="page-heading"><div><h1>Container Receiving &amp; Inventory Control</h1><div class="subtitle">Container register, box receiving, item classification, distribution and audit trail</div></div></div>
+ <div class="notice">Record physical receiving information accurately. The system does not independently verify shipping documents, customs clearance or physical stock.</div>
+ <div class="tabs" id="container-tabs">
+  <button class="tab active" data-tab="container-register">Container Register</button>
+  <button class="tab" data-tab="box-register">Box Register</button>
+  <button class="tab" data-tab="item-register">Item Classification</button>
+  <button class="tab" data-tab="distribution-register">Book Release &amp; Distribution</button>
+  <button class="tab" data-tab="audit-register">Audit Trail</button>
+ </div>
+ <div id="container-content"></div>
+</section>
+
+<section class="page" id="page-reports">
+ <div class="page-heading"><div><h1>Reports &amp; Analytics</h1><div class="subtitle">Record summaries and downloadable data exports</div></div></div>
+ <div class="panel">
+  <h2>Available Reports</h2>
+  <p class="subtitle">Export the records held in this browser as CSV files.</p>
+  <div id="report-buttons" class="quick-links"></div>
+ </div>
+ <div class="panel"><h2>Financial Position</h2><div id="report-finance"></div></div>
+ <div class="panel"><h2>Book Centre Sales Summary</h2><div id="report-bookcentre"></div></div>
+ <div class="panel"><h2>Operational Record Summary</h2><div id="report-summary"></div></div>
+</section>
+
+<section class="page" id="page-settings">
+ <div class="page-heading"><div><h1>System Settings</h1><div class="subtitle">Local data management and system information</div></div></div>
+ <div class="panel">
+  <h2>Backup &amp; Restore</h2>
+  <p class="subtitle">Download a complete JSON backup of records stored in this browser, or restore a previously downloaded backup.</p>
+  <div class="form-actions">
+   <button class="btn teal" onclick="downloadBackup()">Download Full Backup</button>
+   <button class="btn light" onclick="document.getElementById('restore-file').click()">Restore Backup</button>
+   <input type="file" id="restore-file" accept=".json,application/json" style="display:none" onchange="restoreBackup(event)">
+  </div>
+ </div>
+ <div class="panel">
+  <h2>System Information &amp; Software Credits</h2>
+  <p class="subtitle">PMC Central Command Centre · Kibaha, Pwani · Tanzania</p>
+  <p class="subtitle">Current edition: Browser-based application with local browser storage.</p>
+  <p class="subtitle">Software conceived, architected and developed under AAMUSH TECHNOLOGIES.</p>
+  <p class="subtitle"><strong>Developing Organisation:</strong> AAMUSH TECHNOLOGIES</p>
+  <p class="subtitle"><strong>Developer:</strong> Dr. James K. Mushi, PhD</p>
+  <div class="footer-brand">AAMUSH TECHNOLOGIES</div>
+  <div class="signature">Dr. James K. Mushi, PhD</div>
+ </div>
+ <div class="panel">
+  <h2>Data Management</h2>
+  <p class="subtitle">Deleting all local records is irreversible unless you have downloaded a backup.</p>
+  <button class="btn red" onclick="clearAllData()">Clear All Local Records</button>
+ </div>
+</section>
+
+<div class="footer">
+  <div class="footer-brand">AAMUSH TECHNOLOGIES</div>
+  Software conceived, architected and developed under AAMUSH TECHNOLOGIES.<br>
+  <span class="signature">Dr. James K. Mushi, PhD</span><br>
+  Developing Organisation: AAMUSH TECHNOLOGIES · Developer: Dr. James K. Mushi, PhD<br>
+  PENTECOSTAL MISSIONARY CHURCH · KIBAHA, PWANI · TANZANIA<br>
+  Faith · Service · Mission
+</div>
+</div>
+</main>
+</div>
+
+<script>
+"use strict";
+
+const STORAGE_KEY = "pmc_central_command_v3";
 const SITE_URL = location.href.split("#")[0];
 
 const PMC_CONTACTS = [
-{
-name:"Rose Garvas Masanja",
-role:"BOOK CENTRE CUSTOMER SERVICE",
-phone:"+255 624 709 494",
-number:"255624709494",
-priority:"primary",
-message:"Greetings. I am contacting the Pentecostal Missionary Church Book Centre to enquire about available books, Bibles and Christian literature.\n\nKindly assist me with information about the publications currently available, their prices and how I can place an order or obtain the books I need.\n\nThank you for your assistance. May God bless you."
-},
-{
-name:"Bishop Dr. Gervas Martin Masanja",
-role:"DIRECTOR · MINISTRY AND INSTITUTIONAL ENQUIRIES",
-phone:"+255 754 590 926",
-number:"255754590926",
-priority:"secondary",
-message:"Greetings, Director.\n\nI am contacting you regarding the ministry of the Pentecostal Missionary Church and its Book Centre.\n\nI would appreciate the opportunity to enquire about the ministry, Christian literature distribution, available publications and any relevant institutional or ministry-related matters.\n\nThank you for your time. May God continue to bless the ministry and its work."
-}
+  {
+    name:"Rose Garvas Masanja",
+    role:"BOOK CENTRE CUSTOMER SERVICE",
+    phone:"+255 624 709 494",
+    number:"255624709494",
+    priority:"primary",
+    message:"Greetings. I am contacting the Pentecostal Missionary Church Book Centre to enquire about available books, Bibles and Christian literature.\n\nKindly assist me with information about the publications currently available, their prices and how I can place an order or obtain the books I need.\n\nThank you for your assistance. May God bless you."
+  },
+  {
+    name:"Bishop Dr. Gervas Martin Masanja",
+    role:"DIRECTOR · MINISTRY AND INSTITUTIONAL ENQUIRIES",
+    phone:"+255 754 590 926",
+    number:"255754590926",
+    priority:"secondary",
+    message:"Greetings, Director.\n\nI am contacting you regarding the ministry of the Pentecostal Missionary Church and its Book Centre.\n\nI would appreciate the opportunity to enquire about the ministry, Christian literature distribution, available publications and any relevant institutional or ministry-related matters.\n\nThank you for your time. May God continue to bless the ministry and its work."
+  }
 ];
-
 const definitions = {
-leadership:{title:"Organisation & Leadership",fields:["Full Name","Position / Office","Department","Congregation","Phone","Email","Appointment Date","Status"]},
-members:{title:"Member Enrolment",fields:["Member Number","Full Name","Gender","Date of Birth","Phone","Email","Congregation","Household","Date Joined","Membership Status"]},
-families:{title:"Families & Households",fields:["Household Number","Household Name","Head of Household","Phone","Address / Area","Congregation","Number of Members","Notes"]},
-transfers:{title:"Member Transfers",fields:["Member Number","Member Name","From Congregation","To Congregation","Transfer Date","Authorised By","Reference / Notes"]},
-attendance:{title:"Attendance Centre",fields:["Service Date","Service Type","Congregation","Attendance Count","Men","Women","Children","Recorded By","Notes"]},
-baptisms:{title:"Baptism Records",fields:["Member Name","Member Number","Date of Baptism","Baptism Venue","Officiating Minister","Witnesses","Certificate Number","Notes"]},
-marriages:{title:"Marriage Records",fields:["Husband Name","Wife Name","Marriage Date","Venue","Officiating Minister","Witnesses","Certificate Number","Notes"]},
-presentations:{title:"Child Presentation",fields:["Child Name","Date of Birth","Presentation Date","Parent / Guardian","Congregation","Officiating Minister","Certificate Number","Notes"]},
-income:{title:"Income & Donations",fields:["Date","Income Category","Source / Donor","Description","Amount (TZS)","Payment Method","Reference Number","Received By"]},
-expenditure:{title:"Expenditure",fields:["Date","Expense Category","Payee","Description","Amount (TZS)","Payment Method","Voucher Number","Authorised By"]},
-pledges:{title:"Pledges & Contributions",fields:["Date","Contributor","Purpose","Pledged Amount (TZS)","Amount Paid (TZS)","Balance (TZS)","Due Date","Status"]},
-projects:{title:"Projects & Book Centre",fields:["Project / Activity Name","Project Category","Responsible Person","Start Date","End Date","Approved Budget (TZS)","Status","Description"]},
-inventory:{title:"Inventory & Distribution",fields:["Item / Book Name","Category","Quantity Received","Quantity Distributed","Balance","Storage Location","Date Updated","Responsible Person"]},
-missions:{title:"Evangelism & Missions",fields:["Mission / Activity","Location","Date","Team Leader","Team Members","People Reached","Follow-up Required","Notes"]}
+ leadership:{title:"Organisation & Leadership",fields:["Full Name","Position / Office","Department","Congregation","Phone","Email","Appointment Date","Status"]},
+ members:{title:"Member Enrolment",fields:["Member Number","Full Name","Gender","Date of Birth","Phone","Email","Congregation","Household","Date Joined","Membership Status"]},
+ families:{title:"Families & Households",fields:["Household Number","Household Name","Head of Household","Phone","Address / Area","Congregation","Number of Members","Notes"]},
+ transfers:{title:"Member Transfers",fields:["Member Number","Member Name","From Congregation","To Congregation","Transfer Date","Authorised By","Reference / Notes"]},
+ attendance:{title:"Attendance Centre",fields:["Service Date","Service Type","Congregation","Attendance Count","Men","Women","Children","Recorded By","Notes"]},
+ baptisms:{title:"Baptism Records",fields:["Member Name","Member Number","Date of Baptism","Baptism Venue","Officiating Minister","Witnesses","Certificate Number","Notes"]},
+ marriages:{title:"Marriage Records",fields:["Husband Name","Wife Name","Marriage Date","Venue","Officiating Minister","Witnesses","Certificate Number","Notes"]},
+ presentations:{title:"Child Presentation",fields:["Child Name","Date of Birth","Presentation Date","Parent / Guardian","Congregation","Officiating Minister","Certificate Number","Notes"]},
+ income:{title:"Income & Donations",fields:["Date","Income Category","Source / Donor","Description","Amount (TZS)","Payment Method","Reference Number","Received By"]},
+ expenditure:{title:"Expenditure",fields:["Date","Expense Category","Payee","Description","Amount (TZS)","Payment Method","Voucher Number","Authorised By"]},
+ pledges:{title:"Pledges & Contributions",fields:["Date","Contributor","Purpose","Pledged Amount (TZS)","Amount Paid (TZS)","Balance (TZS)","Due Date","Status"]},
+ projects:{title:"Projects & Book Centre",fields:["Project / Activity Name","Project Category","Responsible Person","Start Date","End Date","Approved Budget (TZS)","Status","Description"]},
+ inventory:{title:"Inventory & Distribution",fields:["Item / Book Name","Category","Quantity Received","Quantity Distributed","Balance","Storage Location","Date Updated","Responsible Person"]},
+ missions:{title:"Evangelism & Missions",fields:["Mission / Activity","Location","Date","Team Leader","Team Members","People Reached","Follow-up Required","Notes"]}
 };
 
 const blankDB = () => ({
-records:Object.fromEntries(Object.keys(definitions).map(k=>[k,[]])),
-containers:[],boxes:[],items:[],distributions:[],audit:[],
-bookBuyers:[],bookSales:[],bookEnquiries:[]
+ records:Object.fromEntries(Object.keys(definitions).map(k=>[k,[]])),
+ containers:[],boxes:[],items:[],distributions:[],audit:[],
+ bookBuyers:[],bookSales:[],bookEnquiries:[]
 });
 
 let db = loadDB();
 
 function loadDB(){
-try{
-const saved=JSON.parse(localStorage.getItem(STORAGE_KEY));
-if(!saved)return blankDB();
-const base=blankDB();
-return {
-...base,...saved,
-records:{...base.records,...(saved.records||{})},
-bookBuyers:Array.isArray(saved.bookBuyers)?saved.bookBuyers:[],
-bookSales:Array.isArray(saved.bookSales)?saved.bookSales:[],
-bookEnquiries:Array.isArray(saved.bookEnquiries)?saved.bookEnquiries:[]
-};
-}catch(e){return blankDB()}
+ try{
+  const saved=JSON.parse(localStorage.getItem(STORAGE_KEY));
+  if(!saved)return blankDB();
+  const base=blankDB();
+  return {
+   ...base,...saved,
+   records:{...base.records,...(saved.records||{})},
+   bookBuyers:Array.isArray(saved.bookBuyers)?saved.bookBuyers:[],
+   bookSales:Array.isArray(saved.bookSales)?saved.bookSales:[],
+   bookEnquiries:Array.isArray(saved.bookEnquiries)?saved.bookEnquiries:[]
+  };
+ }catch(e){return blankDB()}
 }
 function saveDB(){localStorage.setItem(STORAGE_KEY,JSON.stringify(db));refreshDashboard()}
 function uid(){return "PMC-"+Date.now().toString(36).toUpperCase()+"-"+Math.random().toString(36).slice(2,6).toUpperCase()}
-function esc(v){return String(v??"").replace(/[&<>"']/g,c=>({"&":"&","<":"<",">":">",'"':""","'":"'"}[c]))}
+function esc(v){return String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
 function money(n){return "TZS "+Number(n||0).toLocaleString("en-US")}
 function notify(msg){alert(msg)}
 function toggleSidebar(){document.getElementById("sidebar").classList.toggle("open")}
 
 function showPage(key){
-const page=document.getElementById("page-"+key);
-if(!page){notify("This section is not available.");return}
-document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));
-page.classList.add("active");
-document.querySelectorAll(".navitem").forEach(b=>b.classList.toggle("active",b.dataset.page===key));
-document.getElementById("sidebar").classList.remove("open");
-if(definitions[key])renderModule(key);
-if(key==="dashboard")refreshDashboard();
-if(key==="reports")renderReports();
-if(key==="containers")renderContainerTab();
-if(key==="bookcentre")renderBookCentreTab();
-window.scrollTo({top:0,behavior:"smooth"});
+ const page=document.getElementById("page-"+key);
+ if(!page){notify("This section is not available.");return}
+ document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));
+ page.classList.add("active");
+ document.querySelectorAll(".navitem").forEach(b=>b.classList.toggle("active",b.dataset.page===key));
+ document.getElementById("sidebar").classList.remove("open");
+ if(definitions[key])renderModule(key);
+ if(key==="dashboard")refreshDashboard();
+ if(key==="reports")renderReports();
+ if(key==="containers")renderContainerTab();
+ if(key==="bookcentre")renderBookCentreTab();
+ window.scrollTo({top:0,behavior:"smooth"});
 }
 document.querySelectorAll(".navitem").forEach(b=>b.addEventListener("click",()=>showPage(b.dataset.page)));
 
 function buildModules(){
-const host=document.getElementById("generated-pages");
-host.innerHTML=Object.entries(definitions).map(([key,m])=>`
+ const host=document.getElementById("generated-pages");
+ host.innerHTML=Object.entries(definitions).map(([key,m])=>`
+ <section class="page" id="page-${key}">
+  <div class="page-heading"><div><h1>${esc(m.title)}</h1><div class="subtitle">Create, maintain, search and export ${esc(m.title.toLowerCase())} records.</div></div></div>
+  <div class="panel">
+   <div class="panel-head"><h2>Record Entry</h2><span class="badge">Data entry</span></div>
+   <form id="form-${key}" onsubmit="saveModuleRecord(event,'${key}')">
+    <div class="form-grid">${m.fields.map((f,i)=>`<div class="field"><label>${esc(f)}</label><input name="f${i}" ${/Date/.test(f)?"type=date":/Amount|Count|Quantity|Number of Members|Men|Women|Children|People Reached/.test(f)?"type=number min=0 step=any":""} ${i===0?"required":""}></div>`).join("")}</div>
+    <div class="form-actions"><button class="btn teal" type="submit">Save Record</button><button class="btn light" type="reset">Clear Form</button></div>
+   </form>
+  </div>
+  <div class="panel">
+   <div class="panel-head"><h2>Records Register</h2><input class="search" placeholder="Search records..." oninput="filterTable('${key}',this.value)"></div>
+   <div class="table-wrap"><table><thead><tr>${m.fields.map(f=>`<th>${esc(f)}</th>`).join("")}<th>Actions</th></tr></thead><tbody id="tbody-${key}"></tbody></table></div>
+  </div>
+ </section>`).join("");
+}
+function renderModule(key){
+ const rows=db.records[key]||[];
+ const body=document.getElementById("tbody-"+key);
+ if(!body)return;
+ body.innerHTML=rows.length?rows.map(r=>`<tr>${r.values.map(v=>`<td>${esc(v)}</td>`).join("")}<td><button class="btn light" onclick="editModuleRecord('${key}','${r.id}')">Edit</button><button class="btn red" onclick="deleteModuleRecord('${key}','${r.id}')">Delete</button></td></tr>`).join(""):`<tr><td colspan="${definitions[key].fields.length+1}" class="empty">No records entered yet.</td></tr>`;
+}
+function saveModuleRecord(e,key){
+ e.preventDefault();
+ const form=e.target;
+ const values=definitions[key].fields.map((_,i)=>form.elements["f"+i].value.trim());
+ if(!values[0])return notify("Please complete the first required field.");
+ const editing=form.dataset.editing;
+ if(editing){
+  const rec=db.records[key].find(r=>r.id===editing);
+  if(rec)rec.values=values;
+  delete form.dataset.editing;
+ }else db.records[key].push({id:uid(),values,created:new Date().toISOString()});
+ saveDB();form.reset();renderModule(key);notify("Record saved successfully.");
+}
+function editModuleRecord(key,id){
+ const r=db.records[key].find(x=>x.id===id);if(!r)return;
+ showPage(key);
+ const form=document.getElementById("form-"+key);
+ r.values.forEach((v,i)=>form.elements["f"+i].value=v);
+ form.dataset.editing=id;
+ form.scrollIntoView({behavior:"smooth",block:"center"});
+}
+function deleteModuleRecord(key,id){
+ if(!confirm("Delete this record?"))return;
+ db.records[key]=db.records[key].filter(r=>r.id!==id);saveDB();renderModule(key);
+}
+function filterTable(key,q){
+ const body=document.getElementById("tbody-"+key);
+ const term=q.toLowerCase();
+ [...body.rows].forEach(row=>row.style.display=row.innerText.toLowerCase().includes(term)?"":"none");
+}
 
- <section class="page" id="page-${key}">    
-  <div class="page-heading"><div><h1>${esc(m.title)}</h1><div class="subtitle">Create, maintain, search and export ${esc(m.title.toLowerCase())} records.</div></div></div>    
-  <div class="panel">    
-   <div class="panel-head"><h2>Record Entry</h2><span class="badge">Data entry</span></div>    
-   <form id="form-${key}" onsubmit="saveModuleRecord(event,'${key}')">    
-    <div class="form-grid">${m.fields.map((f,i)=>`<div class="field"><label>${esc(f)}</label><input name="f${i}" ${/Date/.test(f)?"type=date":/Amount|Count|Quantity|Number of Members|Men|Women|Children|People Reached/.test(f)?"type=number min=0 step=any":""} ${i===0?"required":""}></div>`).join("")}</div>    
-    <div class="form-actions"><button class="btn teal" type="submit">Save Record</button><button class="btn light" type="reset">Clear Form</button></div>    
-   </form>    
-  </div>    
-  <div class="panel">    
-   <div class="panel-head"><h2>Records Register</h2><input class="search" placeholder="Search records..." oninput="filterTable('${key}',this.value)"></div>    
-   <div class="table-wrap"><table><thead><tr>${m.fields.map(f=>`<th>${esc(f)}</th>`).join("")}<th>Actions</th></tr></thead><tbody id="tbody-${key}"></tbody></table></div>    
-  </div>    
- </section>`).join("");    
-}    
-function renderModule(key){    
- const rows=db.records[key]||[];    
- const body=document.getElementById("tbody-"+key);    
- if(!body)return;    
- body.innerHTML=rows.length?rows.map(r=>`<tr>${r.values.map(v=>`<td>${esc(v)}</td>`).join("")}<td><button class="btn light" onclick="editModuleRecord('${key}','${r.id}')">Edit</button><button class="btn red" onclick="deleteModuleRecord('${key}','${r.id}')">Delete</button></td></tr>`).join(""):`<tr><td colspan="${definitions[key].fields.length+1}" class="empty">No records entered yet.</td></tr>`;    
-}    
-function saveModuleRecord(e,key){    
- e.preventDefault();    
- const form=e.target;    
- const values=definitions[key].fields.map((_,i)=>form.elements["f"+i].value.trim());    
- if(!values[0])return notify("Please complete the first required field.");    
- const editing=form.dataset.editing;    
- if(editing){    
-  const rec=db.records[key].find(r=>r.id===editing);    
-  if(rec)rec.values=values;    
-  delete form.dataset.editing;    
- }else db.records[key].push({id:uid(),values,created:new Date().toISOString()});    
- saveDB();form.reset();renderModule(key);notify("Record saved successfully.");    
-}    
-function editModuleRecord(key,id){    
- const r=db.records[key].find(x=>x.id===id);if(!r)return;    
- showPage(key);    
- const form=document.getElementById("form-"+key);    
- r.values.forEach((v,i)=>form.elements["f"+i].value=v);    
- form.dataset.editing=id;    
- form.scrollIntoView({behavior:"smooth",block:"center"});    
-}    
-function deleteModuleRecord(key,id){    
- if(!confirm("Delete this record?"))return;    
- db.records[key]=db.records[key].filter(r=>r.id!==id);saveDB();renderModule(key);    
-}    
-function filterTable(key,q){    
- const body=document.getElementById("tbody-"+key);    
- const term=q.toLowerCase();    
- [...body.rows].forEach(row=>row.style.display=row.innerText.toLowerCase().includes(term)?"":"none");    
-}    function refreshDashboard(){
-const count=k=>(db.records[k]||[]).length;
-const sum=k=>(db.records[k]||[]).reduce((a,r)=>a+Number(r.values[4]||0),0);
-const totalIncome=sum("income"),totalExpense=sum("expenditure"),pledges=(db.records.pledges||[]).reduce((a,r)=>a+Number(r.values[3]||0),0);
-const stats=[["Members",count("members")],["Households",count("families")],["Attendance Entries",count("attendance")],["Baptisms",count("baptisms")],["Marriage Records",count("marriages")],["Projects",count("projects")],["Containers",db.containers.length],["Missions",count("missions")]];
-document.getElementById("dashboard-stats").innerHTML=stats.map(s=><div class="stat"><div class="stat-label">${s[0].toUpperCase()}</div><div class="stat-value">${s[1]}</div></div>).join("");
-document.getElementById("dash-income").textContent=money(totalIncome);
-document.getElementById("dash-expense").textContent=money(totalExpense);
-document.getElementById("dash-balance").textContent=money(totalIncome-totalExpense);
-document.getElementById("dash-pledges").textContent=money(pledges);
-document.getElementById("record-counts").innerHTML=Object.entries(definitions).map(([k,m])=>${esc(m.title)}: <strong>${count(k)}</strong>).join("   |   ") + <br>Containers: <strong>${db.containers.length}</strong> | Boxes: <strong>${db.boxes.length}</strong> | Items: <strong>${db.items.length}</strong> | Distributions: <strong>${db.distributions.length}</strong>;
-document.getElementById("home-members").textContent=count("members");
-document.getElementById("home-families").textContent=count("families");
-document.getElementById("home-income").textContent=money(totalIncome);
-document.getElementById("home-projects").textContent=count("projects");
-renderBookCentreStats();
+function refreshDashboard(){
+ const count=k=>(db.records[k]||[]).length;
+ const sum=k=>(db.records[k]||[]).reduce((a,r)=>a+Number(r.values[4]||0),0);
+ const totalIncome=sum("income"),totalExpense=sum("expenditure"),pledges=(db.records.pledges||[]).reduce((a,r)=>a+Number(r.values[3]||0),0);
+ const stats=[["Members",count("members")],["Households",count("families")],["Attendance Entries",count("attendance")],["Baptisms",count("baptisms")],["Marriage Records",count("marriages")],["Projects",count("projects")],["Containers",db.containers.length],["Missions",count("missions")]];
+ document.getElementById("dashboard-stats").innerHTML=stats.map(s=>`<div class="stat"><div class="stat-label">${s[0].toUpperCase()}</div><div class="stat-value">${s[1]}</div></div>`).join("");
+ document.getElementById("dash-income").textContent=money(totalIncome);
+ document.getElementById("dash-expense").textContent=money(totalExpense);
+ document.getElementById("dash-balance").textContent=money(totalIncome-totalExpense);
+ document.getElementById("dash-pledges").textContent=money(pledges);
+ document.getElementById("record-counts").innerHTML=Object.entries(definitions).map(([k,m])=>`${esc(m.title)}: <strong>${count(k)}</strong>`).join(" &nbsp; | &nbsp; ") + `<br>Containers: <strong>${db.containers.length}</strong> | Boxes: <strong>${db.boxes.length}</strong> | Items: <strong>${db.items.length}</strong> | Distributions: <strong>${db.distributions.length}</strong>`;
+ document.getElementById("home-members").textContent=count("members");
+ document.getElementById("home-families").textContent=count("families");
+ document.getElementById("home-income").textContent=money(totalIncome);
+ document.getElementById("home-projects").textContent=count("projects");
+ renderBookCentreStats();
 }
 function sumField(key,index){return db.records[key].reduce((a,r)=>a+Number(r.values[index]||0),0)}
 
 function csvCell(v){return '"'+String(v??"").replace(/"/g,'""')+'"'}
 function downloadCSV(key){
-const m=definitions[key];const rows=db.records[key]||[];
-const csv=[m.fields,...rows.map(r=>r.values)].map(row=>row.map(csvCell).join(",")).join("\r\n");
-downloadText(key+"-records.csv",csv,"text/csv;charset=utf-8");
+ const m=definitions[key];const rows=db.records[key]||[];
+ const csv=[m.fields,...rows.map(r=>r.values)].map(row=>row.map(csvCell).join(",")).join("\r\n");
+ downloadText(key+"-records.csv",csv,"text/csv;charset=utf-8");
 }
 function downloadText(name,text,type){
-const blob=new Blob([text],{type});const url=URL.createObjectURL(blob);
-const a=document.createElement("a");a.href=url;a.download=name;a.click();URL.revokeObjectURL(url);
+ const blob=new Blob([text],{type});const url=URL.createObjectURL(blob);
+ const a=document.createElement("a");a.href=url;a.download=name;a.click();URL.revokeObjectURL(url);
 }
 function renderReports(){
-document.getElementById("report-buttons").innerHTML=Object.entries(definitions).map(([k,m])=><button class="quick-link" onclick="downloadCSV('${k}')">${esc(m.title)}<span>Download CSV register</span></button>).join("")+
-<button class="quick-link" onclick="downloadCSVContainers()">Container Registers<span>Download container, box, item and distribution records</span></button>+
-<button class="quick-link" onclick="downloadBookCentreCSV()">Book Centre Registers<span>Download buyer, sales and enquiry registers</span></button>;
-const income=sumField("income",4),expense=sumField("expenditure",4);
-document.getElementById("report-finance").innerHTML=<p>Total recorded income: <strong>${money(income)}</strong></p><p>Total recorded expenditure: <strong>${money(expense)}</strong></p><p>Net recorded position: <strong>${money(income-expense)}</strong></p><p class="subtitle">Book Centre sales are reported separately and are not automatically added to general income, preventing duplicate financial entries.</p>;
-const salesTotal=db.bookSales.filter(s=>!s.voided).reduce((a,s)=>a+s.total,0);
-const booksTotal=db.bookSales.filter(s=>!s.voided).reduce((a,s)=>a+s.quantity,0);
-document.getElementById("report-bookcentre").innerHTML=<p>Book Centre books sold: <strong>${booksTotal.toLocaleString()}</strong></p><p>Book Centre sales value: <strong>${money(salesTotal)}</strong></p><p>Registered buyers: <strong>${db.bookBuyers.length}</strong></p><p>Bulk enquiries: <strong>${db.bookEnquiries.length}</strong></p>;
-document.getElementById("report-summary").innerHTML=Object.entries(definitions).map(([k,m])=><p>${esc(m.title)}: <strong>${db.records[k].length}</strong></p>).join("")+<p>Containers: <strong>${db.containers.length}</strong></p><p>Boxes: <strong>${db.boxes.length}</strong></p><p>Items: <strong>${db.items.length}</strong></p><p>Distributions: <strong>${db.distributions.length}</strong></p><p>Book Centre sales: <strong>${db.bookSales.length}</strong></p>;
+ document.getElementById("report-buttons").innerHTML=Object.entries(definitions).map(([k,m])=>`<button class="quick-link" onclick="downloadCSV('${k}')">${esc(m.title)}<span>Download CSV register</span></button>`).join("")+
+ `<button class="quick-link" onclick="downloadCSVContainers()">Container Registers<span>Download container, box, item and distribution records</span></button>`+
+ `<button class="quick-link" onclick="downloadBookCentreCSV()">Book Centre Registers<span>Download buyer, sales and enquiry registers</span></button>`;
+ const income=sumField("income",4),expense=sumField("expenditure",4);
+ document.getElementById("report-finance").innerHTML=`<p>Total recorded income: <strong>${money(income)}</strong></p><p>Total recorded expenditure: <strong>${money(expense)}</strong></p><p>Net recorded position: <strong>${money(income-expense)}</strong></p><p class="subtitle">Book Centre sales are reported separately and are not automatically added to general income, preventing duplicate financial entries.</p>`;
+ const salesTotal=db.bookSales.filter(s=>!s.voided).reduce((a,s)=>a+s.total,0);
+ const booksTotal=db.bookSales.filter(s=>!s.voided).reduce((a,s)=>a+s.quantity,0);
+ document.getElementById("report-bookcentre").innerHTML=`<p>Book Centre books sold: <strong>${booksTotal.toLocaleString()}</strong></p><p>Book Centre sales value: <strong>${money(salesTotal)}</strong></p><p>Registered buyers: <strong>${db.bookBuyers.length}</strong></p><p>Bulk enquiries: <strong>${db.bookEnquiries.length}</strong></p>`;
+ document.getElementById("report-summary").innerHTML=Object.entries(definitions).map(([k,m])=>`<p>${esc(m.title)}: <strong>${db.records[k].length}</strong></p>`).join("")+`<p>Containers: <strong>${db.containers.length}</strong></p><p>Boxes: <strong>${db.boxes.length}</strong></p><p>Items: <strong>${db.items.length}</strong></p><p>Distributions: <strong>${db.distributions.length}</strong></p><p>Book Centre sales: <strong>${db.bookSales.length}</strong></p>`;
 }
 
 function contactCards(){
-return PMC_CONTACTS.map(c=>{
-const whatsappUrl=https://wa.me/${c.number}?text=${encodeURIComponent(c.message)};
-return `<div class="contact-card">
-<div>
-<strong>${esc(c.name)}</strong>
-<small>${esc(c.role)} · ${esc(c.phone)}</small>
-</div>
-<a class="btn teal" href="${whatsappUrl}" target="_blank" rel="noopener">WhatsApp</a>
+ return PMC_CONTACTS.map(c=>{
+  const whatsappUrl=`https://wa.me/${c.number}?text=${encodeURIComponent(c.message)}`;
+  return `<div class="contact-card">
+    <div>
+      <strong>${esc(c.name)}</strong>
+      <small>${esc(c.role)} · ${esc(c.phone)}</small>
+    </div>
+    <a class="btn teal" href="${whatsappUrl}" target="_blank" rel="noopener">WhatsApp</a>
+  </div>`;
+ }).join("");
+}
+  function renderHomeContacts(){
+ const host = document.getElementById("home-contacts");
+ if(host){
+  host.innerHTML = contactCards();
+ }
+}
+function renderBookCentreStats(){
+ const valid=db.bookSales.filter(s=>!s.voided);
+ document.getElementById("bc-books").textContent=valid.reduce((a,s)=>a+s.quantity,0).toLocaleString();
+ document.getElementById("bc-value").textContent=money(valid.reduce((a,s)=>a+s.total,0));
+ document.getElementById("bc-buyers").textContent=db.bookBuyers.length;
+ document.getElementById("bc-enquiries").textContent=db.bookEnquiries.length;
+ const dash=document.getElementById("dashboard-bookcentre");
+ if(dash)dash.innerHTML=`<p>Books sold: <strong>${valid.reduce((a,s)=>a+s.quantity,0).toLocaleString()}</strong></p><p>Sales value: <strong>${money(valid.reduce((a,s)=>a+s.total,0))}</strong></p><p>Registered buyers: <strong>${db.bookBuyers.length}</strong></p><button class="btn teal" onclick="showPage('bookcentre')">Open Book Centre</button>`;
+}
+function renderBookCentreTab(){
+ const host=document.getElementById("bookcentre-content");if(!host)return;
+ if(bookCentreTab==="sales")host.innerHTML=bookSaleForm();
+ if(bookCentreTab==="buyers")host.innerHTML=buyerForm()+buyerTable();
+ if(bookCentreTab==="transactions")host.innerHTML=salesTable();
+ if(bookCentreTab==="enquiries")host.innerHTML=enquiryForm()+enquiryTable();
+ if(bookCentreTab==="contacts")host.innerHTML=`<div class="panel"><h2>PMC Contact Directory</h2>${contactCards()}</div>`;
+ renderBookCentreStats();
+}
+function phoneKey(phone){return String(phone||"").replace(/\D/g,"")}
+function findBuyerByPhone(phone){
+ const key=phoneKey(phone);
+ return key?db.bookBuyers.find(b=>phoneKey(b.phone)===key):null;
+}
+function buyerCumulative(phone,buyerId){
+ const key=phoneKey(phone);
+ return db.bookSales.filter(s=>!s.voided&&((buyerId&&s.buyerId===buyerId)||(!buyerId&&key&&phoneKey(s.buyerPhone)===key))).reduce((a,s)=>a+s.quantity,0);
+}
+function buyerSaleFormOptions(){
+ return `<option value="walkin">Walk-in / No account</option>`+db.bookBuyers.map(b=>`<option value="${esc(b.id)}">${esc(b.name)} — ${esc(b.phone)}</option>`).join("");
+}
+function bookSaleForm(){
+ return `<div class="panel">
+ <h2>Record Book Centre Sale</h2>
+ <form onsubmit="saveBookSale(event)">
+ <div class="form-grid">
+  <div class="field"><label>Sale Date</label><input name="date" type="date" required value="${new Date().toISOString().slice(0,10)}"></div>
+  <div class="field"><label>Transaction Reference</label><input name="reference" required placeholder="Enter receipt / transaction reference"></div>
+  <div class="field"><label>Buyer Category</label><select name="buyerType" id="sale-buyer-type" onchange="toggleSaleBuyerFields()"><option value="walkin">Walk-in / Cash Buyer</option><option value="identified">Identified Buyer</option><option value="registered">Registered Buyer</option></select></div>
+  <div class="field" id="sale-buyer-account-wrap" style="display:none"><label>Registered Buyer Account</label><select name="buyerId"><option value="">Select registered buyer</option>${db.bookBuyers.map(b=>`<option value="${esc(b.id)}">${esc(b.name)} — ${esc(b.phone)}</option>`).join("")}</select></div>
+  <div class="field"><label>Buyer Name (optional for anonymous walk-in)</label><input name="buyerName" placeholder="Buyer name"></div>
+  <div class="field"><label>Buyer Phone (recommended for cumulative tracking)</label><input name="buyerPhone" placeholder="+255..."></div>
+  <div class="field"><label>Book Title / Description</label><input name="title" required></div>
+  <div class="field"><label>Quantity (books)</label><input name="quantity" type="number" min="1" step="1" required></div>
+  <div class="field"><label>Unit Price (TZS)</label><input name="unitPrice" type="number" min="0" step="any" required></div>
+  <div class="field"><label>Payment Method</label><select name="payment"><option>Cash</option><option>Mobile Money</option><option>Bank Transfer</option><option>Cheque</option><option>Other</option></select></div>
+  <div class="field"><label>Payment Reference</label><input name="paymentRef" placeholder="Receipt / mobile / bank reference"></div>
+  <div class="field"><label>Received By</label><input name="receivedBy"></div>
+  <div class="field full"><label>Notes</label><textarea name="notes"></textarea></div>
+ </div>
+ <div class="form-actions"><button class="btn teal" type="submit">Save Book Sale</button><button class="btn light" type="reset">Clear Form</button></div>
+ </form></div>`;
+}
+function toggleSaleBuyerFields(){
+ const type=document.getElementById("sale-buyer-type").value;
+ document.getElementById("sale-buyer-account-wrap").style.display=type==="registered"?"flex":"none";
+}
+function saveBookSale(e){
+ e.preventDefault();
+ const f=e.target;
+ const quantity=Number(f.quantity.value);
+ const unitPrice=Number(f.unitPrice.value);
+ const reference=f.reference.value.trim();
+ const phone=f.buyerPhone.value.trim();
+ const buyerType=f.buyerType.value;
+ if(!Number.isInteger(quantity)||quantity<1)return notify("Enter a valid whole-number book quantity.");
+ if(unitPrice<0||!Number.isFinite(unitPrice))return notify("Enter a valid unit price.");
+ if(db.bookSales.some(s=>s.reference.toLowerCase()===reference.toLowerCase()))return notify("This transaction reference already exists. Use a unique reference.");
+ let buyer=null;
+ if(buyerType==="registered"){
+  buyer=db.bookBuyers.find(b=>b.id===f.buyerId.value);
+  if(!buyer)return notify("Select a registered buyer account.");
+ }else if(phone){
+  buyer=findBuyerByPhone(phone);
+ }
+ const existing=buyer?buyerCumulative(buyer.phone,buyer.id):phone?buyerCumulative(phone,null):0;
+ const projected=existing+quantity;
+ if(quantity>=500||projected>=500){
+  if(!buyer){
+   return notify("Registration is mandatory for this purchase. This sale would reach or exceed the 500-book threshold. Register the buyer first, then record the transaction.");
+  }
+ }
+ if(buyer&&buyerType==="walkin"&&quantity<500){
+  /* Identified buyer matched to an existing account; preserve the account link. */
+ }
+ const sale={
+  id:uid(),reference,date:f.date.value,buyerType:buyer?"registered":(phone||f.buyerName.value.trim()?"identified":"walkin"),
+  buyerId:buyer?buyer.id:"",buyerName:buyer?buyer.name:(f.buyerName.value.trim()||"Anonymous walk-in"),
+  buyerPhone:buyer?buyer.phone:phone,title:f.title.value.trim(),quantity,unitPrice,
+  total:quantity*unitPrice,payment:f.payment.value,paymentRef:f.paymentRef.value.trim(),
+  receivedBy:f.receivedBy.value.trim(),notes:f.notes.value.trim(),created:new Date().toISOString(),voided:false
+ };
+ db.bookSales.unshift(sale);
+ db.audit.unshift({date:new Date().toISOString(),action:"Book Centre sale recorded",detail:sale.reference+" / "+sale.quantity+" books / "+money(sale.total)});
+ saveDB();renderBookCentreTab();renderReports();
+ f.reset();notify("Book Centre sale recorded successfully.");
+}
+function buyerForm(){
+ return `<div class="panel"><h2>Register a Book Centre Buyer</h2>
+ <form onsubmit="registerBookBuyer(event)">
+ <div class="form-grid">
+  <div class="field"><label>Buyer / Organisation Name</label><input name="name" required></div>
+  <div class="field"><label>Primary Phone Number</label><input name="phone" required placeholder="+255..."></div>
+  <div class="field"><label>Email Address</label><input name="email" type="email"></div>
+  <div class="field"><label>Organisation / Institution</label><input name="organisation"></div>
+  <div class="field"><label>Address</label><input name="address"></div>
+  <div class="field"><label>Registration Date</label><input name="date" type="date" required value="${new Date().toISOString().slice(0,10)}"></div>
+  <div class="field full"><label>Registration Notes</label><textarea name="notes"></textarea></div>
+ </div>
+ <div class="form-actions"><button class="btn teal">Register Buyer</button></div>
+ </form></div>`;
+}
+function registerBookBuyer(e){
+ e.preventDefault();const f=e.target;const phone=f.phone.value.trim();
+ if(findBuyerByPhone(phone))return notify("A buyer account with this phone number already exists.");
+ const buyer={id:uid(),buyerNumber:"PMC-BUY-"+String(db.bookBuyers.length+1).padStart(5,"0"),name:f.name.value.trim(),phone,email:f.email.value.trim(),organisation:f.organisation.value.trim(),address:f.address.value.trim(),date:f.date.value,notes:f.notes.value.trim(),created:new Date().toISOString()};
+ db.bookBuyers.push(buyer);
+ db.audit.unshift({date:new Date().toISOString(),action:"Book Centre buyer registered",detail:buyer.buyerNumber+" / "+buyer.name});
+ saveDB();renderBookCentreTab();notify("Buyer registered successfully.");
+}
+function buyerTable(){
+ return `<div class="panel"><div class="panel-head"><h2>Registered Buyers</h2><input class="search" placeholder="Search buyers..." oninput="filterLocalTable('buyers-table',this.value)"></div>
+ <div class="table-wrap"><table id="buyers-table"><thead><tr><th>Buyer Number</th><th>Name</th><th>Phone</th><th>Organisation</th><th>Registration Date</th><th>Cumulative Books</th><th>Status</th></tr></thead><tbody>
+ ${db.bookBuyers.length?db.bookBuyers.map(b=>{const total=buyerCumulative(b.phone,b.id);return `<tr><td>${esc(b.buyerNumber)}</td><td>${esc(b.name)}</td><td>${esc(b.phone)}</td><td>${esc(b.organisation)}</td><td>${esc(b.date)}</td><td>${total}</td><td><span class="badge">${total>=500?"Registered · Threshold met":"Registered"}</span></td></tr>`}).join(""):`<tr><td colspan="7" class="empty">No buyers registered.</td></tr>`}
+ </tbody></table></div></div>`;
+}
+function salesTable(){
+ const rows=db.bookSales;
+ return `<div class="panel"><div class="panel-head"><h2>Book Centre Sales Register</h2><input class="search" placeholder="Search transactions..." oninput="filterLocalTable('sales-table',this.value)"></div>
+ <div class="table-wrap"><table id="sales-table"><thead><tr><th>Date</th><th>Transaction Ref.</th><th>Buyer</th><th>Buyer Phone</th><th>Book</th><th>Qty</th><th>Unit Price</th><th>Total</th><th>Payment</th><th>Status / Action</th></tr></thead><tbody>
+ ${rows.length?rows.map(s=>`<tr><td>${esc(s.date)}</td><td>${esc(s.reference)}</td><td>${esc(s.buyerName)}</td><td>${esc(s.buyerPhone)}</td><td>${esc(s.title)}</td><td>${s.quantity}</td><td>${money(s.unitPrice)}</td><td>${money(s.total)}</td><td>${esc(s.payment)}</td><td>${s.voided?'<span class="badge">Voided</span>':`<span class="badge">Recorded</span><br><button class="btn red" onclick="voidBookSale('${s.id}')">Void</button>`}</td></tr>`).join(""):`<tr><td colspan="10" class="empty">No Book Centre sales recorded.</td></tr>`}
+ </tbody></table></div>
+ <p class="subtitle">Sales are retained in the register when voided. Voiding excludes the transaction from cumulative buyer totals and sales summaries; it does not erase the audit history.</p></div>`;
+}
+function voidBookSale(id){
+ const sale=db.bookSales.find(s=>s.id===id);if(!sale||sale.voided)return;
+ if(!confirm("Void this sale? The record will remain in the register and audit trail, but will no longer count toward sales totals or buyer cumulative purchases."))return;
+ sale.voided=true;sale.voidedAt=new Date().toISOString();
+ db.audit.unshift({date:new Date().toISOString(),action:"Book Centre sale voided",detail:sale.reference+" / "+sale.quantity+" books"});
+ saveDB();renderBookCentreTab();renderReports();
+}
+function enquiryForm(){
+ return `<div class="panel"><h2>Bulk Book Enquiry</h2><form onsubmit="saveBookEnquiry(event)">
+ <div class="form-grid">
+  <div class="field"><label>Enquiry Date</label><input name="date" type="date" required value="${new Date().toISOString().slice(0,10)}"></div>
+  <div class="field"><label>Enquiry Reference</label><input name="reference" required></div>
+  <div class="field"><label>Person / Organisation</label><input name="name" required></div>
+  <div class="field"><label>Phone Number</label><input name="phone" required></div>
+  <div class="field"><label>Email</label><input name="email" type="email"></div>
+  <div class="field"><label>Book Title / Category</label><input name="book" required></div>
+  <div class="field"><label>Estimated Quantity</label><input name="quantity" type="number" min="1" required></div>
+  <div class="field"><label>Enquiry Status</label><select name="status"><option>New</option><option>Contacted</option><option>Quotation Issued</option><option>Awaiting Confirmation</option><option>Converted to Sale</option><option>Closed</option></select></div>
+  <div class="field full"><label>Requirements / Notes</label><textarea name="notes"></textarea></div>
+ </div><div class="form-actions"><button class="btn teal">Save Bulk Enquiry</button></div>
+ </form></div>`;
+}
+function saveBookEnquiry(e){
+ e.preventDefault();const f=e.target;const ref=f.reference.value.trim();
+ if(db.bookEnquiries.some(x=>x.reference.toLowerCase()===ref.toLowerCase()))return notify("This enquiry reference already exists.");
+ const item={id:uid(),date:f.date.value,reference:ref,name:f.name.value.trim(),phone:f.phone.value.trim(),email:f.email.value.trim(),book:f.book.value.trim(),quantity:Number(f.quantity.value),status:f.status.value,notes:f.notes.value.trim(),created:new Date().toISOString()};
+ db.bookEnquiries.unshift(item);
+ db.audit.unshift({date:new Date().toISOString(),action:"Bulk book enquiry recorded",detail:item.reference+" / "+item.name+" / "+item.quantity+" books"});
+ saveDB();renderBookCentreTab();notify("Bulk enquiry recorded.");
+}
+function enquiryTable(){
+ return `<div class="panel"><h2>Bulk Enquiry Register</h2><div class="table-wrap"><table><thead><tr><th>Date</th><th>Reference</th><th>Enquirer</th><th>Phone</th><th>Book / Category</th><th>Quantity</th><th>Status</th><th>Actions</th></tr></thead><tbody>
+ ${db.bookEnquiries.length?db.bookEnquiries.map(x=>`<tr><td>${esc(x.date)}</td><td>${esc(x.reference)}</td><td>${esc(x.name)}</td><td>${esc(x.phone)}</td><td>${esc(x.book)}</td><td>${x.quantity}</td><td>${esc(x.status)}</td><td><button class="btn light" onclick="updateEnquiryStatus('${x.id}')">Update Status</button></td></tr>`).join(""):`<tr><td colspan="8" class="empty">No bulk enquiries recorded.</td></tr>`}
+ </tbody></table></div></div>`;
+}
+function updateEnquiryStatus(id){
+ const item=db.bookEnquiries.find(x=>x.id===id);if(!item)return;
+ const status=prompt("Enter new enquiry status",item.status);if(!status)return;
+ item.status=status.trim();
+ db.audit.unshift({date:new Date().toISOString(),action:"Bulk enquiry status updated",detail:item.reference+" / "+item.status});
+ saveDB();renderBookCentreTab();
+}
+function filterLocalTable(id,q){
+ const table=document.getElementById(id);if(!table)return;
+ const term=q.toLowerCase();
+ [...table.tBodies[0].rows].forEach(row=>row.style.display=row.innerText.toLowerCase().includes(term)?"":"none");
+}
+function downloadBookCentreCSV(){
+ const groups={
+  "book-buyers.csv":[["Buyer Number","Name","Phone","Email","Organisation","Address","Registration Date"],...db.bookBuyers.map(b=>[b.buyerNumber,b.name,b.phone,b.email,b.organisation,b.address,b.date])],
+  "book-sales.csv":[["Date","Transaction Reference","Buyer Type","Buyer Name","Buyer Phone","Book","Quantity","Unit Price","Total","Payment","Payment Reference","Received By","Voided"],...db.bookSales.map(s=>[s.date,s.reference,s.buyerType,s.buyerName,s.buyerPhone,s.title,s.quantity,s.unitPrice,s.total,s.payment,s.paymentRef,s.receivedBy,s.voided?"Yes":"No"])],
+  "book-enquiries.csv":[["Date","Reference","Name","Phone","Email","Book","Quantity","Status","Notes"],...db.bookEnquiries.map(x=>[x.date,x.reference,x.name,x.phone,x.email,x.book,x.quantity,x.status,x.notes])]
+ };
+ Object.entries(groups).forEach(([name,rows])=>downloadText(name,rows.map(r=>r.map(csvCell).join(",")).join("\r\n"),"text/csv;charset=utf-8"));
+}
 
-  </div>`;    
- }).join("");    
-}    
-function renderBookCentreStats(){    
- const valid=db.bookSales.filter(s=>!s.voided);    
- document.getElementById("bc-books").textContent=valid.reduce((a,s)=>a+s.quantity,0).toLocaleString();    
- document.getElementById("bc-value").textContent=money(valid.reduce((a,s)=>a+s.total,0));    
- document.getElementById("bc-buyers").textContent=db.bookBuyers.length;    
- document.getElementById("bc-enquiries").textContent=db.bookEnquiries.length;    
- const dash=document.getElementById("dashboard-bookcentre");    
- if(dash)dash.innerHTML=`<p>Books sold: <strong>${valid.reduce((a,s)=>a+s.quantity,0).toLocaleString()}</strong></p><p>Sales value: <strong>${money(valid.reduce((a,s)=>a+s.total,0))}</strong></p><p>Registered buyers: <strong>${db.bookBuyers.length}</strong></p><button class="btn teal" onclick="showPage('bookcentre')">Open Book Centre</button>`;    
-}    
-function renderBookCentreTab(){    
- const host=document.getElementById("bookcentre-content");if(!host)return;    
- if(bookCentreTab==="sales")host.innerHTML=bookSaleForm();    
- if(bookCentreTab==="buyers")host.innerHTML=buyerForm()+buyerTable();    
- if(bookCentreTab==="transactions")host.innerHTML=salesTable();    
- if(bookCentreTab==="enquiries")host.innerHTML=enquiryForm()+enquiryTable();    
- if(bookCentreTab==="contacts")host.innerHTML=`<div class="panel"><h2>PMC Contact Directory</h2>${contactCards()}</div>`;    
- renderBookCentreStats();    
-}    
-function phoneKey(phone){return String(phone||"").replace(/\D/g,"")}    
-function findBuyerByPhone(phone){    
- const key=phoneKey(phone);    
- return key?db.bookBuyers.find(b=>phoneKey(b.phone)===key):null;    
-}    
-function buyerCumulative(phone,buyerId){    
- const key=phoneKey(phone);    
- return db.bookSales.filter(s=>!s.voided&&((buyerId&&s.buyerId===buyerId)||(!buyerId&&key&&phoneKey(s.buyerPhone)===key))).reduce((a,s)=>a+s.quantity,0);    
-}    
-function buyerSaleFormOptions(){    
- return `<option value="walkin">Walk-in / No account</option>`+db.bookBuyers.map(b=>`<option value="${esc(b.id)}">${esc(b.name)} — ${esc(b.phone)}</option>`).join("");    
-}    
-function bookSaleForm(){    
- return `<div class="panel">    
- <h2>Record Book Centre Sale</h2>    
- <form onsubmit="saveBookSale(event)">    
- <div class="form-grid">    
-  <div class="field"><label>Sale Date</label><input name="date" type="date" required value="${new Date().toISOString().slice(0,10)}"></div>    
-  <div class="field"><label>Transaction Reference</label><input name="reference" required placeholder="Enter receipt / transaction reference"></div>    
-  <div class="field"><label>Buyer Category</label><select name="buyerType" id="sale-buyer-type" onchange="toggleSaleBuyerFields()"><option value="walkin">Walk-in / Cash Buyer</option><option value="identified">Identified Buyer</option><option value="registered">Registered Buyer</option></select></div>    
-  <div class="field" id="sale-buyer-account-wrap" style="display:none"><label>Registered Buyer Account</label><select name="buyerId"><option value="">Select registered buyer</option>${db.bookBuyers.map(b=>`<option value="${esc(b.id)}">${esc(b.name)} — ${esc(b.phone)}</option>`).join("")}</select></div>    
-  <div class="field"><label>Buyer Name (optional for anonymous walk-in)</label><input name="buyerName" placeholder="Buyer name"></div>    
-  <div class="field"><label>Buyer Phone (recommended for cumulative tracking)</label><input name="buyerPhone" placeholder="+255..."></div>    
-  <div class="field"><label>Book Title / Description</label><input name="title" required></div>    
-  <div class="field"><label>Quantity (books)</label><input name="quantity" type="number" min="1" step="1" required></div>    
-  <div class="field"><label>Unit Price (TZS)</label><input name="unitPrice" type="number" min="0" step="any" required></div>    
-  <div class="field"><label>Payment Method</label><select name="payment"><option>Cash</option><option>Mobile Money</option><option>Bank Transfer</option><option>Cheque</option><option>Other</option></select></div>    
-  <div class="field"><label>Payment Reference</label><input name="paymentRef" placeholder="Receipt / mobile / bank reference"></div>    
-  <div class="field"><label>Received By</label><input name="receivedBy"></div>    
-  <div class="field full"><label>Notes</label><textarea name="notes"></textarea></div>   </div>    
- <div class="form-actions"><button class="btn teal" type="submit">Save Book Sale</button><button class="btn light" type="reset">Clear Form</button></div>    
- </form></div>`;    
-}    
-function toggleSaleBuyerFields(){    
- const type=document.getElementById("sale-buyer-type").value;    
- document.getElementById("sale-buyer-account-wrap").style.display=type==="registered"?"flex":"none";    
-}    
-function saveBookSale(e){    
- e.preventDefault();    
- const f=e.target;    
- const quantity=Number(f.quantity.value);    
- const unitPrice=Number(f.unitPrice.value);    
- const reference=f.reference.value.trim();    
- const phone=f.buyerPhone.value.trim();    
- const buyerType=f.buyerType.value;    
- if(!Number.isInteger(quantity)||quantity<1)return notify("Enter a valid whole-number book quantity.");    
- if(unitPrice<0||!Number.isFinite(unitPrice))return notify("Enter a valid unit price.");    
- if(db.bookSales.some(s=>s.reference.toLowerCase()===reference.toLowerCase()))return notify("This transaction reference already exists. Use a unique reference.");    
- let buyer=null;    
- if(buyerType==="registered"){    
-  buyer=db.bookBuyers.find(b=>b.id===f.buyerId.value);    
-  if(!buyer)return notify("Select a registered buyer account.");    
- }else if(phone){    
-  buyer=findBuyerByPhone(phone);    
- }    
- const existing=buyer?buyerCumulative(buyer.phone,buyer.id):phone?buyerCumulative(phone,null):0;    
- const projected=existing+quantity;    
- if(quantity>=500||projected>=500){    
-  if(!buyer){    
-   return notify("Registration is mandatory for this purchase. This sale would reach or exceed the 500-book threshold. Register the buyer first, then record the transaction.");    
-  }    
- }    
- if(buyer&&buyerType==="walkin"&&quantity<500){    
-  /* Identified buyer matched to an existing account; preserve the account link. */    
- }    
- const sale={    
-  id:uid(),reference,date:f.date.value,buyerType:buyer?"registered":(phone||f.buyerName.value.trim()?"identified":"walkin"),    
-  buyerId:buyer?buyer.id:"",buyerName:buyer?buyer.name:(f.buyerName.value.trim()||"Anonymous walk-in"),    
-  buyerPhone:buyer?buyer.phone:phone,title:f.title.value.trim(),quantity,unitPrice,    
-  total:quantity*unitPrice,payment:f.payment.value,paymentRef:f.paymentRef.value.trim(),    
-  receivedBy:f.receivedBy.value.trim(),notes:f.notes.value.trim(),created:new Date().toISOString(),voided:false    
- };    
- db.bookSales.unshift(sale);    
- db.audit.unshift({date:new Date().toISOString(),action:"Book Centre sale recorded",detail:sale.reference+" / "+sale.quantity+" books / "+money(sale.total)});    
- saveDB();renderBookCentreTab();renderReports();    
- f.reset();notify("Book Centre sale recorded successfully.");    
-}    
-function buyerForm(){    
- return `<div class="panel"><h2>Register a Book Centre Buyer</h2>    
- <form onsubmit="registerBookBuyer(event)">    
- <div class="form-grid">    
-  <div class="field"><label>Buyer / Organisation Name</label><input name="name" required></div>    
-  <div class="field"><label>Primary Phone Number</label><input name="phone" required placeholder="+255..."></div>    
-  <div class="field"><label>Email Address</label><input name="email" type="email"></div>    
-  <div class="field"><label>Organisation / Institution</label><input name="organisation"></div>    
-  <div class="field"><label>Address</label><input name="address"></div>    
-  <div class="field"><label>Registration Date</label><input name="date" type="date" required value="${new Date().toISOString().slice(0,10)}"></div>    
-  <div class="field full"><label>Registration Notes</label><textarea name="notes"></textarea></div>    
- </div>    
- <div class="form-actions"><button class="btn teal">Register Buyer</button></div>    
- </form></div>`;    
-}    
-function registerBookBuyer(e){    
- e.preventDefault();const f=e.target;const phone=f.phone.value.trim();    
- if(findBuyerByPhone(phone))return notify("A buyer account with this phone number already exists.");    
- const buyer={id:uid(),buyerNumber:"PMC-BUY-"+String(db.bookBuyers.length+1).padStart(5,"0"),name:f.name.value.trim(),phone,email:f.email.value.trim(),organisation:f.organisation.value.trim(),address:f.address.value.trim(),date:f.date.value,notes:f.notes.value.trim(),created:new Date().toISOString()};    
- db.bookBuyers.push(buyer);    
- db.audit.unshift({date:new Date().toISOString(),action:"Book Centre buyer registered",detail:buyer.buyerNumber+" / "+buyer.name});    
- saveDB();renderBookCentreTab();notify("Buyer registered successfully.");    
-}    
-function buyerTable(){    
- return `<div class="panel"><div class="panel-head"><h2>Registered Buyers</h2><input class="search" placeholder="Search buyers..." oninput="filterLocalTable('buyers-table',this.value)"></div>    
- <div class="table-wrap"><table id="buyers-table"><thead><tr><th>Buyer Number</th><th>Name</th><th>Phone</th><th>Organisation</th><th>Registration Date</th><th>Cumulative Books</th><th>Status</th></tr></thead><tbody>    
- ${db.bookBuyers.length?db.bookBuyers.map(b=>{const total=buyerCumulative(b.phone,b.id);return `<tr><td>${esc(b.buyerNumber)}</td><td>${esc(b.name)}</td><td>${esc(b.phone)}</td><td>${esc(b.organisation)}</td><td>${esc(b.date)}</td><td>${total}</td><td><span class="badge">${total>=500?"Registered · Threshold met":"Registered"}</span></td></tr>`}).join(""):`<tr><td colspan="7" class="empty">No buyers registered.</td></tr>`}    
- </tbody></table></div></div>`;    
-}    
-function salesTable(){    
- const rows=db.bookSales;    
- return `<div class="panel"><div class="panel-head"><h2>Book Centre Sales Register</h2><input class="search" placeholder="Search transactions..." oninput="filterLocalTable('sales-table',this.value)"></div>    
- <div class="table-wrap"><table id="sales-table"><thead><tr><th>Date</th><th>Transaction Ref.</th><th>Buyer</th><th>Buyer Phone</th><th>Book</th><th>Qty</th><th>Unit Price</th><th>Total</th><th>Payment</th><th>Status / Action</th></tr></thead><tbody>    
- ${rows.length?rows.map(s=>`<tr><td>${esc(s.date)}</td><td>${esc(s.reference)}</td><td>${esc(s.buyerName)}</td><td>${esc(s.buyerPhone)}</td><td>${esc(s.title)}</td><td>${s.quantity}</td><td>${money(s.unitPrice)}</td><td>${money(s.total)}</td><td>${esc(s.payment)}</td><td>${s.voided?'<span class="badge">Voided</span>':`<span class="badge">Recorded</span><br><button class="btn red" onclick="voidBookSale('${s.id}')">Void</button>`}</td></tr>`).join(""):`<tr><td colspan="10" class="empty">No Book Centre sales recorded.</td></tr>`}    
- </tbody></table></div>    
- <p class="subtitle">Sales are retained in the register when voided. Voiding excludes the transaction from cumulative buyer totals and sales summaries; it does not erase the audit history.</p></div>`;    
-}    
-function voidBookSale(id){    
- const sale=db.bookSales.find(s=>s.id===id);if(!sale||sale.voided)return;    
- if(!confirm("Void this sale? The record will remain in the register and audit trail, but will no longer count toward sales totals or buyer cumulative purchases."))return;    
- sale.voided=true;sale.voidedAt=new Date().toISOString();    
- db.audit.unshift({date:new Date().toISOString(),action:"Book Centre sale voided",detail:sale.reference+" / "+sale.quantity+" books"});    
- saveDB();renderBookCentreTab();renderReports();    
-}    
-function enquiryForm(){    
- return `<div class="panel"><h2>Bulk Book Enquiry</h2><form onsubmit="saveBookEnquiry(event)">    
- <div class="form-grid">    
-  <div class="field"><label>Enquiry Date</label><input name="date" type="date" required value="${new Date().toISOString().slice(0,10)}"></div>    
-  <div class="field"><label>Enquiry Reference</label><input name="reference" required></div>    
-  <div class="field"><label>Person / Organisation</label><input name="name" required></div>    
-  <div class="field"><label>Phone Number</label><input name="phone" required></div>    
-  <div class="field"><label>Email</label><input name="email" type="email"></div>    
-  <div class="field"><label>Book Title / Category</label><input name="book" required></div>    
-  <div class="field"><label>Estimated Quantity</label><input name="quantity" type="number" min="1" required></div>    
-  <div class="field"><label>Enquiry Status</label><select name="status"><option>New</option><option>Contacted</option><option>Quotation Issued</option><option>Awaiting Confirmation</option><option>Converted to Sale</option><option>Closed</option></select></div>    
-  <div class="field full"><label>Requirements / Notes</label><textarea name="notes"></textarea></div>    
- </div><div class="form-actions"><button class="btn teal">Save Bulk Enquiry</button></div>    
- </form></div>`;    
-}    
-function saveBookEnquiry(e){    
- e.preventDefault();const f=e.target;const ref=f.reference.value.trim();    
- if(db.bookEnquiries.some(x=>x.reference.toLowerCase()===ref.toLowerCase()))return notify("This enquiry reference already exists.");    
- const item={id:uid(),date:f.date.value,reference:ref,name:f.name.value.trim(),phone:f.phone.value.trim(),email:f.email.value.trim(),book:f.book.value.trim(),quantity:Number(f.quantity.value),status:f.status.value,notes:f.notes.value.trim(),created:new Date().toISOString()};    
- db.bookEnquiries.unshift(item);    
- db.audit.unshift({date:new Date().toISOString(),action:"Bulk book enquiry recorded",detail:item.reference+" / "+item.name+" / "+item.quantity+" books"});    
- saveDB();renderBookCentreTab();notify("Bulk enquiry recorded.");    
-}    
-function enquiryTable(){    
- return `<div class="panel"><h2>Bulk Enquiry Register</h2><div class="table-wrap"><table><thead><tr><th>Date</th><th>Reference</th><th>Enquirer</th><th>Phone</th><th>Book / Category</th><th>Quantity</th><th>Status</th><th>Actions</th></tr></thead><tbody>    
- ${db.bookEnquiries.length?db.bookEnquiries.map(x=>`<tr><td>${esc(x.date)}</td><td>${esc(x.reference)}</td><td>${esc(x.name)}</td><td>${esc(x.phone)}</td><td>${esc(x.book)}</td><td>${x.quantity}</td><td>${esc(x.status)}</td><td><button class="btn light" onclick="updateEnquiryStatus('${x.id}')">Update Status</button></td></tr>`).join(""):`<tr><td colspan="8" class="empty">No bulk enquiries recorded.</td></tr>`}    
- </tbody></table></div></div>`;    
-}    
-function updateEnquiryStatus(id){    
- const item=db.bookEnquiries.find(x=>x.id===id);if(!item)return;    
- const status=prompt("Enter new enquiry status",item.status);if(!status)return;    
- item.status=status.trim();    
- db.audit.unshift({date:new Date().toISOString(),action:"Bulk enquiry status updated",detail:item.reference+" / "+item.status});    
- saveDB();renderBookCentreTab();    
-}    
-function filterLocalTable(id,q){    
- const table=document.getElementById(id);if(!table)return;    
- const term=q.toLowerCase();    
- [...table.tBodies[0].rows].forEach(row=>row.style.display=row.innerText.toLowerCase().includes(term)?"":"none");    
-}    
-function downloadBookCentreCSV(){    
- const groups={    
-  "book-buyers.csv":[["Buyer Number","Name","Phone","Email","Organisation","Address","Registration Date"],...db.bookBuyers.map(b=>[b.buyerNumber,b.name,b.phone,b.email,b.organisation,b.address,b.date])],    
-  "book-sales.csv":[["Date","Transaction Reference","Buyer Type","Buyer Name","Buyer Phone","Book","Quantity","Unit Price","Total","Payment","Payment Reference","Received By","Voided"],...db.bookSales.map(s=>[s.date,s.reference,s.buyerType,s.buyerName,s.buyerPhone,s.title,s.quantity,s.unitPrice,s.total,s.payment,s.paymentRef,s.receivedBy,s.voided?"Yes":"No"])],    
-  "book-enquiries.csv":[["Date","Reference","Name","Phone","Email","Book","Quantity","Status","Notes"],...db.bookEnquiries.map(x=>[x.date,x.reference,x.name,x.phone,x.email,x.book,x.quantity,x.status,x.notes])]    
- };    
- Object.entries(groups).forEach(([name,rows])=>downloadText(name,rows.map(r=>r.map(csvCell).join(",")).join("\r\n"),"text/csv;charset=utf-8"));    
-}  let containerTab="container-register";  
-document.getElementById("container-tabs").addEventListener("click",e=>{  
-const b=e.target.closest("[data-tab]");if(!b)return;  
-containerTab=b.dataset.tab;  
-document.querySelectorAll("#container-tabs .tab").forEach(t=>t.classList.toggle("active",t===b));  
-renderContainerTab();  
-});  
-function audit(action,detail){  
-db.audit.unshift({date:new Date().toISOString(),action,detail});  
-saveDB();  
-}  
-function renderContainerTab(){  
-const host=document.getElementById("container-content");if(!host)return;  
-if(containerTab==="container-register")host.innerHTML=containerForm()+containerTable();  
-if(containerTab==="box-register")host.innerHTML=boxForm()+boxTable();  
-if(containerTab==="item-register")host.innerHTML=itemForm()+itemTable();  
-if(containerTab==="distribution-register")host.innerHTML=distributionForm()+distributionTable();  
-if(containerTab==="audit-register")host.innerHTML=auditTable();  
-}  
-function containerForm(){return `<div class="panel"><h2>Register a Container</h2><form onsubmit="addContainer(event)"><div class="form-grid">  
-${field("Container / Shipment Reference","cRef",true)}${field("Shipping / Supplier Reference","cShip")}${field("Origin","cOrigin")}${field("Arrival Date","cDate",false,"date")}${field("Receiving Location","cLocation")}${field("Expected Boxes","cExpected",false,"number")}${field("Received By","cReceiver")}${field("Status","cStatus",false,"select",["In Transit","Arrived","Receiving","Reconciled","Closed"])}${field("Notes","cNotes",false,"textarea")}  </div><div class="form-actions"><button class="btn teal">Save Container</button></div></form></div>`}    
-function field(label,name,required=false,type="text",options=[]){    
- let control=type==="select"?`<select name="${name}">${options.map(x=>`<option>${esc(x)}</option>`).join("")}</select>`:type==="textarea"?`<textarea name="${name}"></textarea>`:`<input name="${name}" type="${type}" ${type==="number"?'min="0" step="1"':""} ${required?"required":""}>`;    
- return `<div class="field"><label>${esc(label)}</label>${control}</div>`;    
-}    
-function containerTable(){return `<div class="panel"><h2>Container Register</h2><div class="table-wrap"><table><thead><tr><th>Reference</th><th>Shipping Reference</th><th>Origin</th><th>Arrival</th><th>Location</th><th>Expected Boxes</th><th>Received Boxes</th><th>Status</th><th>Actions</th></tr></thead><tbody>${db.containers.length?db.containers.map(c=>`<tr><td>${esc(c.ref)}</td><td>${esc(c.ship)}</td><td>${esc(c.origin)}</td><td>${esc(c.date)}</td><td>${esc(c.location)}</td><td>${c.expected}</td><td>${db.boxes.filter(b=>b.container===c.id).length}</td><td>${esc(c.status)}</td><td><button class="btn light" onclick="editContainer('${c.id}')">Edit</button><button class="btn red" onclick="deleteContainer('${c.id}')">Delete</button></td></tr>`).join(""):`<tr><td colspan="9" class="empty">No containers registered.</td></tr>`}</tbody></table></div></div>`}    
-function addContainer(e){    
- e.preventDefault();const f=e.target;    
- const c={id:uid(),ref:f.cRef.value.trim(),ship:f.cShip.value,origin:f.cOrigin.value,date:f.cDate.value,location:f.cLocation.value,expected:Number(f.cExpected.value||0),receiver:f.cReceiver.value,status:f.cStatus.value,notes:f.cNotes.value};    
- if(db.containers.some(x=>x.ref.toLowerCase()===c.ref.toLowerCase()))return notify("That container reference already exists.");    
- db.containers.push(c);audit("Container registered",c.ref);renderContainerTab();notify("Container registered.");    
-}    
-function editContainer(id){    
- const c=db.containers.find(x=>x.id===id);if(!c)return;    
- const ref=prompt("Container reference",c.ref);if(ref===null)return;    
- c.ref=ref;c.status=prompt("Status",c.status)||c.status;c.location=prompt("Receiving location",c.location)||c.location;    
- audit("Container updated",c.ref);renderContainerTab();    
-}    
-function deleteContainer(id){    
- if(db.boxes.some(b=>b.container===id))return notify("This container has boxes registered. Remove or reassign those boxes first.");    
- if(!confirm("Delete this container?"))return;    
- db.containers=db.containers.filter(c=>c.id!==id);audit("Container deleted",id);renderContainerTab();    
-}    
-function boxForm(){return `<div class="panel"><h2>Register a Box / Carton</h2><form onsubmit="addBox(event)"><div class="form-grid">    
-<div class="field"><label>Container</label><select name="container" required>${containerOptions()}</select></div>    
-${field("Box / Carton Number","bNumber",true)}${field("Box Description","bDescription")}${field("Expected Quantity","bExpected",false,"number")}${field("Received Quantity","bReceived",false,"number")}${field("Condition","bCondition",false,"select",["Good","Damaged","Wet","Incomplete","Under Inspection"])}${field("Received Date","bDate",false,"date")}${field("Received By","bBy")}    
-</div><div class="form-actions"><button class="btn teal">Save Box</button></div></form></div>`}    
-function containerOptions(){return db.containers.map(c=>`<option value="${c.id}">${esc(c.ref)}</option>`).join("")}    
-function boxTable(){return `<div class="panel"><h2>Box Register</h2><div class="table-wrap"><table><thead><tr><th>Container</th><th>Box Number</th><th>Description</th><th>Expected</th><th>Received</th><th>Condition</th><th>Date</th><th>Actions</th></tr></thead><tbody>${db.boxes.length?db.boxes.map(b=>`<tr><td>${containerName(b.container)}</td><td>${esc(b.number)}</td><td>${esc(b.description)}</td><td>${b.expected}</td><td>${b.received}</td><td>${esc(b.condition)}</td><td>${esc(b.date)}</td><td><button class="btn red" onclick="deleteBox('${b.id}')">Delete</button></td></tr>`).join(""):`<tr><td colspan="8" class="empty">No boxes registered.</td></tr>`}</tbody></table></div></div>`}    
-function containerName(id){return esc(db.containers.find(c=>c.id===id)?.ref||"Unknown")}    
-function addBox(e){    
- e.preventDefault();const f=e.target;    
- const b={id:uid(),container:f.container.value,number:f.bNumber.value.trim(),description:f.bDescription.value,expected:Number(f.bExpected.value||0),received:Number(f.bReceived.value||0),condition:f.bCondition.value,date:f.bDate.value,by:f.bBy.value};    
- if(!b.container)return notify("Register a container first.");    
- if(db.boxes.some(x=>x.container===b.container&&x.number.toLowerCase()===b.number.toLowerCase()))return notify("This box number is already registered for that container.");    
- db.boxes.push(b);audit("Box received",b.number+" / "+containerName(b.container));renderContainerTab();notify("Box registered.");    
-}    
-function deleteBox(id){    
- if(db.items.some(i=>i.box===id)||db.distributions.some(d=>d.box===id))return notify("This box has linked records. Remove linked records first.");    
- if(!confirm("Delete this box?"))return;    
- db.boxes=db.boxes.filter(b=>b.id!==id);audit("Box deleted",id);renderContainerTab();    
-}    
-function boxOptions(){return db.boxes.map(b=>`<option value="${b.id}">${containerName(b.container)} — ${esc(b.number)}</option>`).join("")}    
-function itemForm(){return `<div class="panel"><h2>Classify Items Received</h2><form onsubmit="addItem(event)"><div class="form-grid">    
-<div class="field"><label>Box</label><select name="box" required>${boxOptions()}</select></div>    
-${field("Book / Item Title","iTitle",true)}${field("Category","iCategory")}${field("Language","iLanguage")}${field("Quantity Received","iQty",true,"number")}${field("Unit","iUnit")}${field("Condition","iCondition",false,"select",["Good","Damaged","Under Inspection"])}${field("Classification / Notes","iNotes",false,"textarea")}    
-</div><div class="form-actions"><button class="btn teal">Save Item</button></div></form></div>`}    
-function itemTable(){return `<div class="panel"><h2>Item Classification Register</h2><div class="table-wrap"><table><thead><tr><th>Container</th><th>Box</th><th>Title / Item</th><th>Category</th><th>Language</th><th>Quantity</th><th>Condition</th><th>Actions</th></tr></thead><tbody>${db.items.length?db.items.map(i=>`<tr><td>${containerName(db.boxes.find(b=>b.id===i.box)?.container)}</td><td>${esc(db.boxes.find(b=>b.id===i.box)?.number||"")}</td><td>${esc(i.title)}</td><td>${esc(i.category)}</td><td>${esc(i.language)}</td><td>${i.qty}</td><td>${esc(i.condition)}</td><td><button class="btn red" onclick="deleteItem('${i.id}')">Delete</button></td></tr>`).join(""):`<tr><td colspan="8" class="empty">No items classified.</td></tr>`}</tbody></table></div></div>`}    
-function addItem(e){    
- e.preventDefault();const f=e.target;    
- const i={id:uid(),box:f.box.value,title:f.iTitle.value.trim(),category:f.iCategory.value,language:f.iLanguage.value,qty:Number(f.iQty.value),unit:f.iUnit.value,condition:f.iCondition.value,notes:f.iNotes.value};    
- if(!i.box)return notify("Register a box first.");    
- if(i.qty<=0)return notify("Quantity must be greater than zero.");    
- db.items.push(i);audit("Item classified",i.title+" ("+i.qty+")");renderContainerTab();notify("Item classified.");    
-}    
-function deleteItem(id){    
- if(db.distributions.some(d=>d.item===id))return notify("This item has distribution records. Remove those first.");    
- if(!confirm("Delete item record?"))return;    
- db.items=db.items.filter(i=>i.id!==id);audit("Item record deleted",id);renderContainerTab();    
-}    
-function distributionForm(){return `<div class="panel"><h2>Book Release &amp; Distribution</h2><form onsubmit="addDistribution(event)"><div class="form-grid">    
-<div class="field"><label>Book / Item</label><select name="item" required>${db.items.map(i=>`<option value="${i.id}">${esc(i.title)} — ${i.qty} received</option>`).join("")}</select></div>    
-${field("Release Date","dDate",true,"date")}${field("Quantity Released","dQty",true,"number")}${field("Recipient / Congregation","dRecipient",true)}${field("Authorised By","dAuthorised")}${field("Reference / Notes","dNotes",false,"textarea")}    
-</div><div class="form-actions"><button class="btn teal">Record Distribution</button></div></form></div>`}    
-function distributed(itemId){return db.distributions.filter(d=>d.item===itemId).reduce((a,d)=>a+d.qty,0)}    
-function distributionTable(){return `<div class="panel"><h2>Distribution Register</h2><div class="table-wrap"><table><thead><tr><th>Date</th><th>Book / Item</th><th>Recipient</th><th>Quantity Released</th><th>Authorised By</th><th>Actions</th></tr></thead><tbody>${db.distributions.length?db.distributions.map(d=>`<tr><td>${esc(d.date)}</td><td>${esc(db.items.find(i=>i.id===d.item)?.title||"Deleted item")}</td><td>${esc(d.recipient)}</td><td>${d.qty}</td><td>${esc(d.authorised)}</td><td><button class="btn red" onclick="deleteDistribution('${d.id}')">Delete</button></td></tr>`).join(""):`<tr><td colspan="6" class="empty">No distributions recorded.</td></tr>`}</tbody></table></div><h3 style="margin-top:18px">Stock Position</h3><div class="table-wrap"><table><thead><tr><th>Item</th><th>Received</th><th>Released</th><th>Balance</th></tr></thead><tbody>${db.items.map(i=>`<tr><td>${esc(i.title)}</td><td>${i.qty}</td><td>${distributed(i.id)}</td><td>${i.qty-distributed(i.id)}</td></tr>`).join("")||`<tr><td colspan="4" class="empty">No stock records.</td></tr>`}</tbody></table></div></div>`}    
-function addDistribution(e){    
- e.preventDefault();const f=e.target;const item=db.items.find(i=>i.id===f.item.value);if(!item)return notify("Register an item first.");    
- const qty=Number(f.dQty.value);    
- if(qty<=0)return notify("Quantity must be greater than zero.");    
- if(distributed(item.id)+qty>item.qty)return notify("Insufficient stock. The requested release exceeds the recorded available quantity.");    
- const d={id:uid(),item:item.id,date:f.dDate.value,qty,recipient:f.dRecipient.value,authorised:f.dAuthorised.value,notes:f.dNotes.value};    
- db.distributions.push(d);audit("Stock distributed",item.title+" / "+qty+" to "+d.recipient);renderContainerTab();notify("Distribution recorded.");    
-}    
-function deleteDistribution(id){    
- if(!confirm("Delete this distribution record?"))return;    
- db.distributions=db.distributions.filter(d=>d.id!==id);audit("Distribution record deleted",id);renderContainerTab();    
-}    
-function auditTable(){return `<div class="panel"><h2>Inventory Audit Trail</h2><div class="table-wrap"><table><thead><tr><th>Date &amp; Time</th><th>Action</th><th>Details</th></tr></thead><tbody>${db.audit.length?db.audit.map(a=>`<tr><td>${new Date(a.date).toLocaleString()}</td><td>${esc(a.action)}</td><td>${esc(a.detail)}</td></tr>`).join(""):`<tr><td colspan="3" class="empty">No audit events recorded.</td></tr>`}</tbody></table></div></div>`}  function downloadCSVContainers(){  
-const groups={  
-containers:[["Reference","Shipping Reference","Origin","Arrival Date","Location","Expected Boxes","Received By","Status"],...db.containers.map(c=>[c.ref,c.ship,c.origin,c.date,c.location,c.expected,c.receiver,c.status])],  
-boxes:[["Container","Box Number","Description","Expected","Received","Condition","Date"],...db.boxes.map(b=>[containerName(b.container),b.number,b.description,b.expected,b.received,b.condition,b.date])],  
-items:[["Box","Title","Category","Language","Quantity","Condition"],...db.items.map(i=>[db.boxes.find(b=>b.id===i.box)?.number,i.title,i.category,i.language,i.qty,i.condition])],  
-distributions:[["Date","Item","Recipient","Quantity","Authorised By"],...db.distributions.map(d=>[d.date,db.items.find(i=>i.id===d.item)?.title,d.recipient,d.qty,d.authorised])]  
-};  
-Object.entries(groups).forEach(([name,rows])=>downloadText(name+".csv",rows.map(r=>r.map(csvCell).join(",")).join("\r\n"),"text/csv"));  
-}  
-function downloadBackup(){  
-const backup={application:"PMC Central Command Centre",version:4,exportedAt:new Date().toISOString(),data:db};  
-downloadText("PMC-Central-Command-Backup-"+new Date().toISOString().slice(0,10)+".json",JSON.stringify(backup,null,2),"application/json");  
-}  
-function restoreBackup(e){  
-const file=e.target.files[0];if(!file)return;  
-const reader=new FileReader();  
-reader.onload=()=>{  
-try{  
-const parsed=JSON.parse(reader.result);const incoming=parsed.data||parsed;  
-if(!incoming.records||!incoming.containers||!incoming.boxes)throw new Error("Invalid backup structure");  
-if(!confirm("Restore this backup? Current local records will be replaced."))return;  
-const base=blankDB();  
-db={...base,...incoming,records:{...base.records,...incoming.records},  
-bookBuyers:Array.isArray(incoming.bookBuyers)?incoming.bookBuyers:[],  
-bookSales:Array.isArray(incoming.bookSales)?incoming.bookSales:[],  
-bookEnquiries:Array.isArray(incoming.bookEnquiries)?incoming.bookEnquiries:[]};  
-saveDB();buildModules();renderContainerTab();renderReports();renderBookCentreTab();notify("Backup restored.");  
-}catch(err){notify("Backup could not be restored: "+err.message)}  
-e.target.value="";  
-};  
-reader.readAsText(file);  
-}  
-function clearAllData(){  
-if(!confirm("Are you certain? This will permanently delete all local PMC records from this browser."))return;  
-if(!confirm("Final confirmation: have you downloaded a backup if you need one?"))return;  
-db=blankDB();saveDB();buildModules();refreshDashboard();renderContainerTab();renderBookCentreTab();notify("Local records cleared.");  
-}  buildModules();
+let containerTab="container-register";
+document.getElementById("container-tabs").addEventListener("click",e=>{
+ const b=e.target.closest("[data-tab]");if(!b)return;
+ containerTab=b.dataset.tab;
+ document.querySelectorAll("#container-tabs .tab").forEach(t=>t.classList.toggle("active",t===b));
+ renderContainerTab();
+});
+function audit(action,detail){
+ db.audit.unshift({date:new Date().toISOString(),action,detail});
+ saveDB();
+}
+function renderContainerTab(){
+ const host=document.getElementById("container-content");if(!host)return;
+ if(containerTab==="container-register")host.innerHTML=containerForm()+containerTable();
+ if(containerTab==="box-register")host.innerHTML=boxForm()+boxTable();
+ if(containerTab==="item-register")host.innerHTML=itemForm()+itemTable();
+ if(containerTab==="distribution-register")host.innerHTML=distributionForm()+distributionTable();
+ if(containerTab==="audit-register")host.innerHTML=auditTable();
+}
+function containerForm(){return `<div class="panel"><h2>Register a Container</h2><form onsubmit="addContainer(event)"><div class="form-grid">
+${field("Container / Shipment Reference","cRef",true)}${field("Shipping / Supplier Reference","cShip")}${field("Origin","cOrigin")}${field("Arrival Date","cDate",false,"date")}${field("Receiving Location","cLocation")}${field("Expected Boxes","cExpected",false,"number")}${field("Received By","cReceiver")}${field("Status","cStatus",false,"select",["In Transit","Arrived","Receiving","Reconciled","Closed"])}${field("Notes","cNotes",false,"textarea")}
+</div><div class="form-actions"><button class="btn teal">Save Container</button></div></form></div>`}
+function field(label,name,required=false,type="text",options=[]){
+ let control=type==="select"?`<select name="${name}">${options.map(x=>`<option>${esc(x)}</option>`).join("")}</select>`:type==="textarea"?`<textarea name="${name}"></textarea>`:`<input name="${name}" type="${type}" ${type==="number"?'min="0" step="1"':""} ${required?"required":""}>`;
+ return `<div class="field"><label>${esc(label)}</label>${control}</div>`;
+}
+function containerTable(){return `<div class="panel"><h2>Container Register</h2><div class="table-wrap"><table><thead><tr><th>Reference</th><th>Shipping Reference</th><th>Origin</th><th>Arrival</th><th>Location</th><th>Expected Boxes</th><th>Received Boxes</th><th>Status</th><th>Actions</th></tr></thead><tbody>${db.containers.length?db.containers.map(c=>`<tr><td>${esc(c.ref)}</td><td>${esc(c.ship)}</td><td>${esc(c.origin)}</td><td>${esc(c.date)}</td><td>${esc(c.location)}</td><td>${c.expected}</td><td>${db.boxes.filter(b=>b.container===c.id).length}</td><td>${esc(c.status)}</td><td><button class="btn light" onclick="editContainer('${c.id}')">Edit</button><button class="btn red" onclick="deleteContainer('${c.id}')">Delete</button></td></tr>`).join(""):`<tr><td colspan="9" class="empty">No containers registered.</td></tr>`}</tbody></table></div></div>`}
+function addContainer(e){
+ e.preventDefault();const f=e.target;
+ const c={id:uid(),ref:f.cRef.value.trim(),ship:f.cShip.value,origin:f.cOrigin.value,date:f.cDate.value,location:f.cLocation.value,expected:Number(f.cExpected.value||0),receiver:f.cReceiver.value,status:f.cStatus.value,notes:f.cNotes.value};
+ if(db.containers.some(x=>x.ref.toLowerCase()===c.ref.toLowerCase()))return notify("That container reference already exists.");
+ db.containers.push(c);audit("Container registered",c.ref);renderContainerTab();notify("Container registered.");
+}
+function editContainer(id){
+ const c=db.containers.find(x=>x.id===id);if(!c)return;
+ const ref=prompt("Container reference",c.ref);if(ref===null)return;
+ c.ref=ref;c.status=prompt("Status",c.status)||c.status;c.location=prompt("Receiving location",c.location)||c.location;
+ audit("Container updated",c.ref);renderContainerTab();
+}
+function deleteContainer(id){
+ if(db.boxes.some(b=>b.container===id))return notify("This container has boxes registered. Remove or reassign those boxes first.");
+ if(!confirm("Delete this container?"))return;
+ db.containers=db.containers.filter(c=>c.id!==id);audit("Container deleted",id);renderContainerTab();
+}
+function boxForm(){return `<div class="panel"><h2>Register a Box / Carton</h2><form onsubmit="addBox(event)"><div class="form-grid">
+<div class="field"><label>Container</label><select name="container" required>${containerOptions()}</select></div>
+${field("Box / Carton Number","bNumber",true)}${field("Box Description","bDescription")}${field("Expected Quantity","bExpected",false,"number")}${field("Received Quantity","bReceived",false,"number")}${field("Condition","bCondition",false,"select",["Good","Damaged","Wet","Incomplete","Under Inspection"])}${field("Received Date","bDate",false,"date")}${field("Received By","bBy")}
+</div><div class="form-actions"><button class="btn teal">Save Box</button></div></form></div>`}
+function containerOptions(){return db.containers.map(c=>`<option value="${c.id}">${esc(c.ref)}</option>`).join("")}
+function boxTable(){return `<div class="panel"><h2>Box Register</h2><div class="table-wrap"><table><thead><tr><th>Container</th><th>Box Number</th><th>Description</th><th>Expected</th><th>Received</th><th>Condition</th><th>Date</th><th>Actions</th></tr></thead><tbody>${db.boxes.length?db.boxes.map(b=>`<tr><td>${containerName(b.container)}</td><td>${esc(b.number)}</td><td>${esc(b.description)}</td><td>${b.expected}</td><td>${b.received}</td><td>${esc(b.condition)}</td><td>${esc(b.date)}</td><td><button class="btn red" onclick="deleteBox('${b.id}')">Delete</button></td></tr>`).join(""):`<tr><td colspan="8" class="empty">No boxes registered.</td></tr>`}</tbody></table></div></div>`}
+function containerName(id){return esc(db.containers.find(c=>c.id===id)?.ref||"Unknown")}
+function addBox(e){
+ e.preventDefault();const f=e.target;
+ const b={id:uid(),container:f.container.value,number:f.bNumber.value.trim(),description:f.bDescription.value,expected:Number(f.bExpected.value||0),received:Number(f.bReceived.value||0),condition:f.bCondition.value,date:f.bDate.value,by:f.bBy.value};
+ if(!b.container)return notify("Register a container first.");
+ if(db.boxes.some(x=>x.container===b.container&&x.number.toLowerCase()===b.number.toLowerCase()))return notify("This box number is already registered for that container.");
+ db.boxes.push(b);audit("Box received",b.number+" / "+containerName(b.container));renderContainerTab();notify("Box registered.");
+}
+function deleteBox(id){
+ if(db.items.some(i=>i.box===id)||db.distributions.some(d=>d.box===id))return notify("This box has linked records. Remove linked records first.");
+ if(!confirm("Delete this box?"))return;
+ db.boxes=db.boxes.filter(b=>b.id!==id);audit("Box deleted",id);renderContainerTab();
+}
+function boxOptions(){return db.boxes.map(b=>`<option value="${b.id}">${containerName(b.container)} — ${esc(b.number)}</option>`).join("")}
+function itemForm(){return `<div class="panel"><h2>Classify Items Received</h2><form onsubmit="addItem(event)"><div class="form-grid">
+<div class="field"><label>Box</label><select name="box" required>${boxOptions()}</select></div>
+${field("Book / Item Title","iTitle",true)}${field("Category","iCategory")}${field("Language","iLanguage")}${field("Quantity Received","iQty",true,"number")}${field("Unit","iUnit")}${field("Condition","iCondition",false,"select",["Good","Damaged","Under Inspection"])}${field("Classification / Notes","iNotes",false,"textarea")}
+</div><div class="form-actions"><button class="btn teal">Save Item</button></div></form></div>`}
+function itemTable(){return `<div class="panel"><h2>Item Classification Register</h2><div class="table-wrap"><table><thead><tr><th>Container</th><th>Box</th><th>Title / Item</th><th>Category</th><th>Language</th><th>Quantity</th><th>Condition</th><th>Actions</th></tr></thead><tbody>${db.items.length?db.items.map(i=>`<tr><td>${containerName(db.boxes.find(b=>b.id===i.box)?.container)}</td><td>${esc(db.boxes.find(b=>b.id===i.box)?.number||"")}</td><td>${esc(i.title)}</td><td>${esc(i.category)}</td><td>${esc(i.language)}</td><td>${i.qty}</td><td>${esc(i.condition)}</td><td><button class="btn red" onclick="deleteItem('${i.id}')">Delete</button></td></tr>`).join(""):`<tr><td colspan="8" class="empty">No items classified.</td></tr>`}</tbody></table></div></div>`}
+function addItem(e){
+ e.preventDefault();const f=e.target;
+ const i={id:uid(),box:f.box.value,title:f.iTitle.value.trim(),category:f.iCategory.value,language:f.iLanguage.value,qty:Number(f.iQty.value),unit:f.iUnit.value,condition:f.iCondition.value,notes:f.iNotes.value};
+ if(!i.box)return notify("Register a box first.");
+ if(i.qty<=0)return notify("Quantity must be greater than zero.");
+ db.items.push(i);audit("Item classified",i.title+" ("+i.qty+")");renderContainerTab();notify("Item classified.");
+}
+function deleteItem(id){
+ if(db.distributions.some(d=>d.item===id))return notify("This item has distribution records. Remove those first.");
+ if(!confirm("Delete item record?"))return;
+ db.items=db.items.filter(i=>i.id!==id);audit("Item record deleted",id);renderContainerTab();
+}
+function distributionForm(){return `<div class="panel"><h2>Book Release &amp; Distribution</h2><form onsubmit="addDistribution(event)"><div class="form-grid">
+<div class="field"><label>Book / Item</label><select name="item" required>${db.items.map(i=>`<option value="${i.id}">${esc(i.title)} — ${i.qty} received</option>`).join("")}</select></div>
+${field("Release Date","dDate",true,"date")}${field("Quantity Released","dQty",true,"number")}${field("Recipient / Congregation","dRecipient",true)}${field("Authorised By","dAuthorised")}${field("Reference / Notes","dNotes",false,"textarea")}
+</div><div class="form-actions"><button class="btn teal">Record Distribution</button></div></form></div>`}
+function distributed(itemId){return db.distributions.filter(d=>d.item===itemId).reduce((a,d)=>a+d.qty,0)}
+function distributionTable(){return `<div class="panel"><h2>Distribution Register</h2><div class="table-wrap"><table><thead><tr><th>Date</th><th>Book / Item</th><th>Recipient</th><th>Quantity Released</th><th>Authorised By</th><th>Actions</th></tr></thead><tbody>${db.distributions.length?db.distributions.map(d=>`<tr><td>${esc(d.date)}</td><td>${esc(db.items.find(i=>i.id===d.item)?.title||"Deleted item")}</td><td>${esc(d.recipient)}</td><td>${d.qty}</td><td>${esc(d.authorised)}</td><td><button class="btn red" onclick="deleteDistribution('${d.id}')">Delete</button></td></tr>`).join(""):`<tr><td colspan="6" class="empty">No distributions recorded.</td></tr>`}</tbody></table></div><h3 style="margin-top:18px">Stock Position</h3><div class="table-wrap"><table><thead><tr><th>Item</th><th>Received</th><th>Released</th><th>Balance</th></tr></thead><tbody>${db.items.map(i=>`<tr><td>${esc(i.title)}</td><td>${i.qty}</td><td>${distributed(i.id)}</td><td>${i.qty-distributed(i.id)}</td></tr>`).join("")||`<tr><td colspan="4" class="empty">No stock records.</td></tr>`}</tbody></table></div></div>`}
+function addDistribution(e){
+ e.preventDefault();const f=e.target;const item=db.items.find(i=>i.id===f.item.value);if(!item)return notify("Register an item first.");
+ const qty=Number(f.dQty.value);
+ if(qty<=0)return notify("Quantity must be greater than zero.");
+ if(distributed(item.id)+qty>item.qty)return notify("Insufficient stock. The requested release exceeds the recorded available quantity.");
+ const d={id:uid(),item:item.id,date:f.dDate.value,qty,recipient:f.dRecipient.value,authorised:f.dAuthorised.value,notes:f.dNotes.value};
+ db.distributions.push(d);audit("Stock distributed",item.title+" / "+qty+" to "+d.recipient);renderContainerTab();notify("Distribution recorded.");
+}
+function deleteDistribution(id){
+ if(!confirm("Delete this distribution record?"))return;
+ db.distributions=db.distributions.filter(d=>d.id!==id);audit("Distribution record deleted",id);renderContainerTab();
+}
+function auditTable(){return `<div class="panel"><h2>Inventory Audit Trail</h2><div class="table-wrap"><table><thead><tr><th>Date &amp; Time</th><th>Action</th><th>Details</th></tr></thead><tbody>${db.audit.length?db.audit.map(a=>`<tr><td>${new Date(a.date).toLocaleString()}</td><td>${esc(a.action)}</td><td>${esc(a.detail)}</td></tr>`).join(""):`<tr><td colspan="3" class="empty">No audit events recorded.</td></tr>`}</tbody></table></div></div>`}
+
+function downloadCSVContainers(){
+ const groups={
+ containers:[["Reference","Shipping Reference","Origin","Arrival Date","Location","Expected Boxes","Received By","Status"],...db.containers.map(c=>[c.ref,c.ship,c.origin,c.date,c.location,c.expected,c.receiver,c.status])],
+ boxes:[["Container","Box Number","Description","Expected","Received","Condition","Date"],...db.boxes.map(b=>[containerName(b.container),b.number,b.description,b.expected,b.received,b.condition,b.date])],
+ items:[["Box","Title","Category","Language","Quantity","Condition"],...db.items.map(i=>[db.boxes.find(b=>b.id===i.box)?.number,i.title,i.category,i.language,i.qty,i.condition])],
+ distributions:[["Date","Item","Recipient","Quantity","Authorised By"],...db.distributions.map(d=>[d.date,db.items.find(i=>i.id===d.item)?.title,d.recipient,d.qty,d.authorised])]
+ };
+ Object.entries(groups).forEach(([name,rows])=>downloadText(name+".csv",rows.map(r=>r.map(csvCell).join(",")).join("\r\n"),"text/csv"));
+}
+function downloadBackup(){
+ const backup={application:"PMC Central Command Centre",version:4,exportedAt:new Date().toISOString(),data:db};
+ downloadText("PMC-Central-Command-Backup-"+new Date().toISOString().slice(0,10)+".json",JSON.stringify(backup,null,2),"application/json");
+}
+function restoreBackup(e){
+ const file=e.target.files[0];if(!file)return;
+ const reader=new FileReader();
+ reader.onload=()=>{
+ try{
+  const parsed=JSON.parse(reader.result);const incoming=parsed.data||parsed;
+  if(!incoming.records||!incoming.containers||!incoming.boxes)throw new Error("Invalid backup structure");
+  if(!confirm("Restore this backup? Current local records will be replaced."))return;
+  const base=blankDB();
+  db={...base,...incoming,records:{...base.records,...incoming.records},
+   bookBuyers:Array.isArray(incoming.bookBuyers)?incoming.bookBuyers:[],
+   bookSales:Array.isArray(incoming.bookSales)?incoming.bookSales:[],
+   bookEnquiries:Array.isArray(incoming.bookEnquiries)?incoming.bookEnquiries:[]};
+  saveDB();buildModules();renderContainerTab();renderReports();renderBookCentreTab();notify("Backup restored.");
+ }catch(err){notify("Backup could not be restored: "+err.message)}
+ e.target.value="";
+ };
+ reader.readAsText(file);
+}
+function clearAllData(){
+ if(!confirm("Are you certain? This will permanently delete all local PMC records from this browser."))return;
+ if(!confirm("Final confirmation: have you downloaded a backup if you need one?"))return;
+ db=blankDB();saveDB();buildModules();refreshDashboard();renderContainerTab();renderBookCentreTab();notify("Local records cleared.");
+}
+
+buildModules();
+renderHomeContacts();
 refreshDashboard();
 renderReports();
 renderContainerTab();
 renderBookCentreTab();
 </script>
-
-</body>    
-</html>
+</body>
+    </html>
