@@ -3,859 +3,551 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#102b46">
-<meta name="description" content="PMC Central Command Centre — Pentecostal Missionary Church, Kibaha, Tanzania.">
-<title>PMC Central Command Centre | Pentecostal Missionary Church</title>
+<title>PMC Central Command Centre | Kibaha</title>
 <style>
-:root{--navy:#102b46;--navy2:#173d60;--blue:#245b82;--gold:#c9a45c;--cream:#f5f2eb;--ink:#1d2935;--muted:#718096;--line:#e4e9ef;--white:#fff;--green:#26745b;--red:#a94343;--shadow:0 12px 32px rgba(16,43,70,.09)}
-*{box-sizing:border-box}body{margin:0;background:#f4f6f8;color:var(--ink);font-family:Inter,Segoe UI,Arial,sans-serif}button,input,select,textarea{font:inherit}button{cursor:pointer}.shell{min-height:100vh}.topbar{height:72px;background:var(--navy);color:white;display:flex;align-items:center;justify-content:space-between;padding:0 26px;position:sticky;top:0;z-index:20;box-shadow:0 4px 18px #102b4622}.brand{display:flex;align-items:center;gap:12px;min-width:0}.brand svg{width:47px;height:47px;flex:none}.brand-name{font-weight:800;letter-spacing:.12em;font-size:14px}.brand-sub{font-size:10px;color:#d8c69e;letter-spacing:.14em;margin-top:4px}.top-actions{display:flex;gap:9px;align-items:center}.btn{border:0;border-radius:8px;padding:10px 14px;font-weight:650;font-size:13px}.btn-gold{background:var(--gold);color:#172b3e}.btn-outline{background:transparent;border:1px solid #ffffff55;color:white}.btn-light{background:white;border:1px solid var(--line);color:var(--navy)}.btn-primary{background:var(--navy2);color:white}.btn-danger{background:#fff0f0;color:var(--red)}.layout{display:grid;grid-template-columns:268px minmax(0,1fr);min-height:calc(100vh - 72px)}.sidebar{background:#fff;border-right:1px solid var(--line);padding:18px 13px;position:sticky;top:72px;height:calc(100vh - 72px);overflow:auto}.side-label{font-size:10px;color:#9aa5b1;font-weight:800;letter-spacing:.15em;padding:13px 11px 7px}.navitem{width:100%;display:flex;align-items:center;gap:11px;border:0;background:transparent;color:#435466;padding:11px;border-radius:8px;text-align:left;font-size:13px;margin:2px 0}.navitem:hover,.navitem.active{background:#edf3f7;color:var(--navy);font-weight:750}.navitem .ico{width:19px;text-align:center;font-size:16px}.sidebar-foot{border-top:1px solid var(--line);margin-top:18px;padding:15px 10px;color:#84909b;font-size:11px;line-height:1.6}.main{min-width:0;padding:26px clamp(16px,3vw,38px) 50px}.mobile-menu{display:none}.hero{border-radius:18px;overflow:hidden;position:relative;background:linear-gradient(115deg,#0e2944 0%,#174c6b 62%,#286c79 100%);color:white;padding:clamp(28px,5vw,58px);min-height:310px;display:flex;align-items:center;box-shadow:var(--shadow)}.hero:after{content:"";position:absolute;width:380px;height:380px;border:1px solid #ffffff22;border-radius:50%;right:-70px;top:-95px;box-shadow:0 0 0 35px #ffffff09,0 0 0 75px #ffffff07}.hero-content{position:relative;z-index:1;max-width:700px}.eyebrow{font-size:11px;text-transform:uppercase;letter-spacing:.2em;color:#e0c78e;font-weight:800}.hero h1{font-family:Georgia,serif;font-size:clamp(32px,4vw,53px);line-height:1.08;margin:16px 0 14px;font-weight:500}.hero p{color:#dce7ee;line-height:1.7;max-width:610px;font-size:15px}.hero-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:23px}.section-head{display:flex;justify-content:space-between;align-items:end;gap:15px;margin:30px 0 15px}.section-head h2,.page-title{font-family:Georgia,serif;color:var(--navy);font-weight:500;margin:0;font-size:27px}.section-head p,.subtle{color:var(--muted);font-size:13px;margin:6px 0 0}.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}.stat,.panel,.module-card{background:white;border:1px solid var(--line);border-radius:13px;padding:18px;box-shadow:0 3px 12px #102b4606}.stat .stat-label{font-size:12px;color:var(--muted)}.stat .stat-value{font-size:27px;font-weight:800;color:var(--navy);margin:8px 0 4px}.stat small{color:#8995a1;font-size:11px}.module-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}.module-card{cursor:pointer;transition:.18s;min-height:142px}.module-card:hover{transform:translateY(-3px);box-shadow:var(--shadow);border-color:#b9c9d6}.module-icon{width:39px;height:39px;border-radius:10px;background:#edf3f7;display:grid;place-items:center;font-size:19px;margin-bottom:13px}.module-card h3{margin:0;color:var(--navy);font-size:14px}.module-card p{font-size:12px;color:var(--muted);line-height:1.5;margin:7px 0 0}.page-head{display:flex;justify-content:space-between;align-items:flex-start;gap:15px;margin-bottom:22px}.page-head p{color:var(--muted);font-size:13px;margin:7px 0}.toolbar{display:flex;gap:9px;flex-wrap:wrap;margin-bottom:14px}.field{display:flex;flex-direction:column;gap:6px;margin-bottom:13px}.field label{font-size:12px;font-weight:700;color:#435466}.field input,.field select,.field textarea,.search{width:100%;border:1px solid #d9e0e7;border-radius:8px;padding:11px 12px;background:white;color:var(--ink);outline:none}.field input:focus,.field select:focus,.field textarea:focus,.search:focus{border-color:#6e94af;box-shadow:0 0 0 3px #245b8215}.field textarea{min-height:88px;resize:vertical}.form-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 14px}.form-actions{display:flex;justify-content:flex-end;gap:8px;margin-top:8px}.table-wrap{overflow:auto;background:white;border:1px solid var(--line);border-radius:12px}.data-table{width:100%;border-collapse:collapse;min-width:650px}.data-table th,.data-table td{text-align:left;padding:13px 14px;border-bottom:1px solid var(--line);font-size:12px}.data-table th{background:#f7f9fb;color:#667587;font-size:10px;letter-spacing:.08em;text-transform:uppercase}.data-table tr:last-child td{border-bottom:0}.empty{padding:35px;text-align:center;color:#8b98a5;font-size:13px}.badge{display:inline-block;padding:4px 8px;border-radius:20px;background:#edf3f7;color:#35546d;font-size:10px;font-weight:700}.two-col{display:grid;grid-template-columns:1.2fr .8fr;gap:15px}.activity{padding:12px 0;border-bottom:1px solid var(--line);font-size:12px}.activity:last-child{border:0}.notice{padding:13px 15px;border-radius:9px;background:#fff8e9;color:#72551f;font-size:12px;line-height:1.6;margin-bottom:16px}.footer{padding:28px 0 8px;color:#8793a0;font-size:11px;text-align:center}.overlay{position:fixed;inset:0;background:#0b1d2dcc;display:none;align-items:center;justify-content:center;padding:18px;z-index:50}.overlay.show{display:flex}.modal{background:white;border-radius:14px;padding:23px;width:min(620px,100%);max-height:90vh;overflow:auto;box-shadow:0 25px 80px #0004}.modal-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:17px}.modal-head h3{margin:0;color:var(--navy);font-family:Georgia,serif;font-size:23px;font-weight:500}.x{border:0;background:#eef2f5;border-radius:50%;width:32px;height:32px}.toast{position:fixed;bottom:22px;right:22px;background:#173d60;color:white;padding:12px 17px;border-radius:9px;box-shadow:var(--shadow);display:none;z-index:80;font-size:13px}.toast.show{display:block}.logo-large{width:78px;height:78px}.muted-line{border:0;border-top:1px solid var(--line);margin:18px 0}
-@media(max-width:1050px){.grid{grid-template-columns:repeat(2,1fr)}.module-grid{grid-template-columns:repeat(2,1fr)}}
-@media(max-width:760px){.topbar{height:64px;padding:0 14px}.brand svg{width:39px;height:39px}.brand-name{font-size:12px}.brand-sub{font-size:8px}.top-actions .hide-mobile{display:none}.layout{display:block}.sidebar{position:fixed;z-index:30;top:64px;left:0;bottom:0;height:auto;width:280px;transform:translateX(-105%);transition:.22s;box-shadow:var(--shadow)}.sidebar.open{transform:translateX(0)}.mobile-menu{display:inline-flex}.main{padding:18px 14px 35px}.hero{min-height:360px;padding:27px 22px}.hero h1{font-size:36px}.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.stat{padding:13px}.stat .stat-value{font-size:22px}.module-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.module-card{padding:13px;min-height:145px}.two-col{grid-template-columns:1fr}.page-head{align-items:flex-start}.page-title{font-size:24px}}
-@media(max-width:390px){.module-grid{grid-template-columns:1fr}.grid{grid-template-columns:1fr 1fr}.top-actions .btn{padding:8px 9px}}
+:root {
+  --navy:#102b46;
+  --navy2:#173e60;
+  --teal:#087f83;
+  --gold:#d5ad59;
+  --bg:#f3f6fa;
+  --white:#fff;
+  --text:#263445;
+  --muted:#718096;
+  --border:#e0e7ef;
+  --red:#b42318;
+  --green:#16804a;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:Arial,Helvetica,sans-serif}
+button,input,select,textarea{font:inherit}
+button{cursor:pointer}
+.app{display:flex;min-height:100vh}
+.sidebar{width:270px;background:var(--navy);color:white;position:fixed;inset:0 auto 0 0;overflow-y:auto;z-index:20;transition:.25s}
+.brand{padding:22px 18px;border-bottom:1px solid #ffffff22}
+.brand strong{display:block;font-size:17px;letter-spacing:1px}
+.brand small{display:block;color:#c6d6e6;margin-top:7px;line-height:1.5}
+.nav-group{padding:13px 12px 3px;color:#d6b86f;font-size:10px;font-weight:bold;letter-spacing:1.3px}
+.navitem{display:flex;align-items:center;gap:12px;width:100%;padding:11px 15px;border:0;background:none;color:#e4edf5;text-align:left;font-size:13px;border-radius:7px}
+.navitem:hover,.navitem.active{background:#ffffff1b;color:#fff}
+.navitem.active{border-left:3px solid var(--gold)}
+.navicon{width:20px;text-align:center;font-size:17px}
+.sidebar-footer{padding:20px 16px;color:#c6d6e6;font-size:11px;line-height:1.6;border-top:1px solid #ffffff22;margin-top:15px}
+.main{margin-left:270px;width:calc(100% - 270px);min-width:0}
+.topbar{height:65px;background:white;border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;padding:0 22px;position:sticky;top:0;z-index:10}
+.topbar-title{font-weight:bold;color:var(--navy);font-size:14px}
+.top-actions{display:flex;gap:8px;align-items:center}
+.btn{border:0;border-radius:6px;padding:9px 13px;font-size:12px;font-weight:bold;background:var(--navy);color:white}
+.btn:hover{opacity:.9}
+.btn.teal{background:var(--teal)}
+.btn.gold{background:var(--gold);color:#182a3b}
+.btn.red{background:var(--red)}
+.btn.light{background:#eaf0f6;color:var(--navy)}
+.menu-toggle{display:none}
+.content{padding:24px;max-width:1500px;margin:auto}
+.page{display:none}
+.page.active{display:block}
+.page-heading{display:flex;justify-content:space-between;align-items:flex-start;gap:15px;margin-bottom:20px}
+h1{font-size:23px;color:var(--navy);margin:0 0 7px}
+h2{font-size:16px;color:var(--navy);margin:0 0 14px}
+h3{font-size:14px;color:var(--navy);margin:0 0 12px}
+.subtitle{font-size:12px;color:var(--muted)}
+.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-bottom:20px}
+.stat,.panel,.form-card{background:white;border:1px solid var(--border);border-radius:10px;padding:17px}
+.stat-label{font-size:11px;color:var(--muted);margin-bottom:9px}
+.stat-value{font-size:25px;color:var(--navy);font-weight:bold}
+.stat-note{font-size:10px;color:var(--muted);margin-top:6px}
+.panel{margin-bottom:18px}
+.panel-head{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:13px}
+.form-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}
+.field{display:flex;flex-direction:column;gap:6px}
+.field.full{grid-column:1/-1}
+label{font-size:11px;font-weight:bold;color:#4b5b6d}
+input,select,textarea{width:100%;padding:10px;border:1px solid #d7e0e9;border-radius:6px;background:white;color:var(--text);font-size:12px;min-width:0}
+textarea{min-height:75px;resize:vertical}
+.form-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:15px}
+.table-wrap{overflow:auto}
+table{border-collapse:collapse;width:100%;font-size:11px;min-width:650px}
+th,td{padding:11px 9px;text-align:left;border-bottom:1px solid var(--border);vertical-align:top}
+th{background:#f3f6fa;color:#506174;font-size:10px;text-transform:uppercase;letter-spacing:.4px}
+td button{margin:2px}
+.search{max-width:260px}
+.empty{text-align:center;color:var(--muted);padding:24px}
+.badge{display:inline-block;padding:4px 7px;border-radius:20px;background:#e8f4f2;color:#08756e;font-size:10px}
+.hero{background:linear-gradient(120deg,#102b46,#087f83);color:white;padding:28px;border-radius:12px;margin-bottom:20px}
+.hero h1{color:white;font-size:26px}
+.hero p{color:#e1edf0;font-size:13px;line-height:1.7;max-width:720px}
+.quick-links{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.quick-link{padding:17px;border:1px solid var(--border);border-radius:9px;background:white;text-align:left;color:var(--navy);font-weight:bold}
+.quick-link span{display:block;font-size:11px;color:var(--muted);font-weight:normal;margin-top:6px}
+.notice{padding:12px;background:#fff8e8;border-left:4px solid var(--gold);font-size:11px;line-height:1.6;margin-bottom:16px}
+.footer{text-align:center;color:var(--muted);font-size:10px;padding:25px}
+.tabs{display:flex;flex-wrap:wrap;gap:7px;margin-bottom:15px}
+.tab{border:1px solid var(--border);background:white;color:var(--navy);padding:9px 12px;border-radius:6px;font-size:11px}
+.tab.active{background:var(--navy);color:white}
+.item-row{display:grid;grid-template-columns:2fr 1fr 1fr auto;gap:8px;margin:8px 0}
+@media(max-width:1000px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:700px){
+ .sidebar{transform:translateX(-100%)}
+ .sidebar.open{transform:translateX(0)}
+ .main{margin-left:0;width:100%}
+ .menu-toggle{display:inline-block}
+ .content{padding:15px}
+ .grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .quick-links{grid-template-columns:1fr}
+ .page-heading{flex-direction:column}
+ .topbar{padding:0 12px}
+ .topbar-title{font-size:11px}
+ .form-grid{grid-template-columns:1fr}
+ .item-row{grid-template-columns:1fr 1fr}
+}
 </style>
 </head>
 <body>
-<div class="shell">
-<header class="topbar">
- <div class="brand">
-  <svg viewBox="0 0 100 100" role="img" aria-label="PMC Bible cross and flame emblem">
-   <path d="M12 62 Q31 48 49 62 Q68 48 88 62 L88 83 Q68 69 50 83 Q31 69 12 83Z" fill="#f4f0e8" stroke="#d1b16d" stroke-width="2.5"/>
-   <path d="M50 61V81" stroke="#173d60" stroke-width="2"/>
-   <path d="M50 12 C36 31 48 39 50 47 C57 36 70 31 60 13 C62 29 51 31 50 12Z" fill="#c94b3e"/>
-   <path d="M50 25V57 M39 37H61" stroke="#f4f0e8" stroke-width="5" stroke-linecap="round"/>
-   <path d="M18 59Q33 51 48 62 M52 62Q69 51 83 59" fill="none" stroke="#245b82" stroke-width="2"/>
-  </svg>
-  <div><div class="brand-name">PENTECOSTAL MISSIONARY CHURCH</div><div class="brand-sub">PMC CENTRAL COMMAND CENTRE · KIBAHA</div></div>
- </div>
- <div class="top-actions">
-  <button class="btn btn-outline mobile-menu" onclick="toggleMenu()">☰</button>
-  <button class="btn btn-outline hide-mobile" onclick="setLanguage()">EN / SW</button>
-  <button class="btn btn-gold" onclick="shareWhatsApp()">Share on WhatsApp</button>
- </div>
-</header>
-<div class="layout">
+<div class="app">
 <aside class="sidebar" id="sidebar">
- <button class="navitem active" data-page="home" onclick="go('home')"><span class="ico">⌂</span> Home</button>
- <div class="side-label">EXECUTIVE COMMAND</div>
- <button class="navitem" data-page="dashboard" onclick="go('dashboard')"><span class="ico">▦</span> Executive Dashboard</button>
- <button class="navitem" data-page="organisation" onclick="go('organisation')"><span class="ico">◇</span> Organisation & Leadership</button>
- <div class="side-label">PEOPLE & CONGREGATIONS</div>
- <button class="navitem" data-page="members" onclick="go('members')"><span class="ico">♙</span> Member Enrolment</button>
- <button class="navitem" data-page="families" onclick="go('families')"><span class="ico">⌂</span> Families & Households</button>
- <button class="navitem" data-page="transfers" onclick="go('transfers')"><span class="ico">⇄</span> Member Transfers</button>
- <button class="navitem" data-page="attendance" onclick="go('attendance')"><span class="ico">✓</span> Attendance Centre</button>
- <div class="side-label">SPIRITUAL RECORDS</div>
- <button class="navitem" data-page="baptism" onclick="go('baptism')"><span class="ico">♧</span> Baptism Records</button>
- <button class="navitem" data-page="marriage" onclick="go('marriage')"><span class="ico">♡</span> Marriage Records</button>
- <button class="navitem" data-page="presentation" onclick="go('presentation')"><span class="ico">✧</span> Child Presentation</button>
- <div class="side-label">FINANCE & STEWARDSHIP</div>
- <button class="navitem" data-page="income" onclick="go('income')"><span class="ico">＋</span> Income & Donations</button>
- <button class="navitem" data-page="expenses" onclick="go('expenses')"><span class="ico">−</span> Expenditure</button>
- <button class="navitem" data-page="pledges" onclick="go('pledges')"><span class="ico">◷</span> Pledges & Contributions</button>
- <div class="side-label">PROJECTS & MISSION</div>
- <button class="navitem" data-page="projects" onclick="go('projects')"><span class="ico">▣</span> Projects & Book Centre</button>
- <button class="navitem" data-page="inventory" onclick="go('inventory')"><span class="ico">▤</span> Inventory & Distribution</button>
-<button class="nav-item" onclick="showPage('container-inventory')">
-    <span>📦</span>
-    <span>Container Receiving & Inventory Control</span>
-</button>
-  
- <button class="navitem" data-page="missions" onclick="go('missions')"><span class="ico">◎</span> Evangelism & Missions</button>
- <div class="side-label">GOVERNANCE</div>
- <button class="navitem" data-page="reports" onclick="go('reports')"><span class="ico">▥</span> Reports & Analytics</button>
- <button class="navitem" data-page="settings" onclick="go('settings')"><span class="ico">⚙</span> System Settings</button>
- <div class="sidebar-foot">PENTECOSTAL MISSIONARY CHURCH<br>Kibaha, Pwani · Tanzania<br><b>Faith · Service · Mission</b></div>
+  <div class="brand">
+    <strong>PENTECOSTAL MISSIONARY CHURCH</strong>
+    <small>PMC CENTRAL COMMAND CENTRE · KIBAHA</small>
+  </div>
+
+  <div class="nav-group">EXECUTIVE COMMAND</div>
+  <button class="navitem active" data-page="home"><span class="navicon">⌂</span>Home</button>
+  <button class="navitem" data-page="dashboard"><span class="navicon">▦</span>Executive Dashboard</button>
+  <button class="navitem" data-page="leadership"><span class="navicon">◇</span>Organisation &amp; Leadership</button>
+
+  <div class="nav-group">PEOPLE &amp; CONGREGATIONS</div>
+  <button class="navitem" data-page="members"><span class="navicon">♙</span>Member Enrolment</button>
+  <button class="navitem" data-page="families"><span class="navicon">⌂</span>Families &amp; Households</button>
+  <button class="navitem" data-page="transfers"><span class="navicon">⇄</span>Member Transfers</button>
+  <button class="navitem" data-page="attendance"><span class="navicon">✓</span>Attendance Centre</button>
+
+  <div class="nav-group">SPIRITUAL RECORDS</div>
+  <button class="navitem" data-page="baptisms"><span class="navicon">♧</span>Baptism Records</button>
+  <button class="navitem" data-page="marriages"><span class="navicon">♡</span>Marriage Records</button>
+  <button class="navitem" data-page="presentations"><span class="navicon">✧</span>Child Presentation</button>
+
+  <div class="nav-group">FINANCE &amp; STEWARDSHIP</div>
+  <button class="navitem" data-page="income"><span class="navicon">＋</span>Income &amp; Donations</button>
+  <button class="navitem" data-page="expenditure"><span class="navicon">−</span>Expenditure</button>
+  <button class="navitem" data-page="pledges"><span class="navicon">◷</span>Pledges &amp; Contributions</button>
+
+  <div class="nav-group">PROJECTS &amp; MISSION</div>
+  <button class="navitem" data-page="projects"><span class="navicon">▣</span>Projects &amp; Book Centre</button>
+  <button class="navitem" data-page="inventory"><span class="navicon">▤</span>Inventory &amp; Distribution</button>
+  <button class="navitem" data-page="containers"><span class="navicon">📦</span>Container Receiving &amp; Inventory Control</button>
+  <button class="navitem" data-page="missions"><span class="navicon">◎</span>Evangelism &amp; Missions</button>
+
+  <div class="nav-group">GOVERNANCE</div>
+  <button class="navitem" data-page="reports"><span class="navicon">▥</span>Reports &amp; Analytics</button>
+  <button class="navitem" data-page="settings"><span class="navicon">⚙</span>System Settings</button>
+
+  <div class="sidebar-footer">
+    PENTECOSTAL MISSIONARY CHURCH<br>
+    Kibaha, Pwani · Tanzania<br>
+    Faith · Service · Mission
+  </div>
 </aside>
-<main class="main" id="main"></main>
+
+<main class="main">
+<header class="topbar">
+  <div style="display:flex;align-items:center;gap:12px">
+    <button class="btn light menu-toggle" onclick="toggleSidebar()">☰</button>
+    <div class="topbar-title">PMC CENTRAL COMMAND CENTRE · KIBAHA</div>
+  </div>
+  <div class="top-actions">
+    <button class="btn teal" onclick="shareWhatsApp()">Share on WhatsApp</button>
+  </div>
+</header>
+
+<div class="content">
+
+<section class="page active" id="page-home">
+  <div class="hero">
+    <div style="font-size:11px;letter-spacing:2px;color:#e6cf9c">PENTECOSTAL MISSIONARY CHURCH · KIBAHA</div>
+    <h1>Faith · Service · Mission</h1>
+    <p>Central administrative workspace for church leadership, congregational records, spiritual services, financial stewardship, projects, inventory, missions and governance.</p>
+    <button class="btn gold" onclick="showPage('dashboard')">Open Executive Dashboard →</button>
+  </div>
+  <div class="grid">
+    <div class="stat"><div class="stat-label">REGISTERED MEMBERS</div><div class="stat-value" id="home-members">0</div><div class="stat-note">Member enrolment records</div></div>
+    <div class="stat"><div class="stat-label">HOUSEHOLDS</div><div class="stat-value" id="home-families">0</div><div class="stat-note">Family register</div></div>
+    <div class="stat"><div class="stat-label">RECORDED INCOME</div><div class="stat-value" id="home-income">TZS 0</div><div class="stat-note">Income entries</div></div>
+    <div class="stat"><div class="stat-label">ACTIVE PROJECTS</div><div class="stat-value" id="home-projects">0</div><div class="stat-note">Project register</div></div>
+  </div>
+  <h2>Command Centre Navigation</h2>
+  <div class="quick-links">
+    <button class="quick-link" onclick="showPage('members')">Member Enrolment<span>Register and maintain member records</span></button>
+    <button class="quick-link" onclick="showPage('attendance')">Attendance Centre<span>Record attendance and service dates</span></button>
+    <button class="quick-link" onclick="showPage('income')">Income &amp; Donations<span>Record church income and donations</span></button>
+    <button class="quick-link" onclick="showPage('containers')">Container Receiving<span>Track containers, boxes, items and distributions</span></button>
+    <button class="quick-link" onclick="showPage('projects')">Projects &amp; Book Centre<span>Maintain projects and book-centre records</span></button>
+    <button class="quick-link" onclick="showPage('reports')">Reports &amp; Analytics<span>Review and export administrative records</span></button>
+  </div>
+</section>
+
+<section class="page" id="page-dashboard">
+  <div class="page-heading"><div><h1>Executive Dashboard</h1><div class="subtitle">Institutional overview of records entered into this system</div></div><button class="btn light" onclick="refreshDashboard()">Refresh dashboard</button></div>
+  <div class="grid" id="dashboard-stats"></div>
+  <div class="panel"><h2>Financial Summary</h2><div class="grid">
+    <div class="stat"><div class="stat-label">TOTAL INCOME</div><div class="stat-value" id="dash-income">TZS 0</div></div>
+    <div class="stat"><div class="stat-label">TOTAL EXPENDITURE</div><div class="stat-value" id="dash-expense">TZS 0</div></div>
+    <div class="stat"><div class="stat-label">NET BALANCE</div><div class="stat-value" id="dash-balance">TZS 0</div></div>
+    <div class="stat"><div class="stat-label">PLEDGES RECORDED</div><div class="stat-value" id="dash-pledges">TZS 0</div></div>
+  </div></div>
+  <div class="panel"><h2>System Record Counts</h2><div id="record-counts" class="subtitle"></div></div>
+</section>
+
+<div id="generated-pages"></div>
+
+<section class="page" id="page-containers">
+ <div class="page-heading"><div><h1>Container Receiving &amp; Inventory Control</h1><div class="subtitle">Container register, box receiving, item classification, distribution and audit trail</div></div></div>
+ <div class="notice">Record physical receiving information accurately. The system does not independently verify shipping documents, customs clearance or physical stock.</div>
+ <div class="tabs" id="container-tabs">
+  <button class="tab active" data-tab="container-register">Container Register</button>
+  <button class="tab" data-tab="box-register">Box Register</button>
+  <button class="tab" data-tab="item-register">Item Classification</button>
+  <button class="tab" data-tab="distribution-register">Book Release &amp; Distribution</button>
+  <button class="tab" data-tab="audit-register">Audit Trail</button>
+ </div>
+ <div id="container-content"></div>
+</section>
+
+<section class="page" id="page-reports">
+ <div class="page-heading"><div><h1>Reports &amp; Analytics</h1><div class="subtitle">Record summaries and downloadable data exports</div></div></div>
+ <div class="panel">
+  <h2>Available Reports</h2>
+  <p class="subtitle">Export the records held in this browser as CSV files.</p>
+  <div id="report-buttons" class="quick-links"></div>
+ </div>
+ <div class="panel"><h2>Financial Position</h2><div id="report-finance"></div></div>
+ <div class="panel"><h2>Operational Record Summary</h2><div id="report-summary"></div></div>
+</section>
+
+<section class="page" id="page-settings">
+ <div class="page-heading"><div><h1>System Settings</h1><div class="subtitle">Local data management and system information</div></div></div>
+ <div class="panel">
+  <h2>Backup &amp; Restore</h2>
+  <p class="subtitle">Download a complete JSON backup of records stored in this browser, or restore a previously downloaded backup.</p>
+  <div class="form-actions">
+   <button class="btn teal" onclick="downloadBackup()">Download Full Backup</button>
+   <button class="btn light" onclick="document.getElementById('restore-file').click()">Restore Backup</button>
+   <input type="file" id="restore-file" accept=".json,application/json" style="display:none" onchange="restoreBackup(event)">
+  </div>
+ </div>
+ <div class="panel">
+  <h2>System Information</h2>
+  <p class="subtitle">PMC Central Command Centre · Kibaha, Pwani · Tanzania</p>
+  <p class="subtitle">Storage: Browser local storage. This installation does not currently provide shared multi-user synchronisation or server-side authentication.</p>
+  <p class="subtitle">Developing Organisation: AAMUSH TECHNOLOGY</p>
+  <p class="subtitle">Developer: Dr. James K. Mushi, PhD</p>
+ </div>
+ <div class="panel">
+  <h2>Data Management</h2>
+  <p class="subtitle">Deleting all local records is irreversible unless you have downloaded a backup.</p>
+  <button class="btn red" onclick="clearAllData()">Clear All Local Records</button>
+ </div>
+</section>
+
+<div class="footer">PENTECOSTAL MISSIONARY CHURCH · KIBAHA, PWANI · TANZANIA<br>Faith · Service · Mission</div>
 </div>
+</main>
 </div>
-<div class="overlay" id="overlay" onclick="if(event.target===this)closeModal()"><div class="modal"><div class="modal-head"><h3 id="modalTitle">Add record</h3><button class="x" onclick="closeModal()">×</button></div><div id="modalBody"></div></div></div>
-<div class="toast" id="toast"></div>
+
 <script>
-const STORE='pmc_central_command_v2_records';
-const modules={
-members:{title:'Member Enrolment',desc:'Register and maintain congregation member records.',fields:[['fullName','Full name','text',true],['memberId','Member ID','text'],['phone','Telephone','tel'],['congregation','Congregation / Branch','text'],['district','District','text'],['status','Membership status','select',['Active','Transferred','Inactive']]]},
-families:{title:'Families & Households',desc:'Maintain household and family group records.',fields:[['familyName','Family / household name','text',true],['head','Household head','text'],['members','Number of members','number'],['congregation','Congregation','text'],['phone','Contact telephone','tel']]},
-transfers:{title:'Member Transfers',desc:'Record transfers between congregations.',fields:[['memberName','Member name','text',true],['from','From congregation','text'],['to','Receiving congregation','text'],['date','Transfer date','date'],['status','Status','select',['Pending','Approved','Completed']]]},
-attendance:{title:'Attendance Centre',desc:'Record attendance at church services and activities.',fields:[['event','Service / activity','text',true],['date','Date','date'],['congregation','Congregation','text'],['attendees','Attendance count','number'],['notes','Notes','textarea']]},
-baptism:{title:'Baptism Records',desc:'Maintain baptism by immersion records.',fields:[['person','Full name','text',true],['date','Baptism date','date'],['officiant','Officiating minister','text'],['venue','Venue','text'],['certificate','Certificate reference','text']]},
-marriage:{title:'Marriage Records',desc:'Maintain church marriage records.',fields:[['partnerOne','First partner','text',true],['partnerTwo','Second partner','text',true],['date','Marriage date','date'],['officiant','Officiating minister','text'],['reference','Record reference','text']]},
-presentation:{title:'Child Presentation',desc:'Record child presentation ceremonies.',fields:[['child','Child name','text',true],['parent','Parent / guardian','text'],['date','Presentation date','date'],['minister','Officiating minister','text'],['congregation','Congregation','text']]},
-income:{title:'Income & Donations',desc:'Record offerings, donations and other receipts.',fields:[['source','Income source','text',true],['amount','Amount (TZS)','number',true],['date','Date received','date'],['fund','Fund / project','text'],['reference','Receipt reference','text']]},
-expenses:{title:'Expenditure Management',desc:'Record and monitor church expenditure.',fields:[['purpose','Purpose / description','text',true],['amount','Amount (TZS)','number',true],['date','Date','date'],['category','Category','text'],['approvedBy','Approved by','text']]},
-pledges:{title:'Pledges & Contributions',desc:'Track commitments and contributions.',fields:[['person','Contributor','text',true],['purpose','Purpose','text'],['amount','Pledged amount (TZS)','number'],['paid','Amount contributed (TZS)','number'],['dueDate','Due date','date']]},
-projects:{title:'Projects & Book Centre',desc:'Track church projects, programmes and book-centre activity.',fields:[['name','Project / programme','text',true],['lead','Responsible person','text'],['start','Start date','date'],['status','Status','select',['Planned','Active','On hold','Completed']],['notes','Description / notes','textarea']]},
-inventory:{title:'Inventory & Distribution',desc:'Maintain book, equipment and resource stock records.',fields:[['item','Item / book title','text',true],['sku','Item code','text'],['quantity','Quantity in stock','number'],['location','Storage location','text'],['distributed','Quantity distributed','number']]},
+"use strict";
 
+const STORAGE_KEY = "pmc_central_command_v3";
+const BISHOP_WHATSAPP = "255754590926";
+const SITE_URL = location.href.split("#")[0];
 
-
-shipments:{
- title:'Container Receiving, Inspection & Inventory Control',
- desc:'Comprehensive container registration, box-by-box receiving, item identification, physical verification, reconciliation, distribution and controlled closure.',
- fields:[
-  ['containerId','Container Identification Number','text',true],
-  ['reference','Shipment Reference / Bill of Lading','text',true],
-  ['originCountry','Country of Origin','select',['United States','Canada','United Kingdom','Germany','France','Netherlands','Sweden','Norway','Denmark','Australia','Other']],
-  ['arrivalDate','Arrival Date','date',true],
-  ['destinationCountry','Destination Country','select',['Tanzania']],
-  ['destinationRegion','Destination Region','select',['Arusha','Dar es Salaam','Dodoma','Geita','Iringa','Kagera','Katavi','Kigoma','Kilimanjaro','Lindi','Manyara','Mara','Mbeya','Morogoro','Mtwara','Mwanza','Njombe','Pwani','Rukwa','Ruvuma','Shinyanga','Simiyu','Singida','Songwe','Tabora','Tanga','Kaskazini Unguja','Kusini Unguja','Mjini Magharibi','Kaskazini Pemba','Kusini Pemba']],
-  ['destinationCouncil','District / Council','text',true],
-  ['destinationCentre','Delivery Centre','select',['PMC Mlimani','PMC Centre','Other']],
-  ['boxesDeclared','Total Boxes Declared','number',true],
-  ['boxesReceived','Total Boxes Physically Received','number',true],
-  ['boxesInspected','Total Boxes Inspected','number'],
-  ['boxesPending','Boxes Awaiting Inspection','number'],
-  ['missingBoxes','Missing Boxes','number'],
-  ['damagedBoxes','Damaged Boxes','number'],
-  ['receivingOfficer','Receiving Officer','text',true],
-  ['inspectionOfficer','Inspection / Verification Officer','text'],
-  ['inspectionDate','Inspection Completion Date','date'],
-  ['inspectionStatus','Inspection Status','select',['Pending','In Progress','Completed']],
-  ['reconciliationStatus','Shipment Reconciliation','select',['Not Started','In Progress','Balanced','Discrepancy Identified','Pending Approval']],
-  ['discrepancyNotes','Receiving Discrepancies / Explanations','textarea'],
-  ['storageLocation','Storage / Inventory Location','text'],
-  ['distributionStatus','Distribution Status','select',['Not Started','In Progress','Partially Distributed','Fully Distributed']],
-  ['closureChecklist','Receiving and Inspection Checklist','select',['Incomplete','Complete']],
-  ['closureApprovedBy','Container Closure Authorising Officer','text'],
-  ['closureDate','Container Closure Date','date'],
-  ['closureStatus','Closure Status','select',['Open','Pending Approval','Closed']],
-  ['remarks','Additional Remarks / Audit Notes','textarea']
- ]
-},
-
-missions:{title:'Evangelism & Missions',desc:'Record outreach programmes, mission teams and activities.',fields:[['activity','Programme / activity','text',true],['location','Location','text'],['date','Activity date','date'],['team','Mission team','text'],['participants','Participants','number'],['outcome','Report / outcome','textarea']]},
-organisation:{title:'Organisation & Leadership',desc:'Maintain organisational units, leadership appointments and assignments.',fields:[['unit','Department / district / branch','text',true],['leader','Leader / responsible person','text'],['role','Position / role','text'],['contact','Contact','text'],['status','Status','select',['Active','Vacant','Under review']]]}
+const definitions = {
+ leadership:{title:"Organisation & Leadership",fields:["Full Name","Position / Office","Department","Congregation","Phone","Email","Appointment Date","Status"]},
+ members:{title:"Member Enrolment",fields:["Member Number","Full Name","Gender","Date of Birth","Phone","Email","Congregation","Household","Date Joined","Membership Status"]},
+ families:{title:"Families & Households",fields:["Household Number","Household Name","Head of Household","Phone","Address / Area","Congregation","Number of Members","Notes"]},
+ transfers:{title:"Member Transfers",fields:["Member Number","Member Name","From Congregation","To Congregation","Transfer Date","Authorised By","Reference / Notes"]},
+ attendance:{title:"Attendance Centre",fields:["Service Date","Service Type","Congregation","Attendance Count","Men","Women","Children","Recorded By","Notes"]},
+ baptisms:{title:"Baptism Records",fields:["Member Name","Member Number","Date of Baptism","Baptism Venue","Officiating Minister","Witnesses","Certificate Number","Notes"]},
+ marriages:{title:"Marriage Records",fields:["Husband Name","Wife Name","Marriage Date","Venue","Officiating Minister","Witnesses","Certificate Number","Notes"]},
+ presentations:{title:"Child Presentation",fields:["Child Name","Date of Birth","Presentation Date","Parent / Guardian","Congregation","Officiating Minister","Certificate Number","Notes"]},
+ income:{title:"Income & Donations",fields:["Date","Income Category","Source / Donor","Description","Amount (TZS)","Payment Method","Reference Number","Received By"]},
+ expenditure:{title:"Expenditure",fields:["Date","Expense Category","Payee","Description","Amount (TZS)","Payment Method","Voucher Number","Authorised By"]},
+ pledges:{title:"Pledges & Contributions",fields:["Date","Contributor","Purpose","Pledged Amount (TZS)","Amount Paid (TZS)","Balance (TZS)","Due Date","Status"]},
+ projects:{title:"Projects & Book Centre",fields:["Project / Activity Name","Project Category","Responsible Person","Start Date","End Date","Approved Budget (TZS)","Status","Description"]},
+ inventory:{title:"Inventory & Distribution",fields:["Item / Book Name","Category","Quantity Received","Quantity Distributed","Balance","Storage Location","Date Updated","Responsible Person"]},
+ missions:{title:"Evangelism & Missions",fields:["Mission / Activity","Location","Date","Team Leader","Team Members","People Reached","Follow-up Required","Notes"]}
 };
-let db=loadDB(),activeModule=null,editingId=null,lang='en';
-function loadDB(){try{return JSON.parse(localStorage.getItem(STORE))||{}}catch(e){return{}}}
-function saveDB(){localStorage.setItem(STORE,JSON.stringify(db))}
-function rows(k){return db[k]||[]}
-function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
-function toast(s){let t=document.getElementById('toast');t.textContent=s;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),2600)}
-function toggleMenu(){document.getElementById('sidebar').classList.toggle('open')}
-function setLanguage(){lang=lang==='en'?'sw':'en';toast(lang==='sw'?'Lugha ya Kiswahili imechaguliwa.':'English selected. Navigation labels remain in English in this build.')}
-function go(page){document.querySelectorAll('.navitem').forEach(b=>b.classList.toggle('active',b.dataset.page===page));document.getElementById('sidebar').classList.remove('open');if(page==='home')home();else if(page==='dashboard')dashboard();else if(page==='reports')reports();else if(page==='settings')settings();else renderModule(page);window.scrollTo({top:0,behavior:'smooth'})}
-function home(){document.getElementById('main').innerHTML=`
-<section class="hero"><div class="hero-content"><div class="eyebrow">Kibaha · Pwani · Tanzania</div><h1>Together in Faith,<br>Service and Mission.</h1><p>Welcome to the Pentecostal Missionary Church Central Command Centre — an institutional platform for church administration, congregational coordination, stewardship, mission and service.</p><div class="hero-actions"><button class="btn btn-gold" onclick="go('dashboard')">Open Command Centre →</button><button class="btn btn-outline" onclick="shareWhatsApp()">Share PMC on WhatsApp</button></div><p style="font-size:12px;margin-top:18px;color:#e8d8b4">Under the leadership of Reverend Dr. Gervas Martin Masanja</p></div></section>
-<div class="section-head"><div><h2>Institutional Overview</h2><p>Quick access to key areas of church administration.</p></div></div>
-<div class="grid">${statCard('Registered Members',count('members'),'Member records')}${statCard('Congregations & Units',count('organisation'),'Organisation records')}${statCard('Income Recorded',money(sum('income')),'TZS · Recorded entries')}${statCard('Mission Activities',count('missions'),'Programme records')}</div>
-<div class="section-head"><div><h2>Command Centre Modules</h2><p>Select a module to open its working workspace.</p></div></div>
-<div class="module-grid">${[['dashboard','▦','Executive Dashboard','Institutional overview and activity'],['members','♙','Member Enrolment','Register, search and maintain members'],['organisation','◇','Organisation & Leadership','Units, leaders and assignments'],['income','＋','Income & Donations','Record and review receipts'],['expenses','−','Expenditure','Record institutional expenditure'],['projects','▣','Projects & Book Centre','Manage projects and programmes'],['inventory','▤','Inventory & Distribution','Track resources and stock'],['missions','◎','Evangelism & Missions','Outreach and mission activities'],['reports','▥','Reports & Analytics','Review and export recorded data']].map(x=>card(x)).join('')}</div>
-<div class="footer">PENTECOSTAL MISSIONARY CHURCH · KIBAHA, PWANI, TANZANIA<br>PMC CENTRAL COMMAND CENTRE · V2.0 DEVELOPMENT BUILD</div>`}
-function card(x){return `<div class="module-card" onclick="go('${x[0]}')"><div class="module-icon">${x[1]}</div><h3>${x[2]}</h3><p>${x[3]}</p></div>`}
-function statCard(a,b,c){return `<div class="stat"><div class="stat-label">${a}</div><div class="stat-value">${b}</div><small>${c}</small></div>`}
-function count(k){return rows(k).length}
-function sum(k){return rows(k).reduce((n,r)=>n+(Number(r.amount)||0),0)}
-function money(n){return new Intl.NumberFormat('en-TZ',{maximumFractionDigits:0}).format(n)}
-function dashboard(){document.getElementById('main').innerHTML=`<div class="page-head"><div><h1 class="page-title">Executive Dashboard</h1><p>Operational overview based on records entered into this browser.</p></div><button class="btn btn-light" onclick="go('home')">← Homepage</button></div><div class="notice"><b>Data status:</b> These figures are calculated from records saved in this browser. They are not verified church-wide statistics and are not yet shared with other users.</div><div class="grid">${statCard('Members',count('members'),'Locally recorded')}${statCard('Organisation Units',count('organisation'),'Locally recorded')}${statCard('Income (TZS)',money(sum('income')),'Recorded receipts')}${statCard('Expenditure (TZS)',money(sum('expenses')),'Recorded expenses')}${statCard('Projects',count('projects'),'Project records')}${statCard('Mission Activities',count('missions'),'Activity records')}${statCard('Inventory Items',count('inventory'),'Stock records')}${statCard('Shipments',count('shipments'),'Shipment records')}</div><div class="two-col" style="margin-top:16px"><section class="panel"><h3 style="margin:0;color:var(--navy)">Recent activity</h3><div id="activity">${recent()}</div></section><section class="panel"><h3 style="margin:0;color:var(--navy)">Financial snapshot</h3><p class="subtle">Based on recorded transactions only.</p><hr class="muted-line"><p>Income: <b>TZS ${money(sum('income'))}</b></p><p>Expenditure: <b>TZS ${money(sum('expenses'))}</b></p><p>Net recorded balance: <b>TZS ${money(sum('income')-sum('expenses'))}</b></p></section></div>`}
-function recent(){let all=Object.entries(db).flatMap(([k,arr])=>(arr||[]).map(r=>({...r,_module:modules[k]?.title||k}))).sort((a,b)=>(b._created||'').localeCompare(a._created||'')).slice(0,8);return all.length?all.map(r=>`<div class="activity"><b>${esc(r._module)}</b> · ${esc(r.fullName||r.name||r.person||r.source||r.purpose||r.activity||r.item||r.reference||'Record')}<div class="subtle">${esc(r._created||'')}</div></div>`).join(''):'<div class="empty">No records have been entered yet.</div>'}
-function renderModule(k){let m=modules[k];if(!m){home();return}activeModule=k;let data=rows(k);document.getElementById('main').innerHTML=`<div class="page-head"><div><h1 class="page-title">${m.title}</h1><p>${m.desc}</p></div><button class="btn btn-primary" onclick="openForm('${k}')">＋ Add New Record</button></div><div class="toolbar"><input class="search" id="searchBox" placeholder="Search records..." oninput="filterTable()" style="max-width:340px"><button class="btn btn-light" onclick="exportCSV('${k}')">Export CSV</button><button class="btn btn-light" onclick="renderModule('${k}')">↻ Refresh</button></div><div class="table-wrap"><table class="data-table"><thead><tr>${m.fields.map(f=>`<th>${f[1]}</th>`).join('')}<th>Actions</th></tr></thead><tbody id="tableBody">${tableRows(k,data)}</tbody></table></div><p class="subtle" style="margin-top:12px">${data.length} record(s) · Saved in this browser</p><div class="footer">PMC CENTRAL COMMAND CENTRE · ${m.title}</div>`}
-function tableRows(k,data){let m=modules[k];if(!data.length)return `<tr><td colspan="${m.fields.length+1}" class="empty">No records yet. Select “Add New Record” to create the first entry.</td></tr>`;return data.map(r=>`<tr>${m.fields.map(f=>`<td>${esc(r[f[0]]||'—')}</td>`).join('')}<td><button class="btn btn-light" onclick="openForm('${k}','${r.id}')">Edit</button> <button class="btn btn-danger" onclick="removeRecord('${k}','${r.id}')">Delete</button></td></tr>`).join('')}
-function filterTable(){let q=document.getElementById('searchBox').value.toLowerCase();let data=rows(activeModule).filter(r=>Object.values(r).join(' ').toLowerCase().includes(q));document.getElementById('tableBody').innerHTML=tableRows(activeModule,data)}
-function openForm(k,id=''){let m=modules[k],r=id?rows(k).find(x=>x.id===id)||{}:{};editingId=id||null;document.getElementById('modalTitle').textContent=(id?'Edit ':'Add ')+m.title;document.getElementById('modalBody').innerHTML=`<form onsubmit="saveRecord(event,'${k}')"><div class="form-grid">${m.fields.map(f=>fieldHTML(f,r[f[0]]||'')).join('')}</div><div class="form-actions"><button type="button" class="btn btn-light" onclick="closeModal()">Cancel</button><button class="btn btn-primary" type="submit">Save Record</button></div></form>`;document.getElementById('overlay').classList.add('show')}
-function fieldHTML(f,v){let [id,label,type,req]=f;let required=req===true?'required':'';if(type==='select')return `<div class="field"><label>${label}</label><select name="${id}" ${required}>${f[3].map(o=>`<option ${o===v?'selected':''}>${o}</option>`).join('')}</select></div>`;if(type==='textarea')return `<div class="field" style="grid-column:1/-1"><label>${label}</label><textarea name="${id}">${esc(v)}</textarea></div>`;return `<div class="field"><label>${label}</label><input name="${id}" type="${type}" value="${esc(v)}" ${required} ${type==='number'?'min="0"':''}></div>`}
-function saveRecord(e,k){e.preventDefault();let form=new FormData(e.target),obj={};modules[k].fields.forEach(f=>obj[f[0]]=form.get(f[0])||'');let list=rows(k);if(editingId){let i=list.findIndex(x=>x.id===editingId);if(i>=0)list[i]={...list[i],...obj,_updated:new Date().toLocaleString()}}else list.push({...obj,id:crypto.randomUUID?crypto.randomUUID():String(Date.now()),_created:new Date().toLocaleString()});db[k]=list;saveDB();closeModal();renderModule(k);toast('Record saved in this browser.')}
-function removeRecord(k,id){if(!confirm('Delete this record from this browser?'))return;db[k]=rows(k).filter(r=>r.id!==id);saveDB();renderModule(k);toast('Record deleted.')}
-function closeModal(){document.getElementById('overlay').classList.remove('show')}
-function exportCSV(k){let m=modules[k],data=rows(k);if(!data.length){toast('There are no records to export.');return}let keys=m.fields.map(f=>f[0]),csv=[m.fields.map(f=>f[1]),...data.map(r=>keys.map(k=>r[k]??''))].map(row=>row.map(v=>'"'+String(v).replace(/"/g,'""')+'"').join(',')).join('\r\n');download(csv,k+'-records.csv','text/csv');}
-function download(content,name,type){let a=document.createElement('a'),url=URL.createObjectURL(new Blob([content],{type}));a.href=url;a.download=name;a.click();URL.revokeObjectURL(url)}
-function reports(){document.getElementById('main').innerHTML=`<div class="page-head"><div><h1 class="page-title">Reports & Analytics</h1><p>Export locally recorded information for review.</p></div></div><div class="notice">Reports reflect only the data entered in this browser. They must not be treated as consolidated PMC institutional returns.</div><div class="module-grid">${Object.entries(modules).map(([k,m])=>`<div class="module-card"><h3>${m.title}</h3><p>${count(k)} record(s)</p><button class="btn btn-light" style="margin-top:12px" onclick="exportCSV('${k}')">Export CSV</button></div>`).join('')}</div>`}
-function settings(){document.getElementById('main').innerHTML=`<div class="page-head"><div><h1 class="page-title">System Settings</h1><p>Browser data controls and platform information.</p></div></div><div class="panel"><h3 style="color:var(--navy)">Local data management</h3><p class="subtle">Records created in this build are stored in this browser on this device.</p><div class="toolbar"><button class="btn btn-light" onclick="backup()">Download data backup</button><button class="btn btn-light" onclick="document.getElementById('restoreFile').click()">Restore backup</button><input id="restoreFile" type="file" accept="application/json" hidden onchange="restore(event)"><button class="btn btn-danger" onclick="clearData()">Clear all local records</button></div><hr class="muted-line"><h3 style="color:var(--navy)">Production deployment requirements</h3><p class="subtle">Secure user authentication, shared PostgreSQL records, role-based access, backups and audit trails require a configured production backend. Do not enter sensitive member or financial information into this demonstration build.</p><p><b>Institution:</b> Pentecostal Missionary Church, Kibaha, Pwani, Tanzania</p><p><b>Leadership attribution:</b> Reverend Dr. Gervas Martin Masanja</p></div>`}
-function backup(){download(JSON.stringify(db,null,2),'pmc-local-backup.json','application/json')}
-function restore(e){let f=e.target.files[0];if(!f)return;let rd=new FileReader();rd.onload=()=>{try{let x=JSON.parse(rd.result);if(!x||typeof x!=='object'||Array.isArray(x))throw Error();db=x;saveDB();toast('Backup restored.');go('dashboard')}catch(err){toast('Invalid backup file.')}};rd.readAsText(f)}
-function clearData(){if(confirm('This permanently clears all PMC records stored in this browser. Continue?')){db={};saveDB();toast('Local records cleared.');go('dashboard')}}
-function shareWhatsApp(){
-  let url='https://educationaccessconsultancy-cpu.github.io/PMC-Central-Command-Centre-V2/';
-  let msg='Visit the PMC Central Command Centre — Pentecostal Missionary Church, Kibaha, Pwani, Tanzania: '+url;
-  window.open('https://wa.me/?text='+encodeURIComponent(msg),'_blank','noopener');
+
+const blankDB = () => ({
+ records:Object.fromEntries(Object.keys(definitions).map(k=>[k,[]])),
+ containers:[],boxes:[],items:[],distributions:[],audit:[]
+});
+let db = loadDB();
+
+function loadDB(){
+ try{
+  const saved=JSON.parse(localStorage.getItem(STORAGE_KEY));
+  if(!saved)return blankDB();
+  const base=blankDB();
+  return {...base,...saved,records:{...base.records,...(saved.records||{})}};
+ }catch(e){return blankDB()}
 }
-</script>
-
-<script>
-/* =========================================================
-   PMC CENTRAL COMMAND CENTRE
-   CONSOLIDATED PMC SHIPMENT & CONTAINER INVENTORY EXTENSION
-   Storage: pmc_central_command_v2_records
-   ========================================================= */
-
-(function () {
-    'use strict';
-
-    const PMC_STORE = 'pmc_central_command_v2_records';
-
-    const RELEASE_CATEGORIES = [
-        'Subsidised bulk sale',
-        'Free school distribution',
-        'Other authorised donation'
-    ];
-
-    const TABLES = {
-        containers: 'shipments',
-        boxes: 'shipmentBoxes',
-        items: 'shipmentItems',
-        releases: 'shipmentDistributions',
-        audit: 'shipmentAudit'
-    };
-
-    let activeTab = 'containers';
-    let currentForm = '';
-
-    function loadPMC() {
-        try {
-            return JSON.parse(localStorage.getItem(PMC_STORE)) || {};
-        } catch (e) {
-            return {};
-        }
-    }
-
-    let pmcDB = loadPMC();
-
-    Object.values(TABLES).forEach(key => {
-        if (!Array.isArray(pmcDB[key])) pmcDB[key] = [];
-    });
-
-    function savePMC() {
-        localStorage.setItem(PMC_STORE, JSON.stringify(pmcDB));
-    }
-
-    function uid() {
-        return 'PMC-' + Date.now().toString(36).toUpperCase()
-            + '-' + Math.random().toString(36).slice(2, 7).toUpperCase();
-    }
-
-    function safe(value) {
-        return String(value ?? '').replace(/[&<>"']/g, c => ({
-            '&': '&amp;',
-            '<': '&lt;',
-            '>': '&gt;',
-            '"': '&quot;',
-            "'": '&#39;'
-        })[c]);
-    }
-
-    function audit(action, reference, details) {
-        pmcDB.shipmentAudit.push({
-            id: uid(),
-            date: new Date().toISOString(),
-            action,
-            reference,
-            details
-        });
-        savePMC();
-    }
-
-    function number(value) {
-        const n = Number(value);
-        return Number.isFinite(n) && n >= 0 ? n : 0;
-    }
-
-    function findContainer(id) {
-        return pmcDB.shipments.find(x => x.id === id);
-    }
-
-    function findBox(id) {
-        return pmcDB.shipmentBoxes.find(x => x.id === id);
-    }
-
-    function containerName(id) {
-        const c = findContainer(id);
-        return c ? c.reference : 'Unassigned';
-    }
-
-    function boxName(id) {
-        const b = findBox(id);
-        return b ? b.boxCode : 'Unassigned';
-    }
-
-    const tabs = [
-        ['containers', 'Container Register'],
-        ['boxes', 'Box Register'],
-        ['items', 'Item Classification'],
-        ['releases', 'Book Release & Distribution'],
-        ['audit', 'Shipment Audit Trail']
-    ];
-
-    const fields = {
-        containers: [
-            ['reference', 'Container / Shipment Reference', 'text', true],
-            ['origin', 'Country / Port of Origin', 'text', true],
-            ['destination', 'Destination', 'text', true],
-            ['containerType', 'Container Type', 'select', true,
-                ['20-foot', '40-foot']],
-            ['date', 'Receiving Date', 'date', true],
-            ['manifestBoxes', 'Manifest Box Count', 'number', false],
-            ['status', 'Shipment Status', 'select', true,
-                ['Expected', 'In Transit', 'Arrived', 'Receiving', 'Closed']],
-            ['notes', 'Additional Notes', 'textarea', false]
-        ],
-        boxes: [
-            ['containerId', 'Parent Container', 'container', true],
-            ['boxCode', 'Unique Box Number / Code', 'text', true],
-            ['description', 'Box Description', 'text', true],
-            ['expectedItems', 'Expected Item Quantity', 'number', false],
-            ['physicalItems', 'Physically Counted Quantity', 'number', false],
-            ['condition', 'Box Condition', 'select', true,
-                ['Good', 'Damaged', 'Wet', 'Partially Damaged', 'Missing']],
-            ['notes', 'Notes', 'textarea', false]
-        ],
-        items: [
-            ['containerId', 'Container', 'container', true],
-            ['boxId', 'Box Number', 'box', true],
-            ['category', 'Item Classification', 'select', true,
-                ['Bible', 'Books', 'School Books', 'Hymn Books',
-                 'Teaching Materials', 'Musical Equipment',
-                 'Audio Equipment', 'Podium', 'Church Equipment',
-                 'Furniture', 'Other']],
-            ['title', 'Item Title / Description', 'text', true],
-            ['language', 'Language / Translation', 'text', false],
-            ['condition', 'Item Condition', 'select', true,
-                ['New', 'Used - Good', 'Used - Fair', 'Damaged']],
-            ['expectedQty', 'Expected Quantity', 'number', false],
-            ['receivedQty', 'Received Quantity', 'number', true],
-            ['serial', 'Serial Number (Equipment)', 'text', false],
-            ['notes', 'Additional Notes', 'textarea', false]
-        ],
-        releases: [
-            ['itemId', 'Registered Inventory Item', 'item', true],
-            ['releaseCategory', 'Book Release Category', 'select', true,
-                RELEASE_CATEGORIES],
-            ['quantity', 'Quantity Released', 'number', true],
-            ['recipient', 'Buyer / School / Institution / Recipient',
-                'text', true],
-            ['date', 'Release Date', 'date', true],
-            ['authorisation', 'Authorising Officer / Reference',
-                'text', true],
-            ['fundingSource', 'Funding / Income Source', 'select', true,
-                ['Book Centre Sales', 'Other Church Income',
-                 'Authorised Donation', 'Not Applicable']],
-            ['amount', 'Sale Amount (TZS)', 'number', false],
-            ['transactionRef', 'Financial Transaction Reference',
-                'text', false],
-            ['restrictions', 'Funding Restrictions / Conditions',
-                'textarea', false],
-            ['notes', 'Additional Notes', 'textarea', false]
-        ]
-    };
-
-    function optionsFor(field) {
-        const [key, label, type, required, options] = field;
-        let values = options || [];
-
-        if (type === 'container') {
-            values = pmcDB.shipments;
-            return values.map(x =>
-                `<option value="${safe(x.id)}">${safe(x.reference)}</option>`
-            ).join('');
-        }
-
-        if (type === 'box') {
-            values = pmcDB.shipmentBoxes;
-            return values.map(x =>
-                `<option value="${safe(x.id)}">${safe(x.boxCode)}</option>`
-            ).join('');
-        }
-
-        if (type === 'item') {
-            values = pmcDB.shipmentItems;
-            return values.map(x =>
-                `<option value="${safe(x.id)}">${safe(x.title)} (${safe(x.category)})</option>`
-            ).join('');
-        }
-
-        return values.map(x =>
-            `<option value="${safe(x)}">${safe(x)}</option>`
-        ).join('');
-    }
-
-    function formHTML(tab) {
-        const definition = fields[tab];
-        if (!definition) return '';
-
-        return `
-        <form id="pmcShipmentForm" class="pmc-shipment-form">
-            <h3>Register New ${safe(tab.slice(0, -1))}</h3>
-            <div class="pmc-form-grid">
-            ${definition.map(f => {
-                const [key, label, type, required] = f;
-                const req = required ? 'required' : '';
-
-                if (type === 'textarea') {
-                    return `<label>${safe(label)}
-                        <textarea name="${key}" ${req}></textarea>
-                    </label>`;
-                }
-
-                if (type === 'select' || ['container', 'box', 'item'].includes(type)) {
-                    return `<label>${safe(label)}
-                        <select name="${key}" ${req}>
-                            <option value="">Select</option>
-                            ${optionsFor(f)}
-                        </select>
-                    </label>`;
-                }
-
-                return `<label>${safe(label)}
-                    <input name="${key}" type="${type}"
-                        min="${type === 'number' ? '0' : ''}" ${req}>
-                </label>`;
-            }).join('')}
-            </div>
-            <button type="submit" class="pmc-primary">Save Record</button>
-            <button type="button" class="pmc-secondary"
-                data-action="cancel">Cancel</button>
-        </form>`;
-    }
-
-    function tableHTML(tab) {
-        const records = pmcDB[TABLES[tab]] || [];
-
-        if (!records.length) {
-            return '<p class="pmc-empty">No records registered in this section.</p>';
-        }
-
-        let columns = {
-            containers: ['reference', 'origin', 'destination',
-                'containerType', 'date', 'status'],
-            boxes: ['boxCode', 'containerId', 'description',
-                'expectedItems', 'physicalItems', 'condition'],
-            items: ['title', 'category', 'boxId', 'language',
-                'condition', 'expectedQty', 'receivedQty', 'serial'],
-            releases: ['releaseCategory', 'recipient', 'quantity',
-                'date', 'authorisation', 'fundingSource', 'amount'],
-            audit: ['date', 'action', 'reference', 'details']
-        }[tab];
-
-        const labels = {
-            reference: 'Shipment Reference',
-            origin: 'Origin',
-            destination: 'Destination',
-            containerType: 'Container Type',
-            date: 'Date',
-            status: 'Status',
-            boxCode: 'Box Number',
-            containerId: 'Container',
-            description: 'Description',
-            expectedItems: 'Expected',
-            physicalItems: 'Counted',
-            condition: 'Condition',
-            title: 'Item',
-            category: 'Classification',
-            boxId: 'Box',
-            language: 'Language',
-            expectedQty: 'Expected Qty',
-            receivedQty: 'Received Qty',
-            serial: 'Serial Number',
-            releaseCategory: 'Release Category',
-            recipient: 'Recipient',
-            quantity: 'Quantity',
-            authorisation: 'Authorisation',
-            fundingSource: 'Funding Source',
-            amount: 'Amount (TZS)',
-            action: 'Action',
-            reference: 'Reference',
-            details: 'Details'
-        };
-
-        return `
-        <div class="pmc-table-wrap">
-        <table class="pmc-table">
-            <thead><tr>
-                ${columns.map(c => `<th>${safe(labels[c] || c)}</th>`).join('')}
-            </tr></thead>
-            <tbody>
-            ${records.map(record => `
-                <tr>
-                ${columns.map(c => {
-                    let value = record[c] ?? '';
-
-                    if (c === 'containerId') value = containerName(value);
-                    if (c === 'boxId') value = boxName(value);
-
-                    return `<td>${safe(value)}</td>`;
-                }).join('')}
-                </tr>
-            `).join('')}
-            </tbody>
-        </table>
-        </div>`;
-    }
-
-    function render() {
-        const main = document.querySelector('#main') ||
-                     document.querySelector('main');
-
-        if (!main) {
-            console.error('PMC Shipment: Main content area not found.');
-            return;
-        }
-
-        const counts = {
-            containers: pmcDB.shipments.length,
-            boxes: pmcDB.shipmentBoxes.length,
-            items: pmcDB.shipmentItems.length,
-            releases: pmcDB.shipmentDistributions.length
-        };
-
-        main.innerHTML = `
-        <section id="pmcShipmentExtension">
-            <style>
-                #pmcShipmentExtension {
-                    color:var(--text,#172b3a);
-                    padding:16px;
-                    font-family:inherit;
-                }
-                #pmcShipmentExtension h2 {color:#102b46}
-                .pmc-summary {
-                    display:grid;
-                    grid-template-columns:repeat(auto-fit,minmax(130px,1fr));
-                    gap:10px;margin:16px 0;
-                }
-                .pmc-stat {
-                    background:#edf3f7;padding:15px;border-radius:9px;
-                }
-                .pmc-stat strong {display:block;font-size:23px;color:#087f83}
-                .pmc-tabs {
-                    display:flex;flex-wrap:wrap;gap:7px;margin:18px 0;
-                }
-                .pmc-tabs button,.pmc-primary,.pmc-secondary {
-                    padding:10px 13px;border:0;border-radius:6px;
-                    cursor:pointer;font-weight:600;
-                }
-                .pmc-tabs button {background:#e8eef3;color:#102b46}
-                .pmc-tabs button.active,.pmc-primary {
-                    background:#087f83;color:white;
-                }
-                .pmc-secondary {background:#dfe6eb;color:#102b46}
-                .pmc-form-grid {
-                    display:grid;
-                    grid-template-columns:repeat(auto-fit,minmax(210px,1fr));
-                    gap:12px;margin:14px 0;
-                }
-                .pmc-form-grid label {
-                    display:flex;flex-direction:column;gap:6px;
-                    font-size:13px;font-weight:600;
-                }
-                .pmc-form-grid input,.pmc-form-grid select,
-                .pmc-form-grid textarea {
-                    padding:10px;border:1px solid #ccd5dd;
-                    border-radius:5px;width:100%;box-sizing:border-box;
-                }
-                .pmc-form-grid textarea {min-height:75px}
-                .pmc-shipment-form {
-                    background:#f5f8fa;padding:15px;
-                    border-radius:9px;margin:15px 0;
-                }
-                .pmc-table-wrap {overflow-x:auto;margin-top:14px}
-                .pmc-table {border-collapse:collapse;width:100%;font-size:13px}
-                .pmc-table th,.pmc-table td {
-                    border:1px solid #dce3e8;padding:9px;text-align:left;
-                }
-                .pmc-table th {background:#102b46;color:white}
-                .pmc-empty {padding:20px;background:#f5f8fa}
-                .pmc-actions {display:flex;flex-wrap:wrap;gap:8px}
-                .pmc-note {font-size:13px;color:#526575;margin:12px 0}
-                @media(max-width:600px) {
-                    #pmcShipmentExtension {padding:8px}
-                    .pmc-table {font-size:11px}
-                }
-            </style>
-
-            <h2>PMC Shipment & Container Inventory Control</h2>
-            <p>Container receiving, box-by-box verification,
-            inventory classification, distribution and accountability.</p>
-
-            <div class="pmc-summary">
-                <div class="pmc-stat"><strong>${counts.containers}</strong>Containers</div>
-                <div class="pmc-stat"><strong>${counts.boxes}</strong>Boxes</div>
-                <div class="pmc-stat"><strong>${counts.items}</strong>Item Records</div>
-                <div class="pmc-stat"><strong>${counts.releases}</strong>Releases</div>
-            </div>
-
-            <div class="pmc-tabs">
-                ${tabs.map(([key, label]) => `
-                    <button data-tab="${key}"
-                    class="${activeTab === key ? 'active' : ''}">
-                    ${label}</button>
-                `).join('')}
-            </div>
-
-            <div class="pmc-actions">
-                ${activeTab !== 'audit' ? `
-                    <button class="pmc-primary" data-action="add">
-                        + Register New Record
-                    </button>` : ''}
-                <button class="pmc-secondary" data-action="export">
-                    Export CSV
-                </button>
-                <button class="pmc-secondary" data-action="reconcile">
-                    Reconciliation Report
-                </button>
-            </div>
-
-            <div id="pmcShipmentFormArea"></div>
-            <div id="pmcShipmentTable">${tableHTML(activeTab)}</div>
-            <p class="pmc-note">
-                Records are stored in this browser using the existing PMC
-                local database. Export and retain backups regularly.
-            </p>
-        </section>`;
-
-        if (currentForm) {
-            document.getElementById('pmcShipmentFormArea').innerHTML =
-                formHTML(currentForm);
-        }
-    }
-
-    function addRecord(tab, data) {
-        const record = {
-            id: uid(),
-            createdAt: new Date().toISOString(),
-            ...data
-        };
-
-        if (tab === 'containers') {
-            pmcDB.shipments.push(record);
-        } else if (tab === 'boxes') {
-            if (!findContainer(data.containerId))
-                throw new Error('Select a valid parent container.');
-            pmcDB.shipmentBoxes.push(record);
-        } else if (tab === 'items') {
-            if (!findContainer(data.containerId))
-                throw new Error('Select a valid container.');
-            if (!findBox(data.boxId))
-                throw new Error('Select a valid box.');
-            if (findBox(data.boxId).containerId !== data.containerId)
-                throw new Error('The selected box does not belong to this container.');
-            pmcDB.shipmentItems.push(record);
-        } else if (tab === 'releases') {
-            const item = pmcDB.shipmentItems.find(x => x.id === data.itemId);
-            if (!item) throw new Error('Select a valid inventory item.');
-
-            const alreadyReleased = pmcDB.shipmentDistributions
-                .filter(x => x.itemId === data.itemId)
-                .reduce((sum, x) => sum + number(x.quantity), 0);
-
-            if (number(data.quantity) > number(item.receivedQty) - alreadyReleased)
-                throw new Error('Release quantity exceeds available received stock.');
-
-            if (data.releaseCategory !== 'Subsidised bulk sale') {
-                data.amount = 0;
-            }
-
-            if (data.releaseCategory === 'Subsidised bulk sale' &&
-                number(data.amount) > 0 && !data.transactionRef) {
-                throw new Error('Enter a financial transaction reference.');
-            }
-
-            pmcDB.shipmentDistributions.push(record);
-        }
-
-        savePMC();
-        audit('RECORD CREATED', record.id, tab);
-    }
-
-    function csvExport() {
-        const rows = [];
-        Object.entries(TABLES).forEach(([tab, key]) => {
-            (pmcDB[key] || []).forEach(record => {
-                rows.push({
-                    register: tab,
-                    ...record
-                });
-            });
-        });
-
-        if (!rows.length) {
-            alert('No records available for export.');
-            return;
-        }
-
-        const headers = [...new Set(rows.flatMap(x => Object.keys(x)))];
-        const csv = [
-            headers.join(','),
-            ...rows.map(row => headers.map(h =>
-                '"' + String(row[h] ?? '').replace(/"/g, '""') + '"'
-            ).join(','))
-        ].join('\n');
-
-        const blob = new Blob(['\ufeff' + csv], {
-            type: 'text/csv;charset=utf-8;'
-        });
-
-        const url = URL.createObjectURL(blob);
-        const a = document.createElement('a');
-        a.href = url;
-        a.download = 'PMC_Shipment_Inventory_Register.csv';
-        a.click();
-        URL.revokeObjectURL(url);
-
-        audit('CSV EXPORT', 'ALL REGISTERS', 'Shipment inventory export');
-    }
-
-    function reconciliation() {
-        const report = [];
-
-        pmcDB.shipments.forEach(container => {
-            const boxes = pmcDB.shipmentBoxes.filter(
-                b => b.containerId === container.id
-            );
-
-            const items = pmcDB.shipmentItems.filter(
-                i => i.containerId === container.id
-            );
-
-            const expected = boxes.reduce(
-                (s, b) => s + number(b.expectedItems), 0
-            );
-            const counted = boxes.reduce(
-                (s, b) => s + number(b.physicalItems), 0
-            );
-            const received = items.reduce(
-                (s, i) => s + number(i.receivedQty), 0
-            );
-
-            report.push({
-                container: container.reference,
-                boxes: boxes.length,
-                expected,
-                counted,
-                registered: received,
-                difference: counted - expected
-            });
-        });
-
-        let message = 'PMC SHIPMENT RECONCILIATION\n\n';
-
-        if (!report.length) message += 'No containers registered.';
-
-        report.forEach(r => {
-            message +=
-                'Container: ' + r.container +
-                '\nBoxes: ' + r.boxes +
-                '\nExpected quantity: ' + r.expected +
-                '\nPhysical box count: ' + r.counted +
-                '\nRegistered item quantity: ' + r.registered +
-                '\nDifference: ' + r.difference + '\n\n';
-        });
-
-        alert(message);
-        audit('RECONCILIATION', 'ALL CONTAINERS', 'Reconciliation generated');
-    }
-
-    function closeContainer(id) {
-        const container = findContainer(id);
-        if (!container) return;
-
-        const boxes = pmcDB.shipmentBoxes.filter(
-            b => b.containerId === id
-        );
-
-        const items = pmcDB.shipmentItems.filter(
-            i => i.containerId === id
-        );
-
-        if (!boxes.length || !items.length) {
-            alert('Cannot close: register the boxes and items first.');
-            return;
-        }
-
-        const unresolved = boxes.some(
-            b => b.condition !== 'Good' ||
-            number(b.expectedItems) !== number(b.physicalItems)
-        );
-
-        if (unresolved) {
-            alert('Resolve box discrepancies and damage before closure.');
-            return;
-        }
-
-        container.status = 'Closed';
-        container.closedAt = new Date().toISOString();
-        savePMC();
-        audit('CONTAINER CLOSED', id, 'Receiving verification completed');
-        render();
-    }
-
-    document.addEventListener('click', function (event) {
-        const target = event.target.closest(
-            '#pmcShipmentExtension [data-tab], ' +
-            '#pmcShipmentExtension [data-action]'
-        );
-
-        if (!target) return;
-
-        if (target.dataset.tab) {
-            activeTab = target.dataset.tab;
-            currentForm = '';
-            render();
-            return;
-        }
-
-        const action = target.dataset.action;
-
-        if (action === 'add') {
-            currentForm = activeTab;
-            render();
-        }
-
-        if (action === 'cancel') {
-            currentForm = '';
-            render();
-        }
-
-        if (action === 'export') csvExport();
-        if (action === 'reconcile') reconciliation();
-    });
-
-    document.addEventListener('submit', function (event) {
-        if (event.target.id !== 'pmcShipmentForm') return;
-
-        event.preventDefault();
-
-        const formData = new FormData(event.target);
-        const data = Object.fromEntries(formData.entries());
-
-        ['manifestBoxes', 'expectedItems', 'physicalItems',
-         'expectedQty', 'receivedQty', 'quantity', 'amount']
-            .forEach(key => {
-                if (key in data) data[key] = number(data[key]);
-            });
-
-        try {
-            addRecord(currentForm, data);
-            currentForm = '';
-            alert('PMC record saved successfully.');
-            render();
-        } catch (error) {
-            alert(error.message);
-        }
-    });
-
-    /* Capture the existing sidebar navigation without creating
-       another navigation button or requiring a third patch. */
-    document.addEventListener('click', function (event) {
-        const button = event.target.closest('button, a');
-        if (!button) return;
-
-        const label = (button.textContent || '').trim().toLowerCase();
-
-        if (label.includes('container receiving') &&
-            label.includes('inventory control')) {
-            event.preventDefault();
-            event.stopImmediatePropagation();
-            currentForm = '';
-            activeTab = 'containers';
-            render();
-        }
-    }, true);
-
-    /* Persist the initial database structure without overwriting
-       any existing PMC records. */
-    savePMC();
-
-    console.info('PMC Shipment Extension initialised.');
-
-})();
+function saveDB(){localStorage.setItem(STORAGE_KEY,JSON.stringify(db));refreshDashboard()}
+function uid(){return "PMC-"+Date.now().toString(36).toUpperCase()+"-"+Math.random().toString(36).slice(2,6).toUpperCase()}
+function esc(v){return String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+function money(n){return "TZS "+Number(n||0).toLocaleString("en-US")}
+function notify(msg){alert(msg)}
+function toggleSidebar(){document.getElementById("sidebar").classList.toggle("open")}
+
+function showPage(key){
+ const page=document.getElementById("page-"+key);
+ if(!page){notify("This section is not available.");return}
+ document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));
+ page.classList.add("active");
+ document.querySelectorAll(".navitem").forEach(b=>b.classList.toggle("active",b.dataset.page===key));
+ document.getElementById("sidebar").classList.remove("open");
+ if(definitions[key])renderModule(key);
+ if(key==="dashboard")refreshDashboard();
+ if(key==="reports")renderReports();
+ if(key==="containers")renderContainerTab();
+ window.scrollTo({top:0,behavior:"smooth"});
+}
+document.querySelectorAll(".navitem").forEach(b=>b.addEventListener("click",()=>showPage(b.dataset.page)));
+
+function buildModules(){
+ const host=document.getElementById("generated-pages");
+ host.innerHTML=Object.entries(definitions).map(([key,m])=>`
+ <section class="page" id="page-${key}">
+  <div class="page-heading"><div><h1>${esc(m.title)}</h1><div class="subtitle">Create, maintain, search and export ${esc(m.title.toLowerCase())} records.</div></div></div>
+  <div class="panel">
+   <div class="panel-head"><h2>Record Entry</h2><span class="badge">Data entry</span></div>
+   <form id="form-${key}" onsubmit="saveModuleRecord(event,'${key}')">
+    <div class="form-grid">${m.fields.map((f,i)=>`<div class="field"><label>${esc(f)}</label><input name="f${i}" ${/Date/.test(f)?"type=date":/Amount|Count|Quantity|Number of Members|Men|Women|Children|People Reached/.test(f)?"type=number min=0 step=any":""} ${i===0?"required":""}></div>`).join("")}</div>
+    <div class="form-actions"><button class="btn teal" type="submit">Save Record</button><button class="btn light" type="reset">Clear Form</button></div>
+   </form>
+  </div>
+  <div class="panel">
+   <div class="panel-head"><h2>Records Register</h2><input class="search" placeholder="Search records..." oninput="filterTable('${key}',this.value)"></div>
+   <div class="table-wrap"><table><thead><tr>${m.fields.map(f=>`<th>${esc(f)}</th>`).join("")}<th>Actions</th></tr></thead><tbody id="tbody-${key}"></tbody></table></div>
+  </div>
+ </section>`).join("");
+}
+function renderModule(key){
+ const rows=db.records[key]||[];
+ const body=document.getElementById("tbody-"+key);
+ if(!body)return;
+ body.innerHTML=rows.length?rows.map(r=>`<tr>${r.values.map(v=>`<td>${esc(v)}</td>`).join("")}<td><button class="btn light" onclick="editModuleRecord('${key}','${r.id}')">Edit</button><button class="btn red" onclick="deleteModuleRecord('${key}','${r.id}')">Delete</button></td></tr>`).join(""):`<tr><td colspan="${definitions[key].fields.length+1}" class="empty">No records entered yet.</td></tr>`;
+}
+function saveModuleRecord(e,key){
+ e.preventDefault();
+ const form=e.target;
+ const values=definitions[key].fields.map((_,i)=>form.elements["f"+i].value.trim());
+ if(!values[0])return notify("Please complete the first required field.");
+ const editing=form.dataset.editing;
+ if(editing){
+  const rec=db.records[key].find(r=>r.id===editing);
+  if(rec)rec.values=values;
+  delete form.dataset.editing;
+ }else db.records[key].push({id:uid(),values,created:new Date().toISOString()});
+ saveDB();form.reset();renderModule(key);notify("Record saved successfully.");
+}
+function editModuleRecord(key,id){
+ const r=db.records[key].find(x=>x.id===id);if(!r)return;
+ showPage(key);
+ const form=document.getElementById("form-"+key);
+ r.values.forEach((v,i)=>form.elements["f"+i].value=v);
+ form.dataset.editing=id;
+ form.scrollIntoView({behavior:"smooth",block:"center"});
+}
+function deleteModuleRecord(key,id){
+ if(!confirm("Delete this record?"))return;
+ db.records[key]=db.records[key].filter(r=>r.id!==id);saveDB();renderModule(key);
+}
+function filterTable(key,q){
+ const body=document.getElementById("tbody-"+key);
+ const term=q.toLowerCase();
+ [...body.rows].forEach(row=>row.style.display=row.innerText.toLowerCase().includes(term)?"":"none");
+}
+
+function refreshDashboard(){
+ const count=k=>(db.records[k]||[]).length;
+ const sum=k=>(db.records[k]||[]).reduce((a,r)=>a+Number(r.values[4]||0),0);
+ const totalIncome=sum("income"),totalExpense=sum("expenditure"),pledges=(db.records.pledges||[]).reduce((a,r)=>a+Number(r.values[3]||0),0);
+ const stats=[["Members",count("members")],["Households",count("families")],["Attendance Entries",count("attendance")],["Baptisms",count("baptisms")],["Marriage Records",count("marriages")],["Projects",count("projects")],["Containers",db.containers.length],["Missions",count("missions")]];
+ document.getElementById("dashboard-stats").innerHTML=stats.map(s=>`<div class="stat"><div class="stat-label">${s[0].toUpperCase()}</div><div class="stat-value">${s[1]}</div></div>`).join("");
+ document.getElementById("dash-income").textContent=money(totalIncome);
+ document.getElementById("dash-expense").textContent=money(totalExpense);
+ document.getElementById("dash-balance").textContent=money(totalIncome-totalExpense);
+ document.getElementById("dash-pledges").textContent=money(pledges);
+ document.getElementById("record-counts").innerHTML=Object.entries(definitions).map(([k,m])=>`${esc(m.title)}: <strong>${count(k)}</strong>`).join(" &nbsp; | &nbsp; ") + `<br>Containers: <strong>${db.containers.length}</strong> | Boxes: <strong>${db.boxes.length}</strong> | Items: <strong>${db.items.length}</strong> | Distributions: <strong>${db.distributions.length}</strong>`;
+ document.getElementById("home-members").textContent=count("members");
+ document.getElementById("home-families").textContent=count("families");
+ document.getElementById("home-income").textContent=money(totalIncome);
+ document.getElementById("home-projects").textContent=count("projects");
+}
+function sumField(key,index){return db.records[key].reduce((a,r)=>a+Number(r.values[index]||0),0)}
+
+function csvCell(v){return '"'+String(v??"").replace(/"/g,'""')+'"'}
+function downloadCSV(key){
+ const m=definitions[key];const rows=db.records[key]||[];
+ const csv=[m.fields,...rows.map(r=>r.values)].map(row=>row.map(csvCell).join(",")).join("\r\n");
+ downloadText(key+"-records.csv",csv,"text/csv;charset=utf-8");
+}
+function downloadText(name,text,type){
+ const blob=new Blob([text],{type});const url=URL.createObjectURL(blob);
+ const a=document.createElement("a");a.href=url;a.download=name;a.click();URL.revokeObjectURL(url);
+}
+function renderReports(){
+ document.getElementById("report-buttons").innerHTML=Object.entries(definitions).map(([k,m])=>`<button class="quick-link" onclick="downloadCSV('${k}')">${esc(m.title)}<span>Download CSV register</span></button>`).join("")+`<button class="quick-link" onclick="downloadCSVContainers()">Container Registers<span>Download container, box, item and distribution records</span></button>`;
+ const income=sumField("income",4),expense=sumField("expenditure",4);
+ document.getElementById("report-finance").innerHTML=`<p>Total recorded income: <strong>${money(income)}</strong></p><p>Total recorded expenditure: <strong>${money(expense)}</strong></p><p>Net recorded position: <strong>${money(income-expense)}</strong></p>`;
+ document.getElementById("report-summary").innerHTML=Object.entries(definitions).map(([k,m])=>`<p>${esc(m.title)}: <strong>${db.records[k].length}</strong></p>`).join("")+`<p>Containers: <strong>${db.containers.length}</strong></p><p>Boxes: <strong>${db.boxes.length}</strong></p><p>Items: <strong>${db.items.length}</strong></p><p>Distributions: <strong>${db.distributions.length}</strong></p>`;
+}
+
+let containerTab="container-register";
+document.getElementById("container-tabs").addEventListener("click",e=>{
+ const b=e.target.closest("[data-tab]");if(!b)return;
+ containerTab=b.dataset.tab;
+ document.querySelectorAll("#container-tabs .tab").forEach(t=>t.classList.toggle("active",t===b));
+ renderContainerTab();
+});
+function audit(action,detail){
+ db.audit.unshift({date:new Date().toISOString(),action,detail});
+ saveDB();
+}
+function renderContainerTab(){
+ const host=document.getElementById("container-content");if(!host)return;
+ if(containerTab==="container-register")host.innerHTML=containerForm()+containerTable();
+ if(containerTab==="box-register")host.innerHTML=boxForm()+boxTable();
+ if(containerTab==="item-register")host.innerHTML=itemForm()+itemTable();
+ if(containerTab==="distribution-register")host.innerHTML=distributionForm()+distributionTable();
+ if(containerTab==="audit-register")host.innerHTML=auditTable();
+}
+function containerForm(){return `<div class="panel"><h2>Register a Container</h2><form onsubmit="addContainer(event)"><div class="form-grid">
+${field("Container / Shipment Reference","cRef",true)}${field("Shipping / Supplier Reference","cShip")}${field("Origin","cOrigin")}${field("Arrival Date","cDate",false,"date")}${field("Receiving Location","cLocation")}${field("Expected Boxes","cExpected",false,"number")}${field("Received By","cReceiver")}${field("Status","cStatus",false,"select",["In Transit","Arrived","Receiving","Reconciled","Closed"])}${field("Notes","cNotes",false,"textarea")}
+</div><div class="form-actions"><button class="btn teal">Save Container</button></div></form></div>`}
+function field(label,name,required=false,type="text",options=[]){
+ let control=type==="select"?`<select name="${name}">${options.map(x=>`<option>${esc(x)}</option>`).join("")}</select>`:type==="textarea"?`<textarea name="${name}"></textarea>`:`<input name="${name}" type="${type}" ${type==="number"?'min="0" step="1"':""} ${required?"required":""}>`;
+ return `<div class="field"><label>${esc(label)}</label>${control}</div>`;
+}
+function containerTable(){return `<div class="panel"><h2>Container Register</h2><div class="table-wrap"><table><thead><tr><th>Reference</th><th>Shipping Reference</th><th>Origin</th><th>Arrival</th><th>Location</th><th>Expected Boxes</th><th>Received Boxes</th><th>Status</th><th>Actions</th></tr></thead><tbody>${db.containers.length?db.containers.map(c=>`<tr><td>${esc(c.ref)}</td><td>${esc(c.ship)}</td><td>${esc(c.origin)}</td><td>${esc(c.date)}</td><td>${esc(c.location)}</td><td>${c.expected}</td><td>${db.boxes.filter(b=>b.container===c.id).length}</td><td>${esc(c.status)}</td><td><button class="btn light" onclick="editContainer('${c.id}')">Edit</button><button class="btn red" onclick="deleteContainer('${c.id}')">Delete</button></td></tr>`).join(""):`<tr><td colspan="9" class="empty">No containers registered.</td></tr>`}</tbody></table></div></div>`}
+function addContainer(e){
+ e.preventDefault();const f=e.target;
+ const c={id:uid(),ref:f.cRef.value.trim(),ship:f.cShip.value,origin:f.cOrigin.value,date:f.cDate.value,location:f.cLocation.value,expected:Number(f.cExpected.value||0),receiver:f.cReceiver.value,status:f.cStatus.value,notes:f.cNotes.value};
+ if(db.containers.some(x=>x.ref.toLowerCase()===c.ref.toLowerCase()))return notify("That container reference already exists.");
+ db.containers.push(c);audit("Container registered",c.ref);renderContainerTab();notify("Container registered.");
+}
+function editContainer(id){
+ const c=db.containers.find(x=>x.id===id);if(!c)return;
+ const ref=prompt("Container reference",c.ref);if(ref===null)return;
+ c.ref=ref;c.status=prompt("Status",c.status)||c.status;c.location=prompt("Receiving location",c.location)||c.location;
+ audit("Container updated",c.ref);renderContainerTab();
+}
+function deleteContainer(id){
+ if(db.boxes.some(b=>b.container===id))return notify("This container has boxes registered. Remove or reassign those boxes first.");
+ if(!confirm("Delete this container?"))return;
+ db.containers=db.containers.filter(c=>c.id!==id);audit("Container deleted",id);renderContainerTab();
+}
+function boxForm(){return `<div class="panel"><h2>Register a Box / Carton</h2><form onsubmit="addBox(event)"><div class="form-grid">
+<div class="field"><label>Container</label><select name="container" required>${containerOptions()}</select></div>
+${field("Box / Carton Number","bNumber",true)}${field("Box Description","bDescription")}${field("Expected Quantity","bExpected",false,"number")}${field("Received Quantity","bReceived",false,"number")}${field("Condition","bCondition",false,"select",["Good","Damaged","Wet","Incomplete","Under Inspection"])}${field("Received Date","bDate",false,"date")}${field("Received By","bBy")}
+</div><div class="form-actions"><button class="btn teal">Save Box</button></div></form></div>`}
+function containerOptions(){return db.containers.map(c=>`<option value="${c.id}">${esc(c.ref)}</option>`).join("")}
+function boxTable(){return `<div class="panel"><h2>Box Register</h2><div class="table-wrap"><table><thead><tr><th>Container</th><th>Box Number</th><th>Description</th><th>Expected</th><th>Received</th><th>Condition</th><th>Date</th><th>Actions</th></tr></thead><tbody>${db.boxes.length?db.boxes.map(b=>`<tr><td>${containerName(b.container)}</td><td>${esc(b.number)}</td><td>${esc(b.description)}</td><td>${b.expected}</td><td>${b.received}</td><td>${esc(b.condition)}</td><td>${esc(b.date)}</td><td><button class="btn red" onclick="deleteBox('${b.id}')">Delete</button></td></tr>`).join(""):`<tr><td colspan="8" class="empty">No boxes registered.</td></tr>`}</tbody></table></div></div>`}
+function containerName(id){return esc(db.containers.find(c=>c.id===id)?.ref||"Unknown")}
+function addBox(e){
+ e.preventDefault();const f=e.target;
+ const b={id:uid(),container:f.container.value,number:f.bNumber.value.trim(),description:f.bDescription.value,expected:Number(f.bExpected.value||0),received:Number(f.bReceived.value||0),condition:f.bCondition.value,date:f.bDate.value,by:f.bBy.value};
+ if(!b.container)return notify("Register a container first.");
+ if(db.boxes.some(x=>x.container===b.container&&x.number.toLowerCase()===b.number.toLowerCase()))return notify("This box number is already registered for that container.");
+ db.boxes.push(b);audit("Box received",b.number+" / "+containerName(b.container));renderContainerTab();notify("Box registered.");
+}
+function deleteBox(id){
+ if(db.items.some(i=>i.box===id)||db.distributions.some(d=>d.box===id))return notify("This box has linked records. Remove linked records first.");
+ if(!confirm("Delete this box?"))return;
+ db.boxes=db.boxes.filter(b=>b.id!==id);audit("Box deleted",id);renderContainerTab();
+}
+function boxOptions(){return db.boxes.map(b=>`<option value="${b.id}">${containerName(b.container)} — ${esc(b.number)}</option>`).join("")}
+function itemForm(){return `<div class="panel"><h2>Classify Items Received</h2><form onsubmit="addItem(event)"><div class="form-grid">
+<div class="field"><label>Box</label><select name="box" required>${boxOptions()}</select></div>
+${field("Book / Item Title","iTitle",true)}${field("Category","iCategory")}${field("Language","iLanguage")}${field("Quantity Received","iQty",true,"number")}${field("Unit","iUnit")}${field("Condition","iCondition",false,"select",["Good","Damaged","Under Inspection"])}${field("Classification / Notes","iNotes",false,"textarea")}
+</div><div class="form-actions"><button class="btn teal">Save Item</button></div></form></div>`}
+function itemTable(){return `<div class="panel"><h2>Item Classification Register</h2><div class="table-wrap"><table><thead><tr><th>Container</th><th>Box</th><th>Title / Item</th><th>Category</th><th>Language</th><th>Quantity</th><th>Condition</th><th>Actions</th></tr></thead><tbody>${db.items.length?db.items.map(i=>`<tr><td>${containerName(db.boxes.find(b=>b.id===i.box)?.container)}</td><td>${esc(db.boxes.find(b=>b.id===i.box)?.number||"")}</td><td>${esc(i.title)}</td><td>${esc(i.category)}</td><td>${esc(i.language)}</td><td>${i.qty}</td><td>${esc(i.condition)}</td><td><button class="btn red" onclick="deleteItem('${i.id}')">Delete</button></td></tr>`).join(""):`<tr><td colspan="8" class="empty">No items classified.</td></tr>`}</tbody></table></div></div>`}
+function addItem(e){
+ e.preventDefault();const f=e.target;
+ const i={id:uid(),box:f.box.value,title:f.iTitle.value.trim(),category:f.iCategory.value,language:f.iLanguage.value,qty:Number(f.iQty.value),unit:f.iUnit.value,condition:f.iCondition.value,notes:f.iNotes.value};
+ if(!i.box)return notify("Register a box first.");
+ if(i.qty<=0)return notify("Quantity must be greater than zero.");
+ db.items.push(i);audit("Item classified",i.title+" ("+i.qty+")");renderContainerTab();notify("Item classified.");
+}
+function deleteItem(id){
+ if(db.distributions.some(d=>d.item===id))return notify("This item has distribution records. Remove those first.");
+ if(!confirm("Delete item record?"))return;
+ db.items=db.items.filter(i=>i.id!==id);audit("Item record deleted",id);renderContainerTab();
+}
+function distributionForm(){return `<div class="panel"><h2>Book Release &amp; Distribution</h2><form onsubmit="addDistribution(event)"><div class="form-grid">
+<div class="field"><label>Book / Item</label><select name="item" required>${db.items.map(i=>`<option value="${i.id}">${esc(i.title)} — ${i.qty} received</option>`).join("")}</select></div>
+${field("Release Date","dDate",true,"date")}${field("Quantity Released","dQty",true,"number")}${field("Recipient / Congregation","dRecipient",true)}${field("Authorised By","dAuthorised")}${field("Reference / Notes","dNotes",false,"textarea")}
+</div><div class="form-actions"><button class="btn teal">Record Distribution</button></div></form></div>`}
+function distributed(itemId){return db.distributions.filter(d=>d.item===itemId).reduce((a,d)=>a+d.qty,0)}
+function distributionTable(){return `<div class="panel"><h2>Distribution Register</h2><div class="table-wrap"><table><thead><tr><th>Date</th><th>Book / Item</th><th>Recipient</th><th>Quantity Released</th><th>Authorised By</th><th>Actions</th></tr></thead><tbody>${db.distributions.length?db.distributions.map(d=>`<tr><td>${esc(d.date)}</td><td>${esc(db.items.find(i=>i.id===d.item)?.title||"Deleted item")}</td><td>${esc(d.recipient)}</td><td>${d.qty}</td><td>${esc(d.authorised)}</td><td><button class="btn red" onclick="deleteDistribution('${d.id}')">Delete</button></td></tr>`).join(""):`<tr><td colspan="6" class="empty">No distributions recorded.</td></tr>`}</tbody></table></div><h3 style="margin-top:18px">Stock Position</h3><div class="table-wrap"><table><thead><tr><th>Item</th><th>Received</th><th>Released</th><th>Balance</th></tr></thead><tbody>${db.items.map(i=>`<tr><td>${esc(i.title)}</td><td>${i.qty}</td><td>${distributed(i.id)}</td><td>${i.qty-distributed(i.id)}</td></tr>`).join("")||`<tr><td colspan="4" class="empty">No stock records.</td></tr>`}</tbody></table></div></div>`}
+function addDistribution(e){
+ e.preventDefault();const f=e.target;const item=db.items.find(i=>i.id===f.item.value);if(!item)return notify("Register an item first.");
+ const qty=Number(f.dQty.value);
+ if(qty<=0)return notify("Quantity must be greater than zero.");
+ if(distributed(item.id)+qty>item.qty)return notify("Insufficient stock. The requested release exceeds the recorded available quantity.");
+ const d={id:uid(),item:item.id,date:f.dDate.value,qty,recipient:f.dRecipient.value,authorised:f.dAuthorised.value,notes:f.dNotes.value};
+ db.distributions.push(d);audit("Stock distributed",item.title+" / "+qty+" to "+d.recipient);renderContainerTab();notify("Distribution recorded.");
+}
+function deleteDistribution(id){
+ if(!confirm("Delete this distribution record?"))return;
+ db.distributions=db.distributions.filter(d=>d.id!==id);audit("Distribution record deleted",id);renderContainerTab();
+}
+function auditTable(){return `<div class="panel"><h2>Inventory Audit Trail</h2><div class="table-wrap"><table><thead><tr><th>Date &amp; Time</th><th>Action</th><th>Details</th></tr></thead><tbody>${db.audit.length?db.audit.map(a=>`<tr><td>${new Date(a.date).toLocaleString()}</td><td>${esc(a.action)}</td><td>${esc(a.detail)}</td></tr>`).join(""):`<tr><td colspan="3" class="empty">No audit events recorded.</td></tr>`}</tbody></table></div></div>`}
+
+function downloadCSVContainers(){
+ const groups={
+  containers:[["Reference","Shipping Reference","Origin","Arrival Date","Location","Expected Boxes","Received By","Status"],...db.containers.map(c=>[c.ref,c.ship,c.origin,c.date,c.location,c.expected,c.receiver,c.status])],
+  boxes:[["Container","Box Number","Description","Expected","Received","Condition","Date"],...db.boxes.map(b=>[containerName(b.container),b.number,b.description,b.expected,b.received,b.condition,b.date])],
+  items:[["Box","Title","Category","Language","Quantity","Condition"],...db.items.map(i=>[db.boxes.find(b=>b.id===i.box)?.number,i.title,i.category,i.language,i.qty,i.condition])],
+  distributions:[["Date","Item","Recipient","Quantity","Authorised By"],...db.distributions.map(d=>[d.date,db.items.find(i=>i.id===d.item)?.title,d.recipient,d.qty,d.authorised])]
+ };
+ Object.entries(groups).forEach(([name,rows])=>downloadText(name+".csv",rows.map(r=>r.map(csvCell).join(",")).join("\r\n"),"text/csv"));
+}
+
+function downloadBackup(){
+ const backup={application:"PMC Central Command Centre",version:3,exportedAt:new Date().toISOString(),data:db};
+ downloadText("PMC-Central-Command-Backup-"+new Date().toISOString().slice(0,10)+".json",JSON.stringify(backup,null,2),"application/json");
+}
+function restoreBackup(e){
+ const file=e.target.files[0];if(!file)return;
+ const reader=new FileReader();
+ reader.onload=()=>{
+  try{
+   const parsed=JSON.parse(reader.result);const incoming=parsed.data||parsed;
+   if(!incoming.records||!incoming.containers||!incoming.boxes)throw new Error("Invalid backup structure");
+   if(!confirm("Restore this backup? Current local records will be replaced."))return;
+   db={...blankDB(),...incoming,records:{...blankDB().records,...incoming.records}};
+   saveDB();renderContainerTab();renderReports();notify("Backup restored.");
+  }catch(err){notify("Backup could not be restored: "+err.message)}
+  e.target.value="";
+ };
+ reader.readAsText(file);
+}
+function clearAllData(){
+ if(!confirm("Are you certain? This will permanently delete all local PMC records from this browser."))return;
+ if(!confirm("Final confirmation: have you downloaded a backup if you need one?"))return;
+ db=blankDB();saveDB();buildModules();refreshDashboard();renderContainerTab();notify("Local records cleared.");
+}
+function shareWhatsApp(){
+ const message="PENTECOSTAL MISSIONARY CHURCH\nPMC CENTRAL COMMAND CENTRE · KIBAHA\nFaith · Service · Mission\n\nView the platform: "+SITE_URL+"\n\nFor bulk book enquiries and consignments, contact Bishop Dr. Gervas Martin Masanja: +255 754 590 926.";
+ window.open("https://wa.me/"+BISHOP_WHATSAPP+"?text="+encodeURIComponent(message),"_blank");
+}
+
+buildModules();
+refreshDashboard();
+renderReports();
+renderContainerTab();
 </script>
 </body>
 </html>
