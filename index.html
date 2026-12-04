@@ -502,15 +502,45 @@ function renderBookCentreStats(){
  const dash=document.getElementById("dashboard-bookcentre");
  if(dash)dash.innerHTML=`<p>Books sold: <strong>${valid.reduce((a,s)=>a+s.quantity,0).toLocaleString()}</strong></p><p>Sales value: <strong>${money(valid.reduce((a,s)=>a+s.total,0))}</strong></p><p>Registered buyers: <strong>${db.bookBuyers.length}</strong></p><button class="btn teal" onclick="showPage('bookcentre')">Open Book Centre</button>`;
 }
+
+let bookCentreTab = "sales";
+
+document.getElementById("bookcentre-tabs").addEventListener("click", function(e) {
+ const button = e.target.closest("[data-bctab]");
+ if (!button) return;
+
+ bookCentreTab = button.dataset.bctab;
+
+ document.querySelectorAll("#bookcentre-tabs .tab").forEach(tab => {
+  tab.classList.toggle("active", tab === button);
+ });
+
+ renderBookCentreTab();
+});
+
 function renderBookCentreTab(){
- const host=document.getElementById("bookcentre-content");if(!host)return;
- if(bookCentreTab==="sales")host.innerHTML=bookSaleForm();
- if(bookCentreTab==="buyers")host.innerHTML=buyerForm()+buyerTable();
- if(bookCentreTab==="transactions")host.innerHTML=salesTable();
- if(bookCentreTab==="enquiries")host.innerHTML=enquiryForm()+enquiryTable();
- if(bookCentreTab==="contacts")host.innerHTML=`<div class="panel"><h2>PMC Contact Directory</h2>${contactCards()}</div>`;
+ const host = document.getElementById("bookcentre-content");
+ if (!host) return;
+
+ if (bookCentreTab === "sales") {
+  host.innerHTML = bookSaleForm();
+ }
+ else if (bookCentreTab === "buyers") {
+  host.innerHTML = buyerForm() + buyerTable();
+ }
+ else if (bookCentreTab === "transactions") {
+  host.innerHTML = salesTable();
+ }
+ else if (bookCentreTab === "enquiries") {
+  host.innerHTML = enquiryForm() + enquiryTable();
+ }
+ else if (bookCentreTab === "contacts") {
+  host.innerHTML = `<div class="panel"><h2>PMC Contact Directory</h2>${contactCards()}</div>`;
+ }
+
  renderBookCentreStats();
 }
+
 function phoneKey(phone){return String(phone||"").replace(/\D/g,"")}
 function findBuyerByPhone(phone){
  const key=phoneKey(phone);
