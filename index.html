@@ -775,8 +775,10 @@ function deleteBox(id){
  if(!confirm("Delete this box?"))return;
  db.boxes=db.boxes.filter(b=>b.id!==id);audit("Box deleted",id);renderContainerTab();
 }
-function boxOptions(){return db.boxes.map(b=>`<option value="${b.id}">${containerName(b.container)} — ${esc(b.number)}</option>`).join("")}
-function itemForm(){return `<div class="panel"><h2>Classify Items Received</h2><form onsubmit="addItem(event)"><div class="form-grid">
+function boxOptions(){
+ return `<option value="">Select Storage Box</option>`+
+ db.boxes.map(b=>`<option value="${b.id}">${containerName(b.container)} — ${esc(b.number)}</option>`).join("");
+}
 
 function bookCategoryOptions(){
  const categories=[
@@ -802,84 +804,100 @@ function bookCategoryOptions(){
   "Other Christian Literature",
   "Non-Book Items"
  ];
- return categories.map(c=>`<option value="${esc(c)}">${esc(c)}</option>`).join("");
+
+ return categories.map(c=>
+  `<option value="${esc(c)}">${esc(c)}</option>`
+ ).join("");
 }
-
-
-
 
 function itemForm(){
  return `<div class="panel">
  <h2>Register Books and Classify Items</h2>
-
  <form onsubmit="addItem(event)">
- <div class="form-grid">
+  <div class="form-grid">
 
-  <div class="field">
-   <label>Storage Box</label>
-   <select name="box" required>
-    <option value="">Select Storage Box</option>
-    ${boxOptions()}
-   </select>
+   <div class="field">
+    <label>Storage Box</label>
+    <select name="box" required>
+     ${boxOptions()}
+    </select>
+   </div>
+
+   <div class="field">
+    <label>Book Category / Item Classification</label>
+    <select name="iCategory" required>
+     <option value="">Select Book Category</option>
+     ${bookCategoryOptions()}
+    </select>
+   </div>
+
+   ${field("Book Title / Item Name","iTitle",true)}
+   ${field("Author / Writer","iAuthor")}
+   ${field("Publisher","iPublisher")}
+   ${field("ISBN / Book Reference","iIsbn")}
+   ${field("Edition / Publication Year","iEdition")}
+   ${field("Language","iLanguage")}
+   ${field("Quantity Received","iQty",true,"number")}
+   ${field("Unit of Measurement","iUnit")}
+   ${field("Unit Selling Price (TZS)","iPrice",false,"number")}
+   ${field("Condition","iCondition",false,"select",["Good","Damaged","Under Inspection"])}
+   ${field("Classification / Notes","iNotes",false,"textarea")}
+
   </div>
-
-  <div class="field">
-   <label>Book Category / Item Classification</label>
-   <select name="iCategory" required>
-    <option value="">Select Book Category</option>
-    ${bookCategoryOptions()}
-   </select>
+  <div class="form-actions">
+   <button class="btn teal" type="submit">Save Book / Item</button>
   </div>
-
-  ${field("Book Title / Item Name","iTitle",true)}
-  ${field("Author / Writer","iAuthor")}
-  ${field("Publisher","iPublisher")}
-  ${field("ISBN / Book Reference","iIsbn")}
-  ${field("Edition / Publication Year","iEdition")}
-  ${field("Language","iLanguage")}
-  ${field("Quantity Received","iQty",true,"number")}
-  ${field("Unit of Measurement","iUnit")}
-  ${field("Unit Selling Price (TZS)","iPrice",false,"number")}
-  ${field("Condition","iCondition",false,"select",["Good","Damaged","Under Inspection"])}
-  ${field("Classification / Notes","iNotes",false,"textarea")}
-
- </div>
-
- <div class="form-actions">
-  <button class="btn teal" type="submit">Save Book / Item</button>
- </div>
  </form>
  </div>`;
 }
 
-
-
 function itemTable(){
- return `<div class="panel"><h2>Book and Item Catalogue</h2>
- <div class="table-wrap"><table>
- <thead><tr><th>Container</th><th>Box</th><th>Book Title</th><th>Author / Writer</th><th>Category</th><th>Publisher</th><th>Language</th><th>Quantity</th><th>Unit Price (TZS)</th><th>Condition</th><th>Actions</th></tr></thead>
- <tbody>${db.items.length?db.items.map(i=>{
- const box=db.boxes.find(b=>b.id===i.box);
- return `<tr>
- <td>${containerName(box?.container)}</td>
- <td>${esc(box?.number||"")}</td>
- <td>${esc(i.title)}</td>
- <td>${esc(i.author||"")}</td>
- <td>${esc(i.category||"")}</td>
- <td>${esc(i.publisher||"")}</td>
- <td>${esc(i.language||"")}</td>
- <td>${Number(i.qty||0)}</td>
- <td>${Number(i.price||0).toLocaleString("en-US")}</td>
- <td>${esc(i.condition||"")}</td>
- <td><button class="btn red" onclick="deleteItem('${i.id}')">Delete</button></td>
- </tr>`;
- }).join(""):`<tr><td colspan="11" class="empty">No books or items registered.</td></tr>`}</tbody>
- </table></div></div>`;
+ return `<div class="panel">
+ <h2>Book and Item Catalogue</h2>
+ <div class="table-wrap">
+ <table>
+ <thead>
+ <tr>
+  <th>Container</th>
+  <th>Box</th>
+  <th>Book Title</th>
+  <th>Author / Writer</th>
+  <th>Category</th>
+  <th>Publisher</th>
+  <th>Language</th>
+  <th>Quantity</th>
+  <th>Unit Price (TZS)</th>
+  <th>Condition</th>
+  <th>Actions</th>
+ </tr>
+ </thead>
+ <tbody>
+ ${db.items.length?db.items.map(i=>{
+  const box=db.boxes.find(b=>b.id===i.box);
+  return `<tr>
+   <td>${containerName(box?.container)}</td>
+   <td>${esc(box?.number||"")}</td>
+   <td>${esc(i.title)}</td>
+   <td>${esc(i.author||"")}</td>
+   <td>${esc(i.category||"")}</td>
+   <td>${esc(i.publisher||"")}</td>
+   <td>${esc(i.language||"")}</td>
+   <td>${Number(i.qty||0)}</td>
+   <td>${Number(i.price||0).toLocaleString("en-US")}</td>
+   <td>${esc(i.condition||"")}</td>
+   <td><button class="btn red" onclick="deleteItem('${i.id}')">Delete</button></td>
+  </tr>`;
+ }).join(""):`<tr><td colspan="11" class="empty">No books or items registered.</td></tr>`}
+ </tbody>
+ </table>
+ </div>
+ </div>`;
 }
 
 function addItem(e){
  e.preventDefault();
  const f=e.target;
+
  const i={
   id:uid(),
   box:f.box.value,
@@ -889,19 +907,19 @@ function addItem(e){
   publisher:f.iPublisher.value.trim(),
   isbn:f.iIsbn.value.trim(),
   edition:f.iEdition.value.trim(),
-  language:f.iLanguage.value,
+  language:f.iLanguage.value.trim(),
   qty:Number(f.iQty.value),
-  unit:f.iUnit.value,
+  unit:f.iUnit.value.trim(),
   price:Number(f.iPrice.value||0),
   condition:f.iCondition.value,
-  notes:f.iNotes.value
+  notes:f.iNotes.value.trim()
  };
 
  if(!i.box)return notify("Register a box first.");
  if(!i.title)return notify("Enter the book title.");
  if(!i.category)return notify("Select a book category.");
- if(i.qty<=0)return notify("Quantity must be greater than zero.");
- if(i.price<0)return notify("Unit price cannot be negative.");
+ if(!Number.isInteger(i.qty)||i.qty<=0)return notify("Quantity must be a positive whole number.");
+ if(!Number.isFinite(i.price)||i.price<0)return notify("Enter a valid unit price.");
 
  db.items.push(i);
  audit("Book / Item registered",i.title+" by "+(i.author||"Author not specified")+" ("+i.qty+")");
@@ -910,97 +928,146 @@ function addItem(e){
 }
 
 function deleteItem(id){
- if(db.distributions.some(d=>d.item===id))return notify("This item has distribution records. Remove those first.");
+ if(db.distributions.some(d=>d.item===id)){
+  return notify("This item has distribution records. Remove those first.");
+ }
  if(!confirm("Delete item record?"))return;
+
  db.items=db.items.filter(i=>i.id!==id);
  audit("Item record deleted",id);
  renderContainerTab();
 }
 
 function distributionForm(){
- return `<div class="panel"><h2>Book Release &amp; Distribution</h2>
+ return `<div class="panel">
+ <h2>Book Release &amp; Distribution</h2>
  <form onsubmit="addDistribution(event)">
  <div class="form-grid">
- <div class="field"><label>Select Book / Item</label>
- <select name="item" required>
- <option value="">Select from Catalogue</option>
- ${db.items.map(i=>{
- const available=Number(i.qty||0)-distributed(i.id);
- return `<option value="${i.id}" ${available<=0?"disabled":""}>
- ${esc(i.title)} — ${esc(i.author||"Author not specified")} | Available: ${available} | TZS ${Number(i.price||0).toLocaleString("en-US")}
- </option>`;
- }).join("")}
- </select></div>
- ${field("Release Date","dDate",true,"date")}
- ${field("Quantity Released","dQty",true,"number")}
- ${field("Recipient / Congregation","dRecipient",true)}
- ${field("Authorised By","dAuthorised")}
- ${field("Reference / Notes","dNotes",false,"textarea")}
+
+  <div class="field">
+   <label>Select Book / Item</label>
+   <select name="item" required>
+    <option value="">Select from Catalogue</option>
+    ${db.items.map(i=>{
+     const available=Number(i.qty||0)-distributed(i.id);
+     return `<option value="${i.id}" ${available<=0?"disabled":""}>
+      ${esc(i.title)} — ${esc(i.author||"Author not specified")} | Available: ${available} | TZS ${Number(i.price||0).toLocaleString("en-US")}
+     </option>`;
+    }).join("")}
+   </select>
+  </div>
+
+  ${field("Release Date","dDate",true,"date")}
+  ${field("Quantity Released","dQty",true,"number")}
+  ${field("Recipient / Congregation","dRecipient",true)}
+  ${field("Authorised By","dAuthorised")}
+  ${field("Reference / Notes","dNotes",false,"textarea")}
+
  </div>
- <div class="form-actions"><button class="btn teal">Record Distribution</button></div>
- </form></div>`;
+ <div class="form-actions">
+  <button class="btn teal" type="submit">Record Distribution</button>
+ </div>
+ </form>
+ </div>`;
 }
 
 function distributed(itemId){
- return db.distributions.filter(d=>d.item===itemId)
- .reduce((a,d)=>a+Number(d.qty||0),0);
+ return db.distributions
+  .filter(d=>d.item===itemId)
+  .reduce((a,d)=>a+Number(d.qty||0),0);
 }
 
 function distributionTable(){
- return `<div class="panel"><h2>Distribution Register</h2>
- <div class="table-wrap"><table>
- <thead><tr><th>Date</th><th>Book Title</th><th>Author / Writer</th><th>Recipient</th><th>Quantity Released</th><th>Authorised By</th><th>Actions</th></tr></thead>
- <tbody>${db.distributions.length?db.distributions.map(d=>{
- const item=db.items.find(i=>i.id===d.item);
- return `<tr>
- <td>${esc(d.date)}</td>
- <td>${esc(item?.title||"Deleted item")}</td>
- <td>${esc(item?.author||"")}</td>
- <td>${esc(d.recipient)}</td>
- <td>${Number(d.qty||0)}</td>
- <td>${esc(d.authorised)}</td>
- <td><button class="btn red" onclick="deleteDistribution('${d.id}')">Delete</button></td>
- </tr>`;
- }).join(""):`<tr><td colspan="7" class="empty">No distributions recorded.</td></tr>`}</tbody>
- </table></div>
+ return `<div class="panel">
+ <h2>Distribution Register</h2>
+ <div class="table-wrap">
+ <table>
+ <thead>
+ <tr>
+  <th>Date</th>
+  <th>Book Title</th>
+  <th>Author / Writer</th>
+  <th>Recipient</th>
+  <th>Quantity Released</th>
+  <th>Authorised By</th>
+  <th>Actions</th>
+ </tr>
+ </thead>
+ <tbody>
+ ${db.distributions.length?db.distributions.map(d=>{
+  const item=db.items.find(i=>i.id===d.item);
+  return `<tr>
+   <td>${esc(d.date)}</td>
+   <td>${esc(item?.title||"Deleted item")}</td>
+   <td>${esc(item?.author||"")}</td>
+   <td>${esc(d.recipient)}</td>
+   <td>${Number(d.qty||0)}</td>
+   <td>${esc(d.authorised)}</td>
+   <td><button class="btn red" onclick="deleteDistribution('${d.id}')">Delete</button></td>
+  </tr>`;
+ }).join(""):`<tr><td colspan="7" class="empty">No distributions recorded.</td></tr>`}
+ </tbody>
+ </table>
+ </div>
+
  <h3 style="margin-top:18px">Book and Item Stock Position</h3>
- <div class="table-wrap"><table>
- <thead><tr><th>Book Title</th><th>Author</th><th>Category</th><th>Unit Price (TZS)</th><th>Received</th><th>Released</th><th>Balance</th></tr></thead>
- <tbody>${db.items.map(i=>{
- const released=distributed(i.id);
- return `<tr>
- <td>${esc(i.title)}</td>
- <td>${esc(i.author||"")}</td>
- <td>${esc(i.category||"")}</td>
- <td>${Number(i.price||0).toLocaleString("en-US")}</td>
- <td>${Number(i.qty||0)}</td>
- <td>${released}</td>
- <td>${Number(i.qty||0)-released}</td>
- </tr>`;
- }).join("")||`<tr><td colspan="7" class="empty">No stock records.</td></tr>`}</tbody>
- </table></div></div>`;
+ <div class="table-wrap">
+ <table>
+ <thead>
+ <tr>
+  <th>Book Title</th>
+  <th>Author</th>
+  <th>Category</th>
+  <th>Unit Price (TZS)</th>
+  <th>Received</th>
+  <th>Released</th>
+  <th>Balance</th>
+ </tr>
+ </thead>
+ <tbody>
+ ${db.items.length?db.items.map(i=>{
+  const released=distributed(i.id);
+  return `<tr>
+   <td>${esc(i.title)}</td>
+   <td>${esc(i.author||"")}</td>
+   <td>${esc(i.category||"")}</td>
+   <td>${Number(i.price||0).toLocaleString("en-US")}</td>
+   <td>${Number(i.qty||0)}</td>
+   <td>${released}</td>
+   <td>${Number(i.qty||0)-released}</td>
+  </tr>`;
+ }).join(""):`<tr><td colspan="7" class="empty">No stock records.</td></tr>`}
+ </tbody>
+ </table>
+ </div>
+ </div>`;
 }
 
 function addDistribution(e){
  e.preventDefault();
  const f=e.target;
  const item=db.items.find(i=>i.id===f.item.value);
+
  if(!item)return notify("Select a registered book or item first.");
 
  const qty=Number(f.dQty.value);
- if(qty<=0)return notify("Quantity must be greater than zero.");
 
- if(distributed(item.id)+qty>Number(item.qty||0))
- return notify("Insufficient stock. The requested release exceeds the available quantity.");
+ if(!Number.isInteger(qty)||qty<=0){
+  return notify("Quantity must be a positive whole number.");
+ }
+
+ if(distributed(item.id)+qty>Number(item.qty||0)){
+  return notify("Insufficient stock. The requested release exceeds the available quantity.");
+ }
 
  const d={
   id:uid(),
   item:item.id,
   date:f.dDate.value,
   qty,
-  recipient:f.dRecipient.value,
-  authorised:f.dAuthorised.value,
-  notes:f.dNotes.value
+  recipient:f.dRecipient.value.trim(),
+  authorised:f.dAuthorised.value.trim(),
+  notes:f.dNotes.value.trim()
  };
 
  db.distributions.push(d);
@@ -1011,30 +1078,12 @@ function addDistribution(e){
 
 function deleteDistribution(id){
  if(!confirm("Delete this distribution record?"))return;
+
  db.distributions=db.distributions.filter(d=>d.id!==id);
  audit("Distribution record deleted",id);
  renderContainerTab();
 }
-
-function distributionForm(){return `<div class="panel"><h2>Book Release &amp; Distribution</h2><form onsubmit="addDistribution(event)"><div class="form-grid">
-<div class="field"><label>Book / Item</label><select name="item" required>${db.items.map(i=>`<option value="${i.id}">${esc(i.title)} — ${i.qty} received</option>`).join("")}</select></div>
-${field("Release Date","dDate",true,"date")}${field("Quantity Released","dQty",true,"number")}${field("Recipient / Congregation","dRecipient",true)}${field("Authorised By","dAuthorised")}${field("Reference / Notes","dNotes",false,"textarea")}
-</div><div class="form-actions"><button class="btn teal">Record Distribution</button></div></form></div>`}
-function distributed(itemId){return db.distributions.filter(d=>d.item===itemId).reduce((a,d)=>a+d.qty,0)}
-function distributionTable(){return `<div class="panel"><h2>Distribution Register</h2><div class="table-wrap"><table><thead><tr><th>Date</th><th>Book / Item</th><th>Recipient</th><th>Quantity Released</th><th>Authorised By</th><th>Actions</th></tr></thead><tbody>${db.distributions.length?db.distributions.map(d=>`<tr><td>${esc(d.date)}</td><td>${esc(db.items.find(i=>i.id===d.item)?.title||"Deleted item")}</td><td>${esc(d.recipient)}</td><td>${d.qty}</td><td>${esc(d.authorised)}</td><td><button class="btn red" onclick="deleteDistribution('${d.id}')">Delete</button></td></tr>`).join(""):`<tr><td colspan="6" class="empty">No distributions recorded.</td></tr>`}</tbody></table></div><h3 style="margin-top:18px">Stock Position</h3><div class="table-wrap"><table><thead><tr><th>Item</th><th>Received</th><th>Released</th><th>Balance</th></tr></thead><tbody>${db.items.map(i=>`<tr><td>${esc(i.title)}</td><td>${i.qty}</td><td>${distributed(i.id)}</td><td>${i.qty-distributed(i.id)}</td></tr>`).join("")||`<tr><td colspan="4" class="empty">No stock records.</td></tr>`}</tbody></table></div></div>`}
-function addDistribution(e){
- e.preventDefault();const f=e.target;const item=db.items.find(i=>i.id===f.item.value);if(!item)return notify("Register an item first.");
- const qty=Number(f.dQty.value);
- if(qty<=0)return notify("Quantity must be greater than zero.");
- if(distributed(item.id)+qty>item.qty)return notify("Insufficient stock. The requested release exceeds the recorded available quantity.");
- const d={id:uid(),item:item.id,date:f.dDate.value,qty,recipient:f.dRecipient.value,authorised:f.dAuthorised.value,notes:f.dNotes.value};
- db.distributions.push(d);audit("Stock distributed",item.title+" / "+qty+" to "+d.recipient);renderContainerTab();notify("Distribution recorded.");
-}
-function deleteDistribution(id){
- if(!confirm("Delete this distribution record?"))return;
- db.distributions=db.distributions.filter(d=>d.id!==id);audit("Distribution record deleted",id);renderContainerTab();
-}
-function auditTable(){return `<div class="panel"><h2>Inventory Audit Trail</h2><div class="table-wrap"><table><thead><tr><th>Date &amp; Time</th><th>Action</th><th>Details</th></tr></thead><tbody>${db.audit.length?db.audit.map(a=>`<tr><td>${new Date(a.date).toLocaleString()}</td><td>${esc(a.action)}</td><td>${esc(a.detail)}</td></tr>`).join(""):`<tr><td colspan="3" class="empty">No audit events recorded.</td></tr>`}</tbody></table></div></div>`}
+  function auditTable(){return `<div class="panel"><h2>Inventory Audit Trail</h2><div class="table-wrap"><table><thead><tr><th>Date &amp; Time</th><th>Action</th><th>Details</th></tr></thead><tbody>${db.audit.length?db.audit.map(a=>`<tr><td>${new Date(a.date).toLocaleString()}</td><td>${esc(a.action)}</td><td>${esc(a.detail)}</td></tr>`).join(""):`<tr><td colspan="3" class="empty">No audit events recorded.</td></tr>`}</tbody></table></div></div>`}
 
 function downloadCSVContainers(){
  const groups={
