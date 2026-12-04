@@ -806,12 +806,26 @@ function bookCategoryOptions(){
 }
 
 function itemForm(){
+
+function itemForm(){
  return `<div class="panel"><h2>Register Books and Classify Items</h2>
  <form onsubmit="addItem(event)">
  <div class="form-grid">
- <div class="field"><label>Storage Box</label><select name="box" required>${boxOptions()}</select></div>
+
+ <div class="field">
+ <label>Storage Box</label>
+ <select name="box" required>${boxOptions()}</select>
+ </div>
+
+ <div class="field">
+ <label>Book Category / Item Classification</label>
+ <select name="iCategory" required>
+ <option value="">Select Book Category</option>
+ ${bookCategoryOptions()}
+ </select>
+ </div>
+
  ${field("Book Title / Item Name","iTitle",true)}
- <div class="field"><label>Book Category</label><select name="iCategory" required><option value="">Select Book Category</option>${bookCategoryOptions()}</select></div>
  ${field("Author / Writer","iAuthor")}
  ${field("Publisher","iPublisher")}
  ${field("ISBN / Book Reference","iIsbn")}
@@ -822,10 +836,14 @@ function itemForm(){
  ${field("Unit Selling Price (TZS)","iPrice",false,"number")}
  ${field("Condition","iCondition",false,"select",["Good","Damaged","Under Inspection"])}
  ${field("Classification / Notes","iNotes",false,"textarea")}
+
  </div>
- <div class="form-actions"><button class="btn teal">Save Book / Item</button></div>
+ <div class="form-actions">
+ <button class="btn teal">Save Book / Item</button>
+ </div>
  </form></div>`;
 }
+
 
 function itemTable(){
  return `<div class="panel"><h2>Book and Item Catalogue</h2>
