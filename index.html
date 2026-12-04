@@ -357,8 +357,15 @@ function loadDB(){
  }catch(e){return blankDB()}
 }
 function saveDB(){localStorage.setItem(STORAGE_KEY,JSON.stringify(db));refreshDashboard()}
-function uid(){return "PMC-"+Date.now().toString(36).toUpperCase()+"-"+Math.random().toString(36).slice(2,6).toUpperCase()}
-function esc(v){return String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+function uid(){return "PMC-"+Date.now().toString(36).toUpperCase()+"-"+Math.random().toString(36).slice(2,6).toUpperCase()}function esc(v){
+return String(v??"").replace(/[&<>"']/g,c=>({
+"&":"&amp;",
+"<":"&lt;",
+">":"&gt;",
+'"':"&quot;",
+"'":"&#39;"
+}[c]));
+}
 function money(n){return "TZS "+Number(n||0).toLocaleString("en-US")}
 function notify(msg){alert(msg)}
 function toggleSidebar(){document.getElementById("sidebar").classList.toggle("open")}
