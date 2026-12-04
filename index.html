@@ -853,23 +853,70 @@ function itemForm(){
 
  <div class="field">
   <label>Book Category / Item Classification</label>
-  <select name="iCategory" required>
-   <option value="">Select Book Category</option>
-   ${bookCategoryOptions()}
-  </select>
- </div>
+function bookCategoryOptions(){
+ const categories=[
+  "Bibles and Bible Editions",
+  "Bible Study and Commentaries",
+  "Theology and Christian Doctrine",
+  "Christian Living",
+  "Discipleship and Spiritual Growth",
+  "Prayer and Intercession",
+  "Devotional Literature",
+  "Inspirational and Motivational",
+  "Christian Counselling",
+  "Marriage and Family",
+  "Pastoral Ministry and Leadership",
+  "Evangelism and Missions",
+  "Church History and Biography",
+  "Christian Apologetics and Worldview",
+  "Children's Christian Books",
+  "Youth and Young Adults",
+  "Worship and Hymnals",
+  "Christian Education and Teaching",
+  "Christian Reference and Academic Works",
+  "Other Christian Literature",
+  "Non-Book Items"
+ ];
 
- ${field("Book Title / Item Name","iTitle",true)}
- ${field("Author / Writer","iAuthor")}
- ${field("Publisher","iPublisher")}
- ${field("ISBN / Book Reference","iIsbn")}
- ${field("Edition / Publication Year","iEdition")}
- ${field("Language","iLanguage")}
- ${field("Quantity Received","iQty",true,"number")}
- ${field("Unit of Measurement","iUnit")}
- ${field("Unit Selling Price (TZS)","iPrice",false,"number")}
- ${field("Condition","iCondition",false,"select",["Good","Damaged","Under Inspection"])}
- ${field("Classification / Notes","iNotes",false,"textarea")}
+ return categories.map(c=>
+  `<option value="${esc(c)}">${esc(c)}</option>`
+ ).join("");
+}
+
+function itemForm(){
+ return `<div class="panel">
+ <h2>Register Books and Classify Items</h2>
+
+ <form onsubmit="addItem(event)">
+ <div class="form-grid">
+
+  <div class="field">
+   <label>Storage Box</label>
+   <select name="box" required>
+    <option value="">Select Storage Box</option>
+    ${boxOptions()}
+   </select>
+  </div>
+
+  <div class="field">
+   <label>Book Category / Item Classification</label>
+   <select name="iCategory" required>
+    <option value="">Select Book Category</option>
+    ${bookCategoryOptions()}
+   </select>
+  </div>
+
+  ${field("Book Title / Item Name","iTitle",true)}
+  ${field("Author / Writer","iAuthor")}
+  ${field("Publisher","iPublisher")}
+  ${field("ISBN / Book Reference","iIsbn")}
+  ${field("Edition / Publication Year","iEdition")}
+  ${field("Language","iLanguage")}
+  ${field("Quantity Received","iQty",true,"number")}
+  ${field("Unit of Measurement","iUnit")}
+  ${field("Unit Selling Price (TZS)","iPrice",false,"number")}
+  ${field("Condition","iCondition",false,"select",["Good","Damaged","Under Inspection"])}
+  ${field("Classification / Notes","iNotes",false,"textarea")}
 
  </div>
 
