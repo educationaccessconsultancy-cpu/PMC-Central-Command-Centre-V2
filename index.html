@@ -805,24 +805,58 @@ function bookCategoryOptions(){
  return categories.map(c=>`<option value="${esc(c)}">${esc(c)}</option>`).join("");
 }
 
-function itemForm(){
+
+function bookCategoryOptions(){
+ const categories=[
+  "Bibles and Bible Editions",
+  "Bible Study and Commentaries",
+  "Theology and Christian Doctrine",
+  "Christian Living",
+  "Discipleship and Spiritual Growth",
+  "Prayer and Intercession",
+  "Devotional Literature",
+  "Inspirational and Motivational",
+  "Christian Counselling",
+  "Marriage and Family",
+  "Pastoral Ministry and Leadership",
+  "Evangelism and Missions",
+  "Church History and Biography",
+  "Christian Apologetics and Worldview",
+  "Children's Christian Books",
+  "Youth and Young Adults",
+  "Worship and Hymnals",
+  "Christian Education and Teaching",
+  "Christian Reference and Academic Works",
+  "Other Christian Literature",
+  "Non-Book Items"
+ ];
+
+ return categories.map(c=>
+  `<option value="${esc(c)}">${esc(c)}</option>`
+ ).join("");
+}
 
 function itemForm(){
- return `<div class="panel"><h2>Register Books and Classify Items</h2>
+ return `<div class="panel">
+ <h2>Register Books and Classify Items</h2>
+
  <form onsubmit="addItem(event)">
  <div class="form-grid">
 
  <div class="field">
- <label>Storage Box</label>
- <select name="box" required>${boxOptions()}</select>
+  <label>Storage Box</label>
+  <select name="box" required>
+   <option value="">Select Storage Box</option>
+   ${boxOptions()}
+  </select>
  </div>
 
  <div class="field">
- <label>Book Category / Item Classification</label>
- <select name="iCategory" required>
- <option value="">Select Book Category</option>
- ${bookCategoryOptions()}
- </select>
+  <label>Book Category / Item Classification</label>
+  <select name="iCategory" required>
+   <option value="">Select Book Category</option>
+   ${bookCategoryOptions()}
+  </select>
  </div>
 
  ${field("Book Title / Item Name","iTitle",true)}
@@ -838,11 +872,14 @@ function itemForm(){
  ${field("Classification / Notes","iNotes",false,"textarea")}
 
  </div>
+
  <div class="form-actions">
- <button class="btn teal">Save Book / Item</button>
+  <button class="btn teal" type="submit">Save Book / Item</button>
  </div>
- </form></div>`;
+ </form>
+ </div>`;
 }
+
 
 
 function itemTable(){
